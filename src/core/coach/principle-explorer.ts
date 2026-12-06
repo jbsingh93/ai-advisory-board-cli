@@ -234,16 +234,25 @@ export async function explorerReply(
  * and examples).
  */
 export function extractSuggested(reply: string, step: ExplorerStep): string | undefined {
-  const headers: Record<ExplorerStep, RegExp> = {
-    behavior: /\*\*Suggested Behavior:\*\*\s*([\s\S]+?)(?:\n\n|$)/i,
-    antipattern: /\*\*Suggested Anti-?Pattern:\*\*\s*([\s\S]+?)(?:\n\n|$)/i,
-    triggers: /\*\*Suggested Trigger Questions:\*\*\s*([\s\S]+?)(?:\n\n|$)/i,
-    examples: /\*\*Suggested Examples:\*\*\s*([\s\S]+?)(?:\n\n|$)/i,
-    priority: /\*\*Suggested Priority:\*\*\s*([\s\S]+?)(?:\n\n|$)/i,
+  const labels: Record<ExplorerStep, string> = {
+    behavior: 'Behavior',
+    antipattern: 'Anti-?Pattern',
+    triggers: 'Trigger Questions',
+    examples: 'Examples',
+    priority: 'Priority',
   };
-  const m = reply.match(headers[step]);
+  // The value runs until a blank line that is NOT followed by another list
+  // item, the next bold header, or the end of the reply. Models often put a
+  // blank line between numbered items; stopping at the first blank line (the
+  // old behaviour) kept only "1." and silently dropped the rest.
+  const re = new RegExp(
+    String.raw`\*\*Suggested ${labels[step]}:?\*\*:?\s*([\s\S]+?)(?=\r?\n\s*\r?\n(?!\s*(?:\d+[.)]|[-*•])\s)|\r?\n\s*\*\*|$)`,
+    'i',
+  );
+  const m = reply.match(re);
   if (!m || typeof m[1] !== 'string') return undefined;
-  return m[1].trim();
+  const value = m[1].trim();
+  return value.length > 0 ? value : undefined;
 }
 
 /**
@@ -275,8 +284,48 @@ export function applyStep(
 function parseNumberedList(value: string): string[] {
   return value
     .split(/\r?\n/)
-    .map((line) => line.replace(/^\s*\d+[.)]\s*/, '').trim())
+    .map((line) => line.replace(/^\s*(?:\d+[.)]|[-*•])\s*/, '').trim())
     .filter((line) => line.length > 0);
+}
+
+/**
+ * Which explorer steps still have nothing in them for this principle.
+ * Priority always has a value (default 5), so it is never "missing".
+ */
+export function missingSteps(p: Partial<Principle>): ExplorerStep[] {
+  const out: ExplorerStep[] = [];
+  if (!p.behavior || !p.behavior.trim()) out.push('behavior');
+  if (!p.antiPattern || !p.antiPattern.trim()) out.push('antipattern');
+  if (!p.triggerQuestions || p.triggerQuestions.length === 0) out.push('triggers');
+  if (!p.examples || p.examples.length === 0) out.push('examples');
+  return out;
+}
+
+const STEP_ALIASES: Record<string, ExplorerStep> = {
+  behavior: 'behavior',
+  behaviour: 'behavior',
+  antipattern: 'antipattern',
+  anti: 'antipattern',
+  triggers: 'triggers',
+  trigger: 'triggers',
+  triggerquestions: 'triggers',
+  examples: 'examples',
+  example: 'examples',
+  priority: 'priority',
+};
+
+/** Parse a comma-separated `--steps` value into a validated list in canonical order. */
+export function parseStepList(raw: string): ExplorerStep[] {
+  const tokens = raw
+    .split(',')
+    .map((s) => s.trim().toLowerCase().replace(/[-_\s]/g, ''))
+    .filter(Boolean);
+  const unknown = tokens.filter((t) => !STEP_ALIASES[t]);
+  if (unknown.length > 0) {
+    throw new Error(`Unknown explorer step(s): ${unknown.join(', ')}. Use: ${EXPLORER_STEPS.join(', ')}`);
+  }
+  const wanted = new Set(tokens.map((t) => STEP_ALIASES[t]));
+  return EXPLORER_STEPS.filter((s) => wanted.has(s));
 }
 
 export const __test = {

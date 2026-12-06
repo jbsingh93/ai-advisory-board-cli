@@ -113,6 +113,7 @@ export function paths(root: string): {
   boards: string;
   principles: string;
   decisionSessions: string;
+  explorerSessions: string;
   decisions: string;
   calibration: string;
   discussions: string;
@@ -157,6 +158,7 @@ export function paths(root: string): {
     boards: join(root, 'boards.json'),
     principles: join(root, 'principles.json'),
     decisionSessions: join(root, 'decision-sessions'),
+    explorerSessions: join(root, 'explorer-sessions'),
     decisions: join(root, 'decisions'),
     calibration: join(root, 'calibration'),
     discussions: join(root, 'discussions'),

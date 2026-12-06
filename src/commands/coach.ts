@@ -16,6 +16,11 @@ import { UserError } from '../core/errors.js';
 import { nowIso } from '../core/utils.js';
 import { coachReply, newDecisionSession } from '../core/coach/decision-coach.js';
 import { ensureDecisionForCoachSession } from '../core/decisions/promote.js';
+import {
+  addDecisionContextOptions,
+  decisionContextFromFlags,
+  type DecisionContextFlags,
+} from '../core/decisions/decision-context.js';
 import { maybeEnqueueUserInput } from '../core/knowledge/ingest-queue.js';
 import { paths } from '../storage/paths.js';
 import type { AppSettings, DecisionSession } from '../storage/types.js';
@@ -78,7 +83,7 @@ export function registerCoachCommand(program: Command): void {
           sp.start();
           try {
             const { session: updated, reply } = await coachReply(
-              session, principles, '', settings, coachWikiRunOpts(session, ctx.workspace.root),
+              session, principles, '', settings, { ...coachWikiRunOpts(session, ctx.workspace.root), blindSpots: await ctx.storage.loadBlindSpots() },
             );
             sp.stop();
             session = updated;
@@ -104,7 +109,7 @@ export function registerCoachCommand(program: Command): void {
           sp.start();
           try {
             const { session: updated, reply } = await coachReply(
-              session, principles, trimmed, settings, coachWikiRunOpts(session, ctx.workspace.root),
+              session, principles, trimmed, settings, { ...coachWikiRunOpts(session, ctx.workspace.root), blindSpots: await ctx.storage.loadBlindSpots() },
             );
             sp.stop();
             session = updated;
@@ -145,7 +150,7 @@ export function registerCoachCommand(program: Command): void {
         }
         const principles = await ctx.storage.loadPrinciples();
         const { session: updated, reply } = await coachReply(
-          session, principles, message, settings, coachWikiRunOpts(session, ctx.workspace.root),
+          session, principles, message, settings, { ...coachWikiRunOpts(session, ctx.workspace.root), blindSpots: await ctx.storage.loadBlindSpots() },
         );
         await ctx.storage.updateDecisionSession(updated);
         fireCoachIngest(updated, settings, ctx.storage, message);
@@ -252,14 +257,21 @@ export function registerCoachCommand(program: Command): void {
   // --------------------------------------------------------------
   // reflect / decided — set status (light-touch session lifecycle)
   // --------------------------------------------------------------
-  coach
-    .command('decide <sessionId> <decision>')
-    .description('record the decision the user made and flip status to "decided"')
-    .action(async (sessionId: string, decision: string) => {
+  addDecisionContextOptions(
+    coach
+      .command('decide <sessionId> <decision>')
+      .description('record the decision the user made, with its criteria and principles, and flip status to "decided"'),
+  ).action(async (sessionId: string, decision: string, flags: DecisionContextFlags) => {
       const ctx = await openContext(coach);
       try {
-        const session = await ctx.storage.loadDecisionSessionById(sessionId);
+        let session = await ctx.storage.loadDecisionSessionById(sessionId);
+        if (!session && sessionId.length >= 4) {
+          const matches = (await ctx.storage.loadDecisionSessions()).filter((s) => s.id.startsWith(sessionId));
+          if (matches.length > 1) throw new UserError(`Several coach sessions match "${sessionId}"`, 'Use more of the id.');
+          session = matches[0] ?? null;
+        }
         if (!session) throw new UserError(`No coach session matches "${sessionId}"`);
+        const input = decisionContextFromFlags(flags, await ctx.storage.loadPrinciples());
         const updated: DecisionSession = {
           ...session,
           decision,
@@ -267,12 +279,14 @@ export function registerCoachCommand(program: Command): void {
           updatedAt: nowIso(),
         };
         await ctx.storage.updateDecisionSession(updated);
-        const tracked = await ensureDecisionForCoachSession(ctx.storage, updated, decision);
+        const tracked = await ensureDecisionForCoachSession(ctx.storage, updated, decision, input);
         if (ctx.json) {
           process.stdout.write(JSON.stringify({ session: updated, decision: tracked.decision, decisionCreated: tracked.created }, null, 2) + '\n');
           return;
         }
-        process.stdout.write(`${c.ok('✓')} Decision recorded for ${updated.id.slice(0, 8)}\n`);
+        process.stdout.write(
+          `${c.ok('✓')} Decision recorded for ${updated.id.slice(0, 8)} as ${tracked.decision.id.slice(0, 8)}. Review due ${tracked.decision.reviewDueAt?.slice(0, 10) ?? 'n/a'}.\n`,
+        );
       } finally {
         await closeContext(ctx);
       }

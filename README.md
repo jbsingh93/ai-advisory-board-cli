@@ -198,6 +198,11 @@ aab discuss verdict <id> [--force]     Board Verdict: recommendation, calibrated
 aab decide from-discussion <id>        Turn a verdict into a tracked decision (with its forecast)
 aab decide list | show <id> | review   Decision portfolio; review lists decisions past their review date
 aab decide record <id> "<what I did>"  Mark a decision as acted on
+  [--criterion "<text>"] [--principle <idOrTitle>]   What it rests on (repeatable)
+  [--door one-way|two-way] [--review-days N] [--probability 0-100]
+aab coach decide <id> "<decision>"     Record a coach decision (same flags; the coach's principles carry over)
+aab blindspots list | add | edit | remove
+                                       Your known blind spots; the coach checks each situation against them
 aab decide outcome <id> <outcome>      succeeded | partial | failed | learning (once per decision)
 aab decide calibration                 Brier score, reliability buckets, per-member calibration
 

@@ -21,6 +21,34 @@ function p(overrides: Partial<Principle>): Principle {
   };
 }
 
+describe('Dalio moves and blind spots in the coach prompt', () => {
+  it('asks for the type of situation, the criteria, the bet and the time dimension', () => {
+    const prompt = buildDecisionCoachSystemPrompt([p({ title: 'Embrace Reality' })]);
+    expect(prompt).toContain('Another one of those');
+    expect(prompt).toContain('Goal vs. desire');
+    expect(prompt).toContain('which 2-4 criteria');
+    expect(prompt).toContain('expected value');
+    expect(prompt).toContain('second- and third-order');
+    expect(prompt).toContain('cost of waiting');
+  });
+
+  it('treats emotions as data instead of steering away from them', () => {
+    const prompt = buildDecisionCoachSystemPrompt([]);
+    expect(prompt).toContain('EMOTIONS ARE DATA');
+    expect(prompt).not.toContain('redirect to principle-based thinking');
+  });
+
+  it('lists blind spots only when there are any', () => {
+    const none = buildDecisionCoachSystemPrompt([]);
+    expect(none).not.toContain('BLIND SPOTS');
+    const withOne = buildDecisionCoachSystemPrompt([], [
+      { id: 'b1', text: 'says yes under revenue pressure', evidence: 'Q3 client', createdAt: 'x', updatedAt: 'x' },
+    ]);
+    expect(withOne).toContain("USER'S KNOWN BLIND SPOTS");
+    expect(withOne).toContain('- says yes under revenue pressure (seen: Q3 client)');
+  });
+});
+
 describe('buildDecisionCoachSystemPrompt', () => {
   it('injects principles ordered by priority descending', () => {
     const principles = [

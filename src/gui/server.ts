@@ -1231,6 +1231,14 @@ export async function startUiServer(opts: UiServerOptions): Promise<UiServerHand
   // Principles CRUD
   // ============================================================
 
+  /** Trimmed non-empty strings, or undefined for an empty / missing list. */
+  const cleanStringList = (value: unknown): string[] | undefined => {
+    if (!Array.isArray(value)) return undefined;
+    const out = value.filter((v): v is string => typeof v === 'string').map((v) => v.trim()).filter(Boolean);
+    return out.length > 0 ? out : undefined;
+  };
+  const clampPriorityValue = (n: number): number => Math.max(1, Math.min(10, Math.round(n)));
+
   app.post('/api/principles', async (req, res) => {
     try {
       const body = (req.body ?? {}) as Partial<Principle>;
@@ -1246,9 +1254,9 @@ export async function startUiServer(opts: UiServerOptions): Promise<UiServerHand
         description: body.description?.trim() || '',
         behavior: body.behavior?.trim() || '',
         antiPattern: body.antiPattern?.trim() || undefined,
-        triggerQuestions: Array.isArray(body.triggerQuestions) ? body.triggerQuestions : undefined,
-        priority: typeof body.priority === 'number' ? body.priority : 5,
-        examples: Array.isArray(body.examples) ? body.examples : undefined,
+        triggerQuestions: cleanStringList(body.triggerQuestions),
+        priority: typeof body.priority === 'number' ? clampPriorityValue(body.priority) : 5,
+        examples: cleanStringList(body.examples),
         isActive: body.isActive !== false,
         createdAt: now,
         updatedAt: now,
@@ -1280,9 +1288,9 @@ export async function startUiServer(opts: UiServerOptions): Promise<UiServerHand
         ...(typeof body.antiPattern === 'string'
           ? { antiPattern: body.antiPattern.trim() || undefined }
           : {}),
-        ...(Array.isArray(body.triggerQuestions) ? { triggerQuestions: body.triggerQuestions } : {}),
-        ...(typeof body.priority === 'number' ? { priority: body.priority } : {}),
-        ...(Array.isArray(body.examples) ? { examples: body.examples } : {}),
+        ...(Array.isArray(body.triggerQuestions) ? { triggerQuestions: cleanStringList(body.triggerQuestions) } : {}),
+        ...(typeof body.priority === 'number' ? { priority: clampPriorityValue(body.priority) } : {}),
+        ...(Array.isArray(body.examples) ? { examples: cleanStringList(body.examples) } : {}),
         ...(typeof body.isActive === 'boolean' ? { isActive: body.isActive } : {}),
         updatedAt: nowIso(),
       };

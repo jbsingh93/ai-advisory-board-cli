@@ -2825,13 +2825,15 @@ async function openExtractActionsModal(discussion) {
 function renderPrinciplesView(main) {
   const view = h('div', { class: 'view' });
   const activeCount = state.principles.filter((p) => p.isActive).length;
+  const incompleteActive = state.principles.filter((p) => p.isActive && missingPrincipleSteps(p).length > 0).length;
   const header = h('div', { class: 'view-header' }, [
     h('div', {}, [
       h('div', { class: 'view-title' }, 'Principles'),
       h(
         'div',
         { class: 'view-subtitle' },
-        `${activeCount} active · ${state.principles.length} total`,
+        `${activeCount} active · ${state.principles.length} total` +
+          (incompleteActive > 0 ? ` · ${incompleteActive} active with empty fields` : ''),
       ),
     ]),
   ]);
@@ -2866,10 +2868,21 @@ function renderPrinciplesView(main) {
       seedBtn.textContent = prev;
     }
   });
-  const addBtn = h('button', { class: 'btn-primary', 'data-testid': 'principles-add-btn' }, '+ Add principle');
+  const addBtn = h('button', { class: 'btn-secondary', 'data-testid': 'principles-add-btn' }, '+ Add manually');
   addBtn.addEventListener('click', () => openPrincipleEditModal(null));
+  const aiBtn = h(
+    'button',
+    {
+      class: 'btn-primary',
+      'data-testid': 'principles-create-ai-btn',
+      title: 'Name a principle; the coach then helps you write behavior, anti-pattern, triggers and examples',
+    },
+    '✨ Create with AI',
+  );
+  aiBtn.addEventListener('click', () => openExplorerWizard(null));
   headerActions.appendChild(seedBtn);
   headerActions.appendChild(addBtn);
+  headerActions.appendChild(aiBtn);
   header.appendChild(headerActions);
   view.appendChild(header);
 
@@ -2886,7 +2899,10 @@ function renderPrinciplesView(main) {
     body.appendChild(empty);
   } else {
     const grid = h('div', { class: 'principles-grid' });
-    for (const p of state.principles) grid.appendChild(principleCard(p));
+    const sorted = state.principles
+      .slice()
+      .sort((a, b) => Number(b.isActive) - Number(a.isActive) || b.priority - a.priority);
+    for (const p of sorted) grid.appendChild(principleCard(p));
     body.appendChild(grid);
   }
   view.appendChild(body);
@@ -2925,6 +2941,51 @@ function principleCard(p) {
   card.appendChild(head);
 
   card.appendChild(h('div', { class: 'principle-desc' }, p.description));
+  if (p.behavior) {
+    card.appendChild(
+      h('div', { class: 'principle-field' }, [h('span', { class: 'principle-field-label' }, 'Behavior'), p.behavior]),
+    );
+  }
+  const hasMore =
+    !!p.antiPattern ||
+    (Array.isArray(p.triggerQuestions) && p.triggerQuestions.length > 0) ||
+    (Array.isArray(p.examples) && p.examples.length > 0);
+  if (hasMore) {
+    const more = h('div', { class: 'principle-more', hidden: '' });
+    if (p.antiPattern) {
+      more.appendChild(
+        h('div', { class: 'principle-field' }, [h('span', { class: 'principle-field-label' }, 'Anti-pattern'), p.antiPattern]),
+      );
+    }
+    if (Array.isArray(p.triggerQuestions) && p.triggerQuestions.length > 0) {
+      const ul = h('ul', { class: 'principle-list' });
+      for (const q of p.triggerQuestions) ul.appendChild(h('li', {}, q));
+      more.appendChild(h('div', { class: 'principle-field' }, [h('span', { class: 'principle-field-label' }, 'Trigger questions'), ul]));
+    }
+    if (Array.isArray(p.examples) && p.examples.length > 0) {
+      const ul = h('ul', { class: 'principle-list' });
+      for (const e of p.examples) ul.appendChild(h('li', {}, e));
+      more.appendChild(h('div', { class: 'principle-field' }, [h('span', { class: 'principle-field-label' }, 'Examples'), ul]));
+    }
+    const toggleMore = h('button', { class: 'btn-link', 'data-testid': 'principle-show-more' }, 'Show more');
+    toggleMore.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      more.hidden = !more.hidden;
+      toggleMore.textContent = more.hidden ? 'Show more' : 'Show less';
+    });
+    card.appendChild(toggleMore);
+    card.appendChild(more);
+  }
+  const gaps = missingPrincipleSteps(p);
+  if (gaps.length > 0) {
+    card.appendChild(
+      h(
+        'div',
+        { class: 'principle-gaps', 'data-testid': 'principle-gaps' },
+        'Empty: ' + gaps.map((g) => STEP_LABELS[g].toLowerCase()).join(', '),
+      ),
+    );
+  }
   const row = h('div', { class: 'priority-row' });
   row.appendChild(h('span', {}, `priority ${p.priority}/10`));
   const bar = h('div', { class: 'priority-bar' });
@@ -2946,6 +3007,22 @@ function principleCard(p) {
     ev.stopPropagation();
     openExplorerWizard(p);
   });
+  if (gaps.length > 0) {
+    const fillBtn = h(
+      'button',
+      {
+        class: 'btn-primary',
+        'data-testid': 'principle-fill-gaps-btn',
+        title: 'Let the coach help you fill only the empty fields',
+      },
+      '✨ Fill gaps',
+    );
+    fillBtn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      openExplorerWizard(p, { steps: gaps });
+    });
+    actions.appendChild(fillBtn);
+  }
   actions.appendChild(exploreBtn);
   card.appendChild(actions);
 
@@ -3606,6 +3683,24 @@ function openPrincipleEditModal(principle) {
       'What it looks like in action.',
       3,
     ),
+    antiPattern: textarea(
+      'Anti-pattern (what breaking it looks like)',
+      principle?.antiPattern || '',
+      'The warning signs and the self-deception that come with it.',
+      3,
+    ),
+    triggerQuestions: textarea(
+      'Trigger questions (one per line)',
+      (principle?.triggerQuestions || []).join('\n'),
+      'Am I avoiding the hard data?\nWould I bet my own money on this?',
+      3,
+    ),
+    examples: textarea(
+      'Examples (one per line)',
+      (principle?.examples || []).join('\n'),
+      'A real situation where it applied, or should have.',
+      3,
+    ),
     category: select(
       'Category',
       ['life', 'work', 'relationships', 'health', 'finance', 'meta'],
@@ -3663,8 +3758,11 @@ function openPrincipleEditModal(principle) {
       title,
       description: fields.description.input.value.trim(),
       behavior: fields.behavior.input.value.trim(),
+      antiPattern: fields.antiPattern.input.value.trim(),
+      triggerQuestions: linesToList(fields.triggerQuestions.input.value),
+      examples: linesToList(fields.examples.input.value),
       category: fields.category.input.value,
-      priority: Number(fields.priority.input.value) || 5,
+      priority: Math.max(1, Math.min(10, Math.round(Number(fields.priority.input.value) || 5))),
     };
     if (!isNew) payload.isActive = fields.isActive.input.checked;
 
@@ -4365,16 +4463,27 @@ const STEP_LABELS = {
 const explorerState = {
   /** Working principle draft (mutated as we apply step values). */
   principle: null,
-  /** Cross-step ExplorerTurn[] log. */
+  /** Turns of the steps already finished (cross-step context). */
   history: [],
-  /** Same-step turns (re-set when stepping). */
+  /** Turns of the step in progress. */
   currentStepTurns: [],
-  step: 'behavior',
-  isFirstMessage: true,
+  /** The steps this run walks (all five, or only the empty ones). */
+  steps: EXPLORER_STEPS.slice(),
+  stepIdx: 0,
+  /** 'initial' (name a new principle) → 'step' → 'review'. */
+  phase: 'step',
   pendingSuggested: null,
   /** id of the existing principle (when refining one) or null for new draft. */
   existingId: null,
+  busy: false,
+  autoTimer: null,
+  /** True once the user typed or clicked "Stay" in this step: no auto-advance. */
+  autoHold: false,
 };
+
+/** Steps where the coach usually has enough from earlier steps to move on by itself. */
+const AUTO_ADVANCE_STEPS = ['triggers', 'examples', 'priority'];
+const AUTO_ADVANCE_MS = 3000;
 
 function setupExplorerModal() {
   $('#explorer-modal-close').addEventListener('click', closeExplorerModal);
@@ -4382,12 +4491,38 @@ function setupExplorerModal() {
   $('#explorer-modal-next').addEventListener('click', () => advanceExplorerStep({}));
 }
 
-function openExplorerWizard(principle) {
+/** Client mirror of missingSteps() in src/core/coach/principle-explorer.ts. */
+function missingPrincipleSteps(p) {
+  const out = [];
+  if (!p.behavior || !String(p.behavior).trim()) out.push('behavior');
+  if (!p.antiPattern || !String(p.antiPattern).trim()) out.push('antipattern');
+  if (!Array.isArray(p.triggerQuestions) || p.triggerQuestions.length === 0) out.push('triggers');
+  if (!Array.isArray(p.examples) || p.examples.length === 0) out.push('examples');
+  return out;
+}
+
+function linesToList(text) {
+  return String(text || '')
+    .split(/\r?\n/)
+    .map((l) => l.replace(/^\s*(?:\d+[.)]|[-*•])\s*/, '').trim())
+    .filter(Boolean);
+}
+
+function currentExplorerStep() {
+  return explorerState.steps[explorerState.stepIdx];
+}
+
+/**
+ * Open the explorer. `principle` null = "Create with AI" (starts by naming
+ * the principle). `opts.steps` limits the run, e.g. to the empty fields.
+ */
+function openExplorerWizard(principle, opts = {}) {
+  clearAutoAdvance();
   explorerState.principle = {
     id: principle?.id,
     title: principle?.title || '',
     description: principle?.description || '',
-    category: principle?.category || 'meta',
+    category: principle?.category || 'work',
     priority: principle?.priority ?? 5,
     behavior: principle?.behavior || '',
     antiPattern: principle?.antiPattern,
@@ -4397,35 +4532,111 @@ function openExplorerWizard(principle) {
   };
   explorerState.history = [];
   explorerState.currentStepTurns = [];
-  explorerState.step = 'behavior';
-  explorerState.isFirstMessage = true;
+  explorerState.steps = Array.isArray(opts.steps) && opts.steps.length > 0 ? opts.steps.slice() : EXPLORER_STEPS.slice();
+  explorerState.stepIdx = 0;
   explorerState.pendingSuggested = null;
   explorerState.existingId = principle?.id || null;
-
-  $('#explorer-modal-title').textContent =
-    `Explore: ${explorerState.principle.title || '(new draft)'} — ${STEP_LABELS[explorerState.step]}`;
+  explorerState.busy = false;
+  explorerState.phase = principle ? 'step' : 'initial';
   $('#explorer-modal').hidden = false;
-  $('#explorer-modal-next').hidden = true;
-  renderExplorerStep();
-  // Auto-fire the opener turn.
-  fireExplorerStep('');
+  if (explorerState.phase === 'initial') {
+    renderExplorerInitial();
+  } else {
+    startExplorerStep();
+  }
 }
 
 function closeExplorerModal() {
+  clearAutoAdvance();
   $('#explorer-modal').hidden = true;
   $('#explorer-modal-body').innerHTML = '';
 }
 
-function renderExplorerStep() {
+function setExplorerChrome() {
+  const p = explorerState.principle;
+  const name = p.title || '(new principle)';
+  const step = currentExplorerStep();
+  let suffix = 'Create with AI';
+  if (explorerState.phase === 'step' && step) {
+    suffix = `${STEP_LABELS[step]} (${explorerState.stepIdx + 1}/${explorerState.steps.length})`;
+  } else if (explorerState.phase === 'review') {
+    suffix = 'Review';
+  }
+  $('#explorer-modal-title').textContent = `Explore: ${name} — ${suffix}`;
+  const inStep = explorerState.phase === 'step';
+  $('#explorer-modal-skip').hidden = !inStep;
+  const next = $('#explorer-modal-next');
+  next.hidden = !(inStep && explorerState.pendingSuggested);
+  next.textContent =
+    explorerState.stepIdx === explorerState.steps.length - 1 ? 'Accept & review' : 'Accept & next step';
+  next.disabled = explorerState.busy;
+  $('#explorer-modal-skip').disabled = explorerState.busy;
+}
+
+// ---------- Initial: name the principle ("Create with AI") ----------
+
+function renderExplorerInitial() {
+  setExplorerChrome();
   const body = $('#explorer-modal-body');
   body.innerHTML = '';
-  const wrap = h('div', { class: 'explorer-wrap', 'data-testid': `explorer-step-${explorerState.step}` });
-  // Step indicator
+  const wrap = h('div', { class: 'explorer-wrap', 'data-testid': 'explorer-initial' });
+  wrap.appendChild(
+    h(
+      'p',
+      { class: 'explorer-intro' },
+      'Name the principle in a few words. The coach then asks you, one step at a time, when it applies, what breaking it looks like, which questions should trigger it, and real examples. You review everything before it is saved.',
+    ),
+  );
+  const fields = {
+    title: input('Title', '', 'e.g. Pain + Reflection = Progress'),
+    description: textarea('What it means (one or two sentences)', '', 'In plain language.', 3),
+    category: select('Category', ['life', 'work', 'relationships', 'health', 'finance', 'meta'], 'work'),
+  };
+  for (const f of Object.values(fields)) wrap.appendChild(f.wrap);
+  const start = h('button', { class: 'btn-primary', 'data-testid': 'explorer-start' }, 'Start exploring');
+  start.addEventListener('click', () => {
+    const title = fields.title.input.value.trim();
+    if (!title) {
+      toast('Give the principle a title first.', 'err');
+      fields.title.input.focus();
+      return;
+    }
+    explorerState.principle.title = title;
+    explorerState.principle.description = fields.description.input.value.trim();
+    explorerState.principle.category = fields.category.input.value;
+    explorerState.phase = 'step';
+    startExplorerStep();
+  });
+  wrap.appendChild(start);
+  body.appendChild(wrap);
+  fields.title.input.focus();
+}
+
+// ---------- Steps ----------
+
+function startExplorerStep() {
+  clearAutoAdvance();
+  explorerState.currentStepTurns = [];
+  explorerState.pendingSuggested = null;
+  explorerState.autoHold = false;
+  renderExplorerStep();
+  fireExplorerStep('');
+}
+
+function renderExplorerStep() {
+  setExplorerChrome();
+  const step = currentExplorerStep();
+  const body = $('#explorer-modal-body');
+  body.innerHTML = '';
+  const wrap = h('div', { class: 'explorer-wrap', 'data-testid': `explorer-step-${step}` });
+  // Step indicator: only the steps this run walks.
   const steps = h('div', { class: 'explorer-steps' });
-  for (const s of EXPLORER_STEPS) {
-    const dot = h('span', { class: 'explorer-step-dot' + (s === explorerState.step ? ' active' : '') }, STEP_LABELS[s]);
-    steps.appendChild(dot);
-  }
+  explorerState.steps.forEach((s, i) => {
+    const cls =
+      'explorer-step-dot' + (i === explorerState.stepIdx ? ' active' : i < explorerState.stepIdx ? ' done' : '');
+    steps.appendChild(h('span', { class: cls }, STEP_LABELS[s]));
+  });
+  steps.appendChild(h('span', { class: 'explorer-step-dot' }, 'Review'));
   wrap.appendChild(steps);
   // Transcript
   const transcript = h('div', { class: 'explorer-transcript' });
@@ -4437,25 +4648,67 @@ function renderExplorerStep() {
     div.appendChild(content);
     transcript.appendChild(div);
   }
+  if (explorerState.busy) transcript.appendChild(h('div', { class: 'explorer-thinking' }, 'Coach thinking…'));
   wrap.appendChild(transcript);
+
+  // The suggestion, editable before it is accepted.
+  if (explorerState.pendingSuggested) {
+    const box = h('div', { class: 'explorer-suggestion', 'data-testid': 'explorer-suggestion' });
+    box.appendChild(
+      h('div', { class: 'explorer-suggestion-label' }, `Suggested ${STEP_LABELS[step].toLowerCase()} — edit it if it is not quite right`),
+    );
+    const ta = h('textarea', {
+      id: 'explorer-suggestion-input',
+      rows: step === 'priority' ? '2' : '4',
+      'data-testid': 'explorer-suggestion-input',
+    });
+    ta.value = explorerState.pendingSuggested;
+    ta.addEventListener('input', holdAutoAdvance);
+    ta.addEventListener('focus', holdAutoAdvance);
+    box.appendChild(ta);
+    box.appendChild(h('div', { class: 'explorer-countdown', id: 'explorer-countdown' }));
+    wrap.appendChild(box);
+  }
+
   // Composer
   const composer = h('div', { class: 'explorer-composer' });
-  const input = h('textarea', { rows: '3', placeholder: 'Type your answer…', 'data-testid': 'explorer-input' });
-  const sendBtn = h('button', { class: 'btn-primary', 'data-testid': 'explorer-send' }, 'Send');
-  sendBtn.addEventListener('click', () => {
-    const text = input.value.trim();
-    if (!text) return;
-    explorerState.currentStepTurns.push({ step: explorerState.step, role: 'user', content: text });
-    explorerState.isFirstMessage = false;
-    input.value = '';
-    renderExplorerStep();
-    fireExplorerStep(text);
+  const inputEl = h('textarea', {
+    rows: '3',
+    placeholder: explorerState.pendingSuggested
+      ? 'Not right yet? Tell the coach what is off… (Enter sends, Shift+Enter = new line)'
+      : 'Type your answer… (Enter sends, Shift+Enter = new line)',
+    'data-testid': 'explorer-input',
   });
-  composer.appendChild(input);
+  const sendBtn = h('button', { class: 'btn-primary', 'data-testid': 'explorer-send' }, 'Send');
+  const send = () => {
+    if (explorerState.busy) return;
+    const text = inputEl.value.trim();
+    if (!text) return;
+    clearAutoAdvance();
+    explorerState.autoHold = true;
+    explorerState.currentStepTurns.push({ step, role: 'user', content: text });
+    inputEl.value = '';
+    fireExplorerStep(text);
+  };
+  sendBtn.addEventListener('click', send);
+  inputEl.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) {
+      ev.preventDefault();
+      send();
+    }
+  });
+  inputEl.addEventListener('input', holdAutoAdvance);
+  sendBtn.disabled = explorerState.busy;
+  composer.appendChild(inputEl);
   composer.appendChild(sendBtn);
   wrap.appendChild(composer);
   body.appendChild(wrap);
-  // Working draft summary
+  body.appendChild(renderExplorerDraft());
+  transcript.scrollTop = transcript.scrollHeight;
+  if (!explorerState.busy && !explorerState.pendingSuggested) inputEl.focus();
+}
+
+function renderExplorerDraft() {
   const draft = h('div', { class: 'explorer-draft' });
   const p = explorerState.principle;
   const lines = [
@@ -4464,11 +4717,11 @@ function renderExplorerStep() {
     `Priority: ${p.priority}/10`,
     p.behavior ? `Behavior: ${truncateForExplorer(p.behavior, 100)}` : '',
     p.antiPattern ? `Anti-pattern: ${truncateForExplorer(p.antiPattern, 100)}` : '',
-    Array.isArray(p.triggerQuestions) && p.triggerQuestions.length > 0 ? `Triggers: ${p.triggerQuestions.length} q` : '',
+    Array.isArray(p.triggerQuestions) && p.triggerQuestions.length > 0 ? `Trigger questions: ${p.triggerQuestions.length}` : '',
     Array.isArray(p.examples) && p.examples.length > 0 ? `Examples: ${p.examples.length}` : '',
   ].filter(Boolean);
   draft.innerHTML = `<strong>Working draft</strong><br>` + lines.map((l) => `<span>${escHtml(l)}</span>`).join('<br>');
-  body.appendChild(draft);
+  return draft;
 }
 
 function truncateForExplorer(s, max) {
@@ -4477,46 +4730,88 @@ function truncateForExplorer(s, max) {
 }
 
 async function fireExplorerStep(userMessage) {
-  const body = $('#explorer-modal-body');
-  const thinking = h('div', { class: 'explorer-thinking' }, 'Coach thinking…');
-  body.appendChild(thinking);
+  const step = currentExplorerStep();
+  // Everything said in this step so far goes with the call, so the coach
+  // remembers its own question. The user's new message travels separately
+  // (the server appends it), so it is left out of the turns here.
+  const stepTurns = userMessage
+    ? explorerState.currentStepTurns.slice(0, -1)
+    : explorerState.currentStepTurns.slice();
+  explorerState.busy = true;
+  renderExplorerStep();
   try {
     const result = await fetchJSON('/api/principles/explore-step', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
         principle: explorerState.principle,
-        history: explorerState.history,
-        step: explorerState.step,
+        history: [...explorerState.history, ...stepTurns],
+        step,
         userMessage,
-        isFirstMessage: explorerState.isFirstMessage,
+        isFirstMessage: stepTurns.length === 0,
       }),
     });
-    explorerState.currentStepTurns.push({ step: explorerState.step, role: 'assistant', content: result.reply });
-    explorerState.isFirstMessage = false;
-    if (result.synthesised && result.suggested) {
-      explorerState.pendingSuggested = result.suggested;
-      $('#explorer-modal-next').hidden = false;
-    }
+    if ($('#explorer-modal').hidden || currentExplorerStep() !== step || explorerState.phase !== 'step') return;
+    explorerState.currentStepTurns.push({ step, role: 'assistant', content: result.reply });
+    explorerState.pendingSuggested = result.synthesised && result.suggested ? result.suggested : null;
+    explorerState.busy = false;
     renderExplorerStep();
+    if (explorerState.pendingSuggested && AUTO_ADVANCE_STEPS.includes(step) && !explorerState.autoHold) {
+      scheduleAutoAdvance();
+    }
   } catch (e) {
-    thinking.remove();
+    explorerState.busy = false;
+    renderExplorerStep();
     toast('Coach failed: ' + e.message, 'err');
   }
 }
 
+function scheduleAutoAdvance() {
+  clearAutoAdvance();
+  const el = $('#explorer-countdown');
+  if (el) {
+    el.innerHTML = '';
+    el.appendChild(document.createTextNode(`Accepting and moving on in ${AUTO_ADVANCE_MS / 1000} s… `));
+    const stay = h('button', { class: 'btn-link', 'data-testid': 'explorer-stay' }, 'Stay here');
+    stay.addEventListener('click', holdAutoAdvance);
+    el.appendChild(stay);
+  }
+  explorerState.autoTimer = setTimeout(() => {
+    explorerState.autoTimer = null;
+    advanceExplorerStep({});
+  }, AUTO_ADVANCE_MS);
+}
+
+function holdAutoAdvance() {
+  explorerState.autoHold = true;
+  clearAutoAdvance();
+}
+
+function clearAutoAdvance() {
+  if (explorerState.autoTimer) {
+    clearTimeout(explorerState.autoTimer);
+    explorerState.autoTimer = null;
+  }
+  const el = $('#explorer-countdown');
+  if (el) el.innerHTML = '';
+}
+
 async function advanceExplorerStep(opts) {
-  // Apply the pending suggestion (if any and not skipped).
-  if (!opts.skip && explorerState.pendingSuggested) {
+  if (explorerState.busy || explorerState.phase !== 'step') return;
+  clearAutoAdvance();
+  const step = currentExplorerStep();
+  if (!opts.skip) {
+    const edited = $('#explorer-suggestion-input');
+    const value = (edited ? edited.value : explorerState.pendingSuggested || '').trim();
+    if (!value) {
+      toast('No suggestion to accept yet — answer the coach, or skip the step.', 'err');
+      return;
+    }
     try {
       const r = await fetchJSON('/api/principles/apply-step', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          principle: explorerState.principle,
-          step: explorerState.step,
-          value: explorerState.pendingSuggested,
-        }),
+        body: JSON.stringify({ principle: explorerState.principle, step, value }),
       });
       explorerState.principle = { ...explorerState.principle, ...r.principle };
     } catch (e) {
@@ -4524,63 +4819,108 @@ async function advanceExplorerStep(opts) {
       return;
     }
   }
-  // Move the same-step turns into the global history so the next step has them.
+  // Move the same-step turns into the cross-step history so later steps build on them.
   explorerState.history = [...explorerState.history, ...explorerState.currentStepTurns];
   explorerState.currentStepTurns = [];
   explorerState.pendingSuggested = null;
-  $('#explorer-modal-next').hidden = true;
-  const idx = EXPLORER_STEPS.indexOf(explorerState.step);
-  if (idx === EXPLORER_STEPS.length - 1) {
-    // All steps done — save the principle.
-    await saveExploredPrinciple();
+  explorerState.stepIdx += 1;
+  if (explorerState.stepIdx >= explorerState.steps.length) {
+    explorerState.phase = 'review';
+    renderExplorerReview();
     return;
   }
-  explorerState.step = EXPLORER_STEPS[idx + 1];
-  explorerState.isFirstMessage = true;
-  $('#explorer-modal-title').textContent =
-    `Explore: ${explorerState.principle.title || '(new draft)'} — ${STEP_LABELS[explorerState.step]}`;
-  renderExplorerStep();
-  fireExplorerStep('');
+  startExplorerStep();
+}
+
+// ---------- Review: every field editable before saving ----------
+
+function renderExplorerReview() {
+  setExplorerChrome();
+  const p = explorerState.principle;
+  const body = $('#explorer-modal-body');
+  body.innerHTML = '';
+  const wrap = h('div', { class: 'explorer-wrap explorer-review', 'data-testid': 'explorer-review' });
+  wrap.appendChild(
+    h('p', { class: 'explorer-intro' }, 'Read it through and fix anything before it is saved. One trigger question or example per line.'),
+  );
+  const fields = {
+    title: input('Title', p.title, ''),
+    description: textarea('Description', p.description, '', 2),
+    category: select('Category', ['life', 'work', 'relationships', 'health', 'finance', 'meta'], p.category),
+    behavior: textarea('Behavior (when and how to apply it)', p.behavior, '', 3),
+    antiPattern: textarea('Anti-pattern (what breaking it looks like)', p.antiPattern || '', '', 3),
+    triggerQuestions: textarea('Trigger questions (one per line)', (p.triggerQuestions || []).join('\n'), '', 4),
+    examples: textarea('Examples (one per line)', (p.examples || []).join('\n'), '', 4),
+    priority: input('Priority (1-10)', String(p.priority ?? 5), '5', 'number'),
+  };
+  for (const f of Object.values(fields)) wrap.appendChild(f.wrap);
+  const actions = h('div', { class: 'explorer-review-actions' });
+  const discard = h('button', { class: 'btn-secondary' }, 'Discard');
+  discard.addEventListener('click', closeExplorerModal);
+  const save = h('button', { class: 'btn-primary', 'data-testid': 'explorer-save' }, explorerState.existingId ? 'Save changes' : 'Save principle');
+  save.addEventListener('click', async () => {
+    const title = fields.title.input.value.trim();
+    if (!title) {
+      toast('Title is required.', 'err');
+      return;
+    }
+    const pr = Math.max(1, Math.min(10, Math.round(Number(fields.priority.input.value) || 5)));
+    explorerState.principle = {
+      ...explorerState.principle,
+      title,
+      description: fields.description.input.value.trim(),
+      category: fields.category.input.value,
+      behavior: fields.behavior.input.value.trim(),
+      antiPattern: fields.antiPattern.input.value.trim(),
+      triggerQuestions: linesToList(fields.triggerQuestions.input.value),
+      examples: linesToList(fields.examples.input.value),
+      priority: pr,
+    };
+    save.disabled = true;
+    const ok = await saveExploredPrinciple();
+    if (!ok) save.disabled = false;
+  });
+  actions.appendChild(discard);
+  actions.appendChild(save);
+  wrap.appendChild(actions);
+  body.appendChild(wrap);
 }
 
 async function saveExploredPrinciple() {
   const p = explorerState.principle;
+  const payload = {
+    title: p.title,
+    description: p.description,
+    category: p.category,
+    behavior: p.behavior,
+    antiPattern: p.antiPattern || '',
+    triggerQuestions: p.triggerQuestions || [],
+    examples: p.examples || [],
+    priority: p.priority,
+  };
   try {
     if (explorerState.existingId) {
       await fetchJSON(`/api/principles/${explorerState.existingId}`, {
         method: 'PATCH',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          behavior: p.behavior,
-          antiPattern: p.antiPattern,
-          triggerQuestions: p.triggerQuestions,
-          examples: p.examples,
-          priority: p.priority,
-        }),
+        body: JSON.stringify(payload),
       });
-      toast(`Saved refined principle "${p.title}".`, 'ok');
+      toast(`Saved "${p.title}".`, 'ok');
     } else {
       await fetchJSON('/api/principles', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          title: p.title,
-          description: p.description,
-          category: p.category,
-          behavior: p.behavior,
-          antiPattern: p.antiPattern,
-          triggerQuestions: p.triggerQuestions,
-          examples: p.examples,
-          priority: p.priority,
-        }),
+        body: JSON.stringify(payload),
       });
-      toast(`Created new principle "${p.title}".`, 'ok');
+      toast(`Created "${p.title}".`, 'ok');
     }
     closeExplorerModal();
     await refreshState({ silent: true });
     if (state.route === 'principles') navigate('principles');
+    return true;
   } catch (e) {
     toast('Save failed: ' + e.message, 'err');
+    return false;
   }
 }
 

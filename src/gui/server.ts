@@ -91,6 +91,7 @@ import { generateVoiceGuide } from '../core/members/voice-guide.js';
 import { coachReply, newDecisionSession } from '../core/coach/decision-coach.js';
 import { ensureDecisionForCoachSession } from '../core/decisions/promote.js';
 import { recordDecision, resolveDecisionOutcome } from '../core/decisions/lifecycle.js';
+import { UserError } from '../core/errors.js';
 import { summarizeCalibration } from '../core/decisions/scoring.js';
 import { maybeEnqueueUserInput } from '../core/knowledge/ingest-queue.js';
 import {
@@ -397,20 +398,26 @@ export async function startUiServer(opts: UiServerOptions): Promise<UiServerHand
         return;
       }
       const now = nowIso();
+      const source = body.source && typeof body.source === 'object' ? body.source : {};
       const decision: Decision = {
         id: generateUUID(),
-        source: body.source ?? {},
+        source: {
+          discussionId: optionalString(source.discussionId),
+          decisionSessionId: optionalString(source.decisionSessionId),
+        },
         title: typeof body.title === 'string' && body.title.trim() ? body.title.trim() : body.decisionText.slice(0, 160),
         decisionText: body.decisionText.trim(),
         doorType: body.doorType === 'one-way' ? 'one-way' : 'two-way',
         domainValidity: body.domainValidity === 'kind' ? 'kind' : 'wicked',
-        verdictRecommendation: body.verdictRecommendation,
-        confidenceAtDecision: body.confidenceAtDecision,
-        signalsToWatch: Array.isArray(body.signalsToWatch) ? body.signalsToWatch : [],
-        status: body.status ?? 'open',
-        decisionQualityRating: body.decisionQualityRating,
-        reviewDueAt: body.reviewDueAt,
-        decidedAt: body.decidedAt,
+        verdictRecommendation: optionalString(body.verdictRecommendation),
+        confidenceAtDecision: cleanConfidence(body.confidenceAtDecision),
+        signalsToWatch: cleanSignals(body.signalsToWatch),
+        // A new decision is open or acted; "resolved" only comes from /outcome,
+        // which is what writes the calibration record.
+        status: body.status === 'acted' ? 'acted' : 'open',
+        decisionQualityRating: cleanRating(body.decisionQualityRating),
+        reviewDueAt: optionalIsoDate(body.reviewDueAt),
+        decidedAt: optionalIsoDate(body.decidedAt),
         createdAt: now,
         updatedAt: now,
       };
@@ -446,15 +453,17 @@ export async function startUiServer(opts: UiServerOptions): Promise<UiServerHand
     try {
       const decision = await resolveDecisionByIdOrPrefix(opts.storage, req.params.id, res);
       if (!decision) return;
-      const body = (req.body ?? {}) as Partial<Decision>;
-      const updated: Decision = {
-        ...decision,
-        ...body,
-        id: decision.id,
-        source: body.source ?? decision.source,
-        decisionQualityRating: decision.decisionQualityRating,
-        updatedAt: nowIso(),
-      };
+      const body = (req.body ?? {}) as Record<string, unknown>;
+      // Only the descriptive fields are editable here. Status, outcome, scores,
+      // forecast and timestamps change through /record and /outcome, so the
+      // calibration log can never disagree with the decision files.
+      const updated: Decision = { ...decision, updatedAt: nowIso() };
+      if (typeof body.title === 'string' && body.title.trim()) updated.title = body.title.trim();
+      if (typeof body.decisionText === 'string' && body.decisionText.trim()) updated.decisionText = body.decisionText.trim();
+      if ('signalsToWatch' in body) updated.signalsToWatch = cleanSignals(body.signalsToWatch);
+      if ('reviewDueAt' in body) updated.reviewDueAt = optionalIsoDate(body.reviewDueAt);
+      if ('outcomeNotes' in body && decision.status === 'resolved') updated.outcomeNotes = optionalString(body.outcomeNotes);
+      if (body.doorType === 'one-way' || body.doorType === 'two-way') updated.doorType = body.doorType;
       await opts.storage.updateDecision(updated);
       broadcast({ type: 'decision_updated', decision: updated });
       res.json(updated);
@@ -513,7 +522,7 @@ export async function startUiServer(opts: UiServerOptions): Promise<UiServerHand
       broadcast({ type: 'decision_resolved', decision: result.decision, calibrationRecord: result.calibrationRecord });
       res.json(result);
     } catch (error) {
-      sendError(res, 500, error);
+      sendError(res, error instanceof UserError ? 409 : 500, error);
     }
   });
 
@@ -3206,6 +3215,34 @@ async function resolveDiscussionByIdOrPrefix(
     return null;
   }
   return matches[0]!;
+}
+
+function optionalString(value: unknown): string | undefined {
+  return typeof value === 'string' && value.trim() ? value.trim() : undefined;
+}
+
+function optionalIsoDate(value: unknown): string | undefined {
+  if (typeof value !== 'string' || !value.trim()) return undefined;
+  return Number.isNaN(Date.parse(value)) ? undefined : value.trim();
+}
+
+function cleanSignals(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((s): s is string => typeof s === 'string' && s.trim() !== '').map((s) => s.trim());
+}
+
+function cleanRating(value: unknown): number | undefined {
+  const n = typeof value === 'string' ? Number(value) : value;
+  if (typeof n !== 'number' || !Number.isFinite(n)) return undefined;
+  return Math.min(100, Math.max(0, Math.round(n)));
+}
+
+function cleanConfidence(value: unknown): Decision['confidenceAtDecision'] {
+  if (!value || typeof value !== 'object') return undefined;
+  const v = value as Record<string, unknown>;
+  const p = typeof v.panelProbability === 'string' ? Number(v.panelProbability) : v.panelProbability;
+  if (typeof p !== 'number' || !Number.isFinite(p) || p < 0 || p > 100) return undefined;
+  return { panelProbability: p, verbalBand: typeof v.verbalBand === 'string' ? v.verbalBand : '' };
 }
 
 async function resolveDecisionByIdOrPrefix(

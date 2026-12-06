@@ -65,6 +65,45 @@ describe('decision storage and lifecycle', () => {
     expect(result.calibrationRecord?.perMember?.Ada?.brier).toBe(0.09);
     expect(await storage.loadCalibrationRecords()).toHaveLength(1);
   });
+
+  it('refuses to resolve the same decision twice', async () => {
+    const storage = tempStorage();
+    await storage.saveSettings({
+      ...DEFAULT_SETTINGS,
+      knowledgeWiki: { ...DEFAULT_SETTINGS.knowledgeWiki!, enabled: false },
+    });
+    await storage.saveDecision(openDecision());
+    const settings = await storage.loadSettings();
+    const first = await resolveDecisionOutcome({ storage, settings, decision: openDecision(), outcome: 'succeeded' });
+    await expect(
+      resolveDecisionOutcome({ storage, settings, decision: first.decision, outcome: 'failed' }),
+    ).rejects.toThrow(/already resolved/);
+    expect(await storage.loadCalibrationRecords()).toHaveLength(1);
+  });
+
+  it('does not score a decision that carried no forecast', async () => {
+    const storage = tempStorage();
+    await storage.saveSettings({
+      ...DEFAULT_SETTINGS,
+      knowledgeWiki: { ...DEFAULT_SETTINGS.knowledgeWiki!, enabled: false },
+    });
+    const { confidenceAtDecision: _omit, ...noForecast } = openDecision();
+    await storage.saveDecision(noForecast);
+    const result = await resolveDecisionOutcome({
+      storage,
+      settings: await storage.loadSettings(),
+      decision: noForecast,
+      outcome: 'succeeded',
+    });
+    expect(result.decision.status).toBe('resolved');
+    expect(result.calibrationRecord).toBeUndefined();
+    expect(await storage.loadCalibrationRecords()).toHaveLength(0);
+  });
+
+  it('ignores an id that is not a plain id', async () => {
+    const storage = tempStorage();
+    expect(await storage.loadDecisionById('../settings')).toBeNull();
+  });
 });
 
 function tempStorage(): FsStorageService {

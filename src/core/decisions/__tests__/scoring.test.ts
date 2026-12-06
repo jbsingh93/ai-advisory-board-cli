@@ -34,6 +34,15 @@ describe('decision scoring', () => {
     expect(scored.record.Ada).toEqual({ probability: 80, brier: 0.04 });
   });
 
+  it('scores a dissenter on the complement, so arguing against a success is not rewarded', () => {
+    const responses: Response[] = [response('m1', 'Ada', 80), response('m2', 'Grace', 90)];
+    // Grace argued for the other option at 90%; the chosen option succeeded.
+    const scored = perMemberBrier(responses, 1, new Set(['grace']));
+    expect(scored.scores.Ada).toBeCloseTo(0.04);
+    expect(scored.scores.Grace).toBeCloseTo(0.81);
+    expect(scored.record.Grace?.dissented).toBe(true);
+  });
+
   it('builds a calibration record without using decision quality as outcome score', () => {
     const decision: Decision = {
       id: 'd1',

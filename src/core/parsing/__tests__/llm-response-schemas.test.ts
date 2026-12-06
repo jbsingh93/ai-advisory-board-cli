@@ -42,8 +42,38 @@ describe('structuredResponsePayloadSchema — Phase 9 calibrated fields', () => 
       expect(ok.data.probability).toBe(55);
       expect(ok.data.pTrue).toBe(0.4);
     }
-    const bad = structuredResponsePayloadSchema.safeParse({ response: 'x', pTrue: 1.5 });
-    expect(bad.success).toBe(false);
+    // A bad calibrated field is dropped; the rest of the member's answer survives.
+    const bad = structuredResponsePayloadSchema.safeParse({ response: 'x', keyPoints: ['k'], pTrue: 1.5 });
+    expect(bad.success).toBe(true);
+    if (bad.success) {
+      expect(bad.data.pTrue).toBeUndefined();
+      expect(bad.data.keyPoints).toEqual(['k']);
+    }
+  });
+
+  it('keeps the member answer when calibrated fields come back malformed', () => {
+    const parsed = structuredResponsePayloadSchema.safeParse({
+      response: 'x',
+      actionSteps: ['do it'],
+      probability: null,
+      recommendation: null,
+      abstain: 'maybe',
+    });
+    expect(parsed.success).toBe(true);
+    if (parsed.success) {
+      expect(parsed.data.probability).toBeUndefined();
+      expect(parsed.data.recommendation).toBeUndefined();
+      expect(parsed.data.actionSteps).toEqual(['do it']);
+    }
+  });
+
+  it('reads "75%" as 75 and a 0-100 pTrue as a fraction', () => {
+    const parsed = structuredResponsePayloadSchema.safeParse({ response: 'x', probability: '75%', pTrue: 75 });
+    expect(parsed.success).toBe(true);
+    if (parsed.success) {
+      expect(parsed.data.probability).toBe(75);
+      expect(parsed.data.pTrue).toBe(0.75);
+    }
   });
 });
 
@@ -77,7 +107,20 @@ describe('new Decision Intelligence payload schemas', () => {
       decisionQualitySelfRating: 75,
     });
     expect(parsed.success).toBe(true);
-    const bad = boardVerdictPayloadSchema.safeParse({ decisionQualitySelfRating: 150 });
-    expect(bad.success).toBe(false);
+    // Out-of-range or unknown values drop the field, never the whole verdict.
+    const bad = boardVerdictPayloadSchema.safeParse({
+      recommendation: 'ship',
+      decisionQualitySelfRating: 150,
+      weakestLink: { element: 'information gap', note: 'n' },
+      evaluation: { matrix: [[1, 'high']] },
+    });
+    expect(bad.success).toBe(true);
+    if (bad.success) {
+      expect(bad.data.recommendation).toBe('ship');
+      expect(bad.data.decisionQualitySelfRating).toBeUndefined();
+      expect(bad.data.weakestLink?.element).toBeUndefined();
+      expect(bad.data.weakestLink?.note).toBe('n');
+      expect(bad.data.evaluation?.matrix).toBeUndefined();
+    }
   });
 });

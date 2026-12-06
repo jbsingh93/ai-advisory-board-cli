@@ -441,11 +441,13 @@ export class FsStorageService implements StorageService {
       const d = readJson<Decision | null>(join(this.p.decisions, f), null);
       if (d) out.push(d);
     }
-    out.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    out.sort((a, b) => String(b.createdAt ?? '').localeCompare(String(a.createdAt ?? '')));
     return out;
   }
 
   async loadDecisionById(id: string): Promise<Decision | null> {
+    // Ids are UUIDs; anything else (e.g. "../settings") must not reach the filesystem.
+    if (!/^[A-Za-z0-9-]+$/.test(id)) return null;
     const path = join(this.p.decisions, `${id}.json`);
     if (!existsSync(path)) return null;
     return readJson<Decision | null>(path, null);

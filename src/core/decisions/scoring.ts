@@ -43,22 +43,45 @@ export function latestResponsePerMember(discussion: Discussion): Response[] {
   return [...byMember.values()];
 }
 
+/**
+ * Score each member against the outcome of the decision that was taken.
+ *
+ * A member's `probability` means "how likely is MY recommendation right", not
+ * "how likely is the chosen option right". For a member who agreed with the
+ * chosen option the two are the same. For a dissenter (named in the verdict's
+ * dissent) we read it as the binary complement: 90% sure the other option was
+ * right means 10% that the chosen one works. Without this, a dissenter who
+ * argued against a decision that then succeeded would be rewarded for it.
+ */
 export function perMemberBrier(
   responses: Response[],
   actual: number,
+  dissenters: ReadonlySet<string> = new Set(),
 ): { scores: Record<string, number>; record: NonNullable<CalibrationRecord['perMember']> } {
   const scores: Record<string, number> = {};
   const record: NonNullable<CalibrationRecord['perMember']> = {};
   for (const response of responses) {
     const raw = response.structuredData?.probability;
     if (typeof raw !== 'number' || !Number.isFinite(raw)) continue;
-    const p = probabilityPercentToUnit(raw);
-    const score = brier(p, actual);
     const key = response.memberName || response.memberId;
+    const dissented = dissenters.has(normalizeName(key));
+    const pOwn = probabilityPercentToUnit(raw);
+    const p = dissented ? 1 - pOwn : pOwn;
+    const score = brier(p, actual);
     scores[key] = score;
-    record[key] = { probability: raw, brier: score };
+    record[key] = dissented ? { probability: raw, brier: score, dissented: true } : { probability: raw, brier: score };
   }
   return { scores, record };
+}
+
+function normalizeName(name: string): string {
+  return name.trim().toLowerCase();
+}
+
+/** Members whose position the verdict records as dissent. */
+export function verdictDissenters(discussion: Discussion | null | undefined): Set<string> {
+  const names = (discussion?.verdict?.dissent ?? []).map((d) => normalizeName(d.memberName ?? '')).filter(Boolean);
+  return new Set(names);
 }
 
 export function buildCalibrationRecord(opts: {
@@ -73,7 +96,7 @@ export function buildCalibrationRecord(opts: {
   const panelProbability = opts.decision.confidenceAtDecision?.panelProbability ?? 50;
   const p = probabilityPercentToUnit(panelProbability);
   const responses = opts.discussion ? latestResponsePerMember(opts.discussion) : [];
-  const member = perMemberBrier(responses, actual);
+  const member = perMemberBrier(responses, actual, verdictDissenters(opts.discussion));
   const createdAt = opts.createdAt ?? nowIso();
   const score = brier(p, actual);
 
@@ -114,7 +137,13 @@ export function summarizeCalibration(records: CalibrationRecord[], now = new Dat
   const brierAvg = count > 0 ? round6(scored.reduce((sum, r) => sum + r.brier, 0) / count) : null;
   const logAvg = count > 0 ? round6(scored.reduce((sum, r) => sum + r.logScore, 0) / count) : null;
   const oldest = scored[0]?.resolvedAt ? new Date(scored[0].resolvedAt) : null;
-  const days = oldest ? Math.max(1, (now.getTime() - oldest.getTime()) / 86_400_000) : 1;
+  // Velocity = decisions resolved in the last 30 days. (Extrapolating a rate
+  // from the oldest record made one decision resolved today read as "30/30d".)
+  const since = now.getTime() - 30 * 86_400_000;
+  const recent = scored.filter((r) => {
+    const t = Date.parse(r.resolvedAt ?? '');
+    return Number.isFinite(t) && t >= since && t <= now.getTime() + 86_400_000;
+  }).length;
 
   const bucketDefs = [
     { label: '0-39%', min: 0, max: 39 },
@@ -150,7 +179,7 @@ export function summarizeCalibration(records: CalibrationRecord[], now = new Dat
     count,
     brier: brierAvg,
     logScore: logAvg,
-    velocity: round6((count / days) * 30),
+    velocity: recent,
     buckets,
     perMember: [...memberTotals.entries()]
       .map(([memberName, v]) => ({ memberName, count: v.count, brier: round6(v.sum / v.count) }))

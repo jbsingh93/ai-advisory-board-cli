@@ -392,7 +392,8 @@ export interface CalibrationRecord {
   outcome: 'succeeded' | 'partial' | 'failed' | 'learning';
   brier: number;
   logScore: number;
-  perMember?: Record<string, { probability: number; brier: number }>;
+  /** `dissented`: scored as 1 - probability, since the member argued for another option. */
+  perMember?: Record<string, { probability: number; brier: number; dissented?: boolean }>;
   createdAt: string;
 }
 

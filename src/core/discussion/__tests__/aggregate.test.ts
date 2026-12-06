@@ -27,7 +27,26 @@ describe('surprisinglyPopular', () => {
     cluster('wait', ['D'], 'wait and gather data'),
   ];
 
-  it('elevates the informed minority when the majority over-predicts itself', () => {
+  it('elevates the informed minority when it has real support and the majority over-predicts itself', () => {
+    const judgments: MemberJudgment[] = [
+      { name: 'A', recommendation: 'ship now', metaPrediction: 'most will ship the pivot now' },
+      { name: 'B', recommendation: 'ship now', metaPrediction: 'others will ship the pivot now' },
+      { name: 'C', recommendation: 'ship now', metaPrediction: 'they will ship the pivot now' },
+      { name: 'E', recommendation: 'ship now', metaPrediction: 'they will ship the pivot now' },
+      { name: 'D', recommendation: 'wait', metaPrediction: 'they will mostly ship the pivot now' },
+      { name: 'F', recommendation: 'wait', metaPrediction: 'most ship the pivot now' },
+    ];
+    const sixClusters: StanceCluster[] = [
+      { label: 'ship now', memberNames: ['A', 'B', 'C', 'E'], representativeStance: 'ship the pivot now' },
+      { label: 'wait', memberNames: ['D', 'F'], representativeStance: 'wait a quarter' },
+    ];
+    const out = surprisinglyPopular(judgments, sixClusters, SETTINGS);
+    expect(out.method).toBe('surprisingly-popular');
+    expect(out.winningStance).toBe('wait');
+    expect(out.surprisinglyPopularStance).toBe('wait');
+  });
+
+  it('never lets a lone dissenter win just because everyone predicted the majority', () => {
     const judgments: MemberJudgment[] = [
       { name: 'A', recommendation: 'ship now', metaPrediction: 'most will ship the pivot now' },
       { name: 'B', recommendation: 'ship now', metaPrediction: 'others will ship the pivot now' },
@@ -35,8 +54,9 @@ describe('surprisinglyPopular', () => {
       { name: 'D', recommendation: 'wait', metaPrediction: 'they will mostly ship the pivot now' },
     ];
     const out = surprisinglyPopular(judgments, clusters, SETTINGS);
-    expect(out.method).toBe('surprisingly-popular');
-    expect(out.winningStance).toBe('wait');
+    expect(out.method).toBe('confidence-weighted');
+    expect(out.winningStance).toBe('ship now');
+    // Still reported, so the verdict can mention the signal.
     expect(out.surprisinglyPopularStance).toBe('wait');
   });
 

@@ -1,6 +1,7 @@
 import type { AppSettings, Decision, StorageService } from '../../storage/types.js';
 import { maybeEnqueueUserInput } from '../knowledge/ingest-queue.js';
 import { generateUUID, nowIso } from '../utils.js';
+import { UserError } from '../errors.js';
 import { buildCalibrationRecord, outcomeToBinary, type DecisionOutcome, type ScorableDecisionOutcome } from './scoring.js';
 
 export async function resolveDecisionByIdOrPrefix(storage: StorageService, id: string): Promise<Decision | null> {
@@ -36,6 +37,14 @@ export async function resolveDecisionOutcome(opts: {
   outcome: DecisionOutcome;
   notes?: string;
 }): Promise<{ decision: Decision; calibrationRecord?: import('../../storage/types.js').CalibrationRecord }> {
+  if (opts.decision.status === 'resolved') {
+    // Resolving twice would append a second calibration record for the same
+    // decision and count it double in every Brier average.
+    throw new UserError(
+      `Decision ${opts.decision.id.slice(0, 8)} is already resolved (${opts.decision.outcome ?? 'no outcome'}).`,
+      'An outcome is recorded once. Add context to the decision notes instead.',
+    );
+  }
   const now = nowIso();
   const previousQuality = opts.decision.decisionQualityRating;
   const base: Decision = {
@@ -49,7 +58,10 @@ export async function resolveDecisionOutcome(opts: {
 
   let updated = base;
   let calibrationRecord: import('../../storage/types.js').CalibrationRecord | undefined;
-  if (outcomeToBinary(opts.outcome) !== undefined) {
+  // Only decisions that carried a forecast are scored. A decision without one
+  // (e.g. from the decision coach) would otherwise count as a 50% forecast and
+  // drag every calibration number toward chance.
+  if (outcomeToBinary(opts.outcome) !== undefined && base.confidenceAtDecision) {
     const discussion = base.source.discussionId ? await opts.storage.loadDiscussionById(base.source.discussionId) : null;
     const scored = buildCalibrationRecord({
       decision: base,

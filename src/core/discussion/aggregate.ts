@@ -273,31 +273,53 @@ export function surprisinglyPopular(
     settings.decisionIntelligence?.aggregation !== 'confidence-weighted' &&
     metas.length >= Math.max(2, Math.ceil(N / 2));
 
+  // Confidence-weighted plurality: highest summed probability (fallback to count).
+  const score = clusters.map((c, i) => {
+    const probs = usable
+      .filter((j) => c.memberNames.includes(j.name) && typeof j.probability === 'number')
+      .map((j) => j.probability!);
+    return probs.length ? probs.reduce((a, b) => a + b, 0) : actual[i]!;
+  });
+  const plurality = argmax(score);
+
   if (!enoughMetas) {
-    // Confidence-weighted plurality: highest summed probability (fallback to count).
-    const score = clusters.map((c) => {
-      const probs = usable
-        .filter((j) => c.memberNames.includes(j.name) && typeof j.probability === 'number')
-        .map((j) => j.probability!);
-      return probs.length ? probs.reduce((a, b) => a + b, 0) : actual[clusters.indexOf(c)]!;
-    });
-    return { winningStance: clusters[argmax(score)]!.label, method: 'confidence-weighted' };
+    return { winningStance: clusters[plurality]!.label, method: 'confidence-weighted' };
   }
 
+  // Surprisingly popular (Prelec): the stance more endorsed than predicted.
+  // Compare shares, not raw counts, since not every member gives a meta-prediction.
   const predicted = clusters.map(() => 0);
+  let metaCount = 0;
   for (const j of usable) {
     const meta = (j.metaPrediction ?? '').trim();
     if (!meta) continue;
     const idx = assignToCluster(meta, clusters);
-    if (idx >= 0) predicted[idx]!++;
+    if (idx >= 0) {
+      predicted[idx]!++;
+      metaCount++;
+    }
   }
-  // Surprisingly popular = the stance more endorsed than predicted.
-  const sp = clusters.map((_, i) => actual[i]! - predicted[i]!);
-  const winner = argmax(sp);
+  const sp = clusters.map((_, i) => actual[i]! / N - (metaCount ? predicted[i]! / metaCount : 0));
+  const spWinner = argmax(sp);
+
+  // Members predict the majority with one vote each, not a share distribution.
+  // When they predict correctly, every minority stance looks "surprisingly
+  // popular", so a lone dissenter would win. Let SP overturn the plurality only
+  // when the SP stance has real support (at least two members and a third of
+  // the panel). Otherwise keep the plurality and report the SP stance as a signal.
+  const spSupport = actual[spWinner]!;
+  const spCanWin = spWinner === plurality || (spSupport >= 2 && spSupport >= Math.ceil(N / 3));
+  if (!spCanWin) {
+    return {
+      winningStance: clusters[plurality]!.label,
+      method: 'confidence-weighted',
+      surprisinglyPopularStance: clusters[spWinner]!.label,
+    };
+  }
   return {
-    winningStance: clusters[winner]!.label,
+    winningStance: clusters[spWinner]!.label,
     method: 'surprisingly-popular',
-    surprisinglyPopularStance: clusters[winner]!.label,
+    surprisinglyPopularStance: clusters[spWinner]!.label,
   };
 }
 

@@ -19,6 +19,7 @@ import { registerBoardCommand } from './commands/board.js';
 import { registerPrinciplesCommand } from './commands/principles.js';
 import { registerCoachCommand } from './commands/coach.js';
 import { registerDecideCommand } from './commands/decide.js';
+import { registerBlindSpotsCommand } from './commands/blindspots.js';
 import { registerActionsCommand } from './commands/actions.js';
 import { registerSkillsCommand } from './commands/skills.js';
 
@@ -69,6 +70,7 @@ export async function runCli(argv: string[]): Promise<void> {
   registerPrinciplesCommand(program);
   registerCoachCommand(program);
   registerDecideCommand(program);
+  registerBlindSpotsCommand(program);
   registerActionsCommand(program);
   registerSkillsCommand(program);
 

@@ -5,11 +5,17 @@ import { Command } from 'commander';
 import { closeContext, openContext } from './_context.js';
 import { c } from '../ui/colors.js';
 import { UserError } from '../core/errors.js';
-import { ensureDecisionForDiscussion } from '../core/decisions/promote.js';
+import { applyDecisionContext, ensureDecisionForDiscussion } from '../core/decisions/promote.js';
+import {
+  addDecisionContextOptions,
+  decisionContextFromFlags,
+  principleTitles,
+  type DecisionContextFlags,
+} from '../core/decisions/decision-context.js';
 import { recordDecision, resolveDecisionByIdOrPrefix, resolveDecisionOutcome } from '../core/decisions/lifecycle.js';
 import { summarizeCalibration } from '../core/decisions/scoring.js';
 import { shortId } from '../ui/render-discussion.js';
-import type { Decision, Discussion, StorageService } from '../storage/types.js';
+import type { Decision, Discussion, Principle, StorageService } from '../storage/types.js';
 
 const OUTCOMES = ['succeeded', 'partial', 'failed', 'learning'] as const;
 type Outcome = (typeof OUTCOMES)[number];
@@ -63,7 +69,7 @@ function registerShow(parent: Command): void {
           process.stdout.write(JSON.stringify({ decision }, null, 2) + '\n');
           return;
         }
-        process.stdout.write(renderDecisionDetail(decision));
+        process.stdout.write(renderDecisionDetail(decision, await ctx.storage.loadPrinciples()));
       } finally {
         await closeContext(ctx);
       }
@@ -71,15 +77,19 @@ function registerShow(parent: Command): void {
 }
 
 function registerRecord(parent: Command): void {
-  parent
-    .command('record <id> <decisionText>')
-    .description('mark an open decision as acted')
-    .action(async (id: string, decisionText: string) => {
+  addDecisionContextOptions(
+    parent
+      .command('record <id> <decisionText>')
+      .description('mark an open decision as acted; add the criteria and principles it rests on'),
+  ).action(async (id: string, decisionText: string, flags: DecisionContextFlags) => {
       const ctx = await openContext(parent);
       try {
         const decision = await resolveDecisionByIdOrPrefix(ctx.storage, id);
         if (!decision) throw new UserError(`No decision matches "${id}"`);
-        const updated = await recordDecision({ storage: ctx.storage, decision, decisionText });
+        const input = decisionContextFromFlags(flags, await ctx.storage.loadPrinciples());
+        const recorded = await recordDecision({ storage: ctx.storage, decision, decisionText });
+        const updated = applyDecisionContext(recorded, input);
+        await ctx.storage.updateDecision(updated);
         if (ctx.json) {
           process.stdout.write(JSON.stringify({ decision: updated }, null, 2) + '\n');
           return;
@@ -124,23 +134,27 @@ function registerOutcome(parent: Command): void {
 }
 
 function registerFromDiscussion(parent: Command): void {
-  parent
-    .command('from-discussion <id>')
-    .description('promote a discussion verdict into an open Decision')
-    .action(async (id: string) => {
+  addDecisionContextOptions(
+    parent
+      .command('from-discussion <id>')
+      .description('promote a discussion verdict into an open Decision (with its criteria and principles)'),
+  ).action(async (id: string, flags: DecisionContextFlags) => {
       const ctx = await openContext(parent);
       try {
         const discussion = await resolveDiscussion(ctx.storage, id);
         if (!discussion.verdict) {
           throw new UserError('Discussion has no Board Verdict to promote.', 'Run `aab discuss verdict <id>` first.');
         }
-        const result = await ensureDecisionForDiscussion(ctx.storage, discussion);
+        const input = decisionContextFromFlags(flags, await ctx.storage.loadPrinciples());
+        const result = await ensureDecisionForDiscussion(ctx.storage, discussion, input);
         if (!result) throw new UserError('Could not promote discussion verdict.');
         if (ctx.json) {
           process.stdout.write(JSON.stringify({ decision: result.decision, created: result.created }, null, 2) + '\n');
           return;
         }
-        process.stdout.write(`${c.ok('✓')} ${result.created ? 'Created' : 'Already tracking'} decision ${shortId(result.decision.id)}.\n`);
+        const verb = result.created ? 'Created' : 'Updated';
+        process.stdout.write(`${c.ok('✓')} ${verb} decision ${shortId(result.decision.id)}. Review due ${result.decision.reviewDueAt?.slice(0, 10) ?? 'n/a'}.\n`);
+        printMissingContext(result.decision);
       } finally {
         await closeContext(ctx);
       }
@@ -207,7 +221,19 @@ function renderDecisionRow(d: Decision): string {
   return `${shortId(d.id)}  ${d.status.padEnd(8)}  ${d.doorType.padEnd(7)}${conf.padEnd(18)}  ${d.title}${due ? c.warn(` (${due.trim()})`) : ''}`;
 }
 
-function renderDecisionDetail(d: Decision): string {
+/** Nudge toward Dalio 5.9b when a decision is written down without its criteria. */
+function printMissingContext(d: Decision): void {
+  const missing: string[] = [];
+  if (!d.criteria?.length) missing.push('criteria (--criterion)');
+  if (!d.principleIds?.length) missing.push('principles (--principle)');
+  if (missing.length > 0) {
+    process.stdout.write(
+      c.hint(`  No ${missing.join(' or ')} yet. Without them the outcome cannot be traced back to what you decided on.\n`),
+    );
+  }
+}
+
+function renderDecisionDetail(d: Decision, principles: Principle[] = []): string {
   const lines = [
     `${c.brand('Decision')} ${shortId(d.id)}`,
     `${c.hint('status:')} ${d.status}`,
@@ -221,6 +247,8 @@ function renderDecisionDetail(d: Decision): string {
   if (d.outcome) lines.push(`${c.hint('outcome:')} ${d.outcome}${d.brierScore !== undefined ? ` · Brier ${d.brierScore}` : ''}`);
   if (d.outcomeNotes) lines.push(`${c.hint('notes:')} ${d.outcomeNotes}`);
   if (d.signalsToWatch.length > 0) lines.push(`${c.hint('signals:')} ${d.signalsToWatch.join('; ')}`);
+  if (d.criteria?.length) lines.push(`${c.hint('criteria:')} ${d.criteria.join('; ')}`);
+  if (d.principleIds?.length) lines.push(`${c.hint('principles:')} ${principleTitles(d.principleIds, principles).join('; ')}`);
   return lines.join('\n') + '\n';
 }
 

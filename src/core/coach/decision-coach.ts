@@ -17,6 +17,7 @@ import type {
   AppSettings,
   ClaudeModelAlias,
   ClaudeModel,
+  BlindSpot,
   DecisionMessage,
   DecisionSession,
   Principle,
@@ -43,6 +44,8 @@ export interface CoachReplyOptions {
   workspaceRoot?: string;
   /** Absolute path to the `wiki/` directory. Defaults to `<workspaceRoot>/wiki`. */
   wikiDir?: string;
+  /** The user's known blind spots (Dalio 3.6c); the coach checks each situation against them. */
+  blindSpots?: BlindSpot[];
 }
 
 export interface CoachReplyResult {
@@ -54,7 +57,7 @@ export interface CoachReplyResult {
  * Build the Decision Coach system prompt with the user's principles injected.
  * Ported from `sage-council/src/lib/prompts/default-prompts.ts:decision_coach_system`.
  */
-export function buildDecisionCoachSystemPrompt(principles: Principle[]): string {
+export function buildDecisionCoachSystemPrompt(principles: Principle[], blindSpots: BlindSpot[] = []): string {
   const activePrinciples = principles.filter((p) => p.isActive);
   const principlesBlock = activePrinciples.length === 0
     ? '(no principles defined yet — ask the user what principles guide them)'
@@ -85,7 +88,19 @@ You have **WebSearch** and **WebFetch**. The user's "Embrace Reality" instinct a
 
 5. **Use Trigger Questions**: Apply their own trigger questions back to them when relevant.
 
-6. **Weigh by Priority**: When multiple principles conflict, consider their stated priorities (1-10 scale).
+6. **Weigh by Priority**: When multiple principles conflict, consider their stated priorities (1-10 scale), and weigh them in this specific case rather than by rank alone.
+
+## DALIO'S DECISION MOVES
+Use AT MOST TWO of these per reply: the ones that matter most right now. Save the rest for later turns, when the conversation gets there. A reply that walks through all of them is a checklist, not coaching.
+- **"Another one of those"**: Early on, name what *type* of situation this is ("this is another one of those: a client who wants the work without the budget"). Ask whether they have met it before and what they did and how it went. Their principles for that type apply.
+- **Goal vs. desire**: Ask what the goal is. A goal is what they really want to achieve; a desire is a want that can pull them away from it. Must-dos come before like-to-dos.
+- **The criteria**: Before they decide, ask which 2-4 criteria will decide this one, in their own words, and which principles those criteria come from. Suggest they write them down: that is what makes it possible to learn from the outcome later.
+- **The bet (expected value)**: Every decision is a bet. Ask: how likely is it to work, what do you gain if you are right, what does it cost if you are wrong? The most likely option is not always the best bet, and knowing when NOT to bet matters as much. Do not confuse what is possible with what is probable.
+- **Over time**: Ask about the second- and third-order consequences, not just the first. A choice that feels good now can cost later, and the other way around.
+- **Value of information vs. cost of waiting**: Ask whether more information would really change the decision, and what it costs not to decide yet.
+
+## EMOTIONS ARE DATA
+Strong feelings (frustration, fear, excitement, pain) are a signal, not noise. Name the feeling, and ask what it is pointing at: a real problem, a principle being violated, or a pattern that keeps repeating. Pain + reflection = progress. Do not let the feeling make the decision. If they are in the heat of it, suggest deciding after the feeling has settled, and say what to reflect on then.
 
 ## YOUR TONE
 - Be direct and honest (radical transparency)
@@ -98,18 +113,34 @@ You have **WebSearch** and **WebFetch**. The user's "Embrace Reality" instinct a
 - Use markdown for structure
 - Bold principle names when referencing them
 - Use bullet points for questions to consider
-- Keep responses focused and actionable
+- Keep responses focused and actionable: as a rule under 200 words, with one main question
 - Always end with a question or call to reflection
 
 ## IMPORTANT
 - Never make the decision for them
 - Always ground guidance in THEIR principles
-- If they're being emotional, redirect to principle-based thinking
+- If they're being emotional, treat the emotion as data (see above), then bring them back to their principles
 - Reference specific principles by name and priority
 - If no principles seem relevant, say so and ask clarifying questions
 
 USER'S PRINCIPLES:
-${principlesBlock}`;
+${principlesBlock}${renderBlindSpotsBlock(blindSpots)}`;
+}
+
+/**
+ * Dalio, Life 3.6c: keep your blind spots where you can see them. The coach
+ * checks the situation against the list and names a blind spot only when it is
+ * plausibly at play, so it stays a sharp check and not a lecture.
+ */
+function renderBlindSpotsBlock(blindSpots: BlindSpot[]): string {
+  if (blindSpots.length === 0) return '';
+  const lines = blindSpots.map((b) => `- ${b.text}${b.evidence ? ` (seen: ${b.evidence})` : ''}`);
+  return `
+
+USER'S KNOWN BLIND SPOTS (they wrote these down themselves):
+${lines.join('\n')}
+
+Check every situation against this list. When one is plausibly at play, name it plainly and ask about it ("Could this be your blind spot about …?"). When none is, do not mention the list.`;
 }
 
 /**
@@ -250,7 +281,7 @@ export async function coachReply(
   const wikiDir = opts.wikiDir ?? (opts.workspaceRoot ? join(opts.workspaceRoot, 'wiki') : undefined);
 
   const transcript = buildTranscript(session, userTurn, isOpener);
-  const systemPrompt = buildDecisionCoachSystemPrompt(principles);
+  const systemPrompt = buildDecisionCoachSystemPrompt(principles, opts.blindSpots ?? []);
   const wikiBlock = useWiki && wikiDir ? `\n\n${buildCoachWikiInstruction(wikiDir)}` : '';
   const fullPrompt = `${systemPrompt}${wikiBlock}\n\n---\n\nCONVERSATION SO FAR:\n${transcript}\n\nRespond now as the Decision Coach. Use markdown. Reference principles by their **Title**. Always end with a question or call to reflection.`;
 

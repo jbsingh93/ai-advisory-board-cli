@@ -15,6 +15,7 @@ import {
   BusinessProfile,
   ActionItem,
   CalibrationRecord,
+  BlindSpot,
   Decision,
   DecisionSession,
   DEFAULT_SETTINGS,
@@ -173,6 +174,17 @@ export class FsStorageService implements StorageService {
 
   async loadPrinciples(): Promise<Principle[]> {
     return readJson<Principle[]>(this.p.principles, []);
+  }
+
+  async loadBlindSpots(): Promise<BlindSpot[]> {
+    const raw = readJson<unknown>(this.p.blindSpots, []);
+    return Array.isArray(raw)
+      ? (raw as BlindSpot[]).filter((b) => b && typeof b.id === 'string' && typeof b.text === 'string')
+      : [];
+  }
+
+  async saveBlindSpots(blindSpots: BlindSpot[]): Promise<void> {
+    writeJsonAtomic(this.p.blindSpots, blindSpots, { snapshotDir: this.p.snapshots });
   }
 
   async savePrinciple(principle: Principle): Promise<void> {

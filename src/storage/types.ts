@@ -342,6 +342,21 @@ export interface BoardVerdict {
 }
 
 /**
+ * A known blind spot of the user (Dalio, Life 3.6c: "write down your blind
+ * spots and keep them where you can see them"). The decision coach checks every
+ * situation against this list.
+ */
+export interface BlindSpot {
+  id: string;
+  /** The blind spot as a trait or pattern, e.g. "says yes to work under revenue pressure". */
+  text: string;
+  /** Where it was seen, so it stays grounded in real cases. */
+  evidence?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/**
  * A first-class decision record (Gap 3 §4.1). Closes the loop: advice → an
  * actual call → a tracked outcome → a calibration score.
  */
@@ -358,6 +373,14 @@ export interface Decision {
   confidenceAtDecision?: { panelProbability: number; verbalBand: string };
   /** From verdict.whatWouldChangeThis. */
   signalsToWatch: string[];
+  /**
+   * Principles this decision rested on (ids). Dalio, Life 5.9b: notice your
+   * criteria while you decide and write them down, so the outcome can later be
+   * held up against them and the principle refined (5.9c).
+   */
+  principleIds?: string[];
+  /** The criteria that decide this one, in the user's own words. */
+  criteria?: string[];
   status: 'open' | 'acted' | 'resolved';
   outcome?: 'succeeded' | 'partial' | 'failed' | 'learning';
   outcomeNotes?: string;
@@ -936,6 +959,10 @@ export interface StorageService {
   saveBoard(board: Board): Promise<void>;
   updateBoard(board: Board): Promise<void>;
   deleteBoard(id: string): Promise<void>;
+
+  // Blind spots (Dalio, Life 3.6c): the user's known weaknesses, checked by the coach
+  loadBlindSpots(): Promise<BlindSpot[]>;
+  saveBlindSpots(blindSpots: BlindSpot[]): Promise<void>;
 
   // Principles
   loadPrinciples(): Promise<Principle[]>;

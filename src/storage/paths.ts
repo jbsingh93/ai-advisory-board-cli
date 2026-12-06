@@ -112,6 +112,7 @@ export function paths(root: string): {
   members: string;
   boards: string;
   principles: string;
+  blindSpots: string;
   decisionSessions: string;
   explorerSessions: string;
   decisions: string;
@@ -157,6 +158,7 @@ export function paths(root: string): {
     members: join(root, 'members.json'),
     boards: join(root, 'boards.json'),
     principles: join(root, 'principles.json'),
+    blindSpots: join(root, 'blind-spots.json'),
     decisionSessions: join(root, 'decision-sessions'),
     explorerSessions: join(root, 'explorer-sessions'),
     decisions: join(root, 'decisions'),

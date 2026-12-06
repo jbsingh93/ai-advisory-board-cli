@@ -1556,7 +1556,7 @@ export async function startUiServer(opts: UiServerOptions): Promise<UiServerHand
           const settings = await opts.storage.loadSettings();
           const principles = await opts.storage.loadPrinciples();
           broadcast({ type: 'coach_thinking', sessionId: session.id });
-          const { session: updated, reply } = await coachReply(session, principles, '', settings, coachWikiOpts(session));
+          const { session: updated, reply } = await coachReply(session, principles, '', settings, { ...coachWikiOpts(session), blindSpots: await opts.storage.loadBlindSpots() });
           await opts.storage.updateDecisionSession(updated);
           broadcast({ type: 'coach_message', sessionId: updated.id, message: reply, session: updated });
         } catch (error) {
@@ -1602,7 +1602,7 @@ export async function startUiServer(opts: UiServerOptions): Promise<UiServerHand
           const settings = await opts.storage.loadSettings();
           const principles = await opts.storage.loadPrinciples();
           const content = body.content!.trim();
-          const { session: updated, reply } = await coachReply(session!, principles, content, settings, coachWikiOpts(session!));
+          const { session: updated, reply } = await coachReply(session!, principles, content, settings, { ...coachWikiOpts(session!), blindSpots: await opts.storage.loadBlindSpots() });
           await opts.storage.updateDecisionSession(updated);
           broadcast({ type: 'coach_message', sessionId: updated.id, message: reply, session: updated });
 

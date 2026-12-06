@@ -1,0 +1,539 @@
+{
+  "query": "abs:\"value of information\" OR abs:\"expected utility\" OR abs:\"decision tree\" OR abs:\"influence diagram\"",
+  "count": 30,
+  "results": [
+    {
+      "id": "http://arxiv.org/abs/1302.1535v1",
+      "title": "Myopic Value of Information in Influence Diagrams",
+      "authors": [
+        "Soren L. Dittmer",
+        "Finn Verner Jensen"
+      ],
+      "published": "2013-02-06T15:55:04Z",
+      "updated": "2013-02-06T15:55:04Z",
+      "summary": "We present a method for calculation of myopic value of information in influence diagrams (Howard & Matheson, 1981) based on the strong junction tree framework (Jensen, Jensen & Dittmer, 1994). The difference in instantiation order in the influence diagrams is reflected in the corresponding junction trees by the order in which the chance nodes are marginalized. This order of marginalization can be changed by table expansion and in effect the same junction tree with expanded tables may be used for calculating the expected utility for scenarios with different instantiation order. We also compare our method to the classic method of modeling different instantiation orders in the same influence diagram.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/1302.1535v1",
+      "comment": "Appears in Proceedings of the Thirteenth Conference on Uncertainty in Artificial Intelligence (UAI1997)"
+    },
+    {
+      "id": "http://arxiv.org/abs/1607.08485v2",
+      "title": "A symbolic algebra for the computation of expected utilities in multiplicative influence diagrams",
+      "authors": [
+        "Manuele Leonelli",
+        "Eva Riccomagno",
+        "Jim Q. Smith"
+      ],
+      "published": "2016-07-28T14:47:52Z",
+      "updated": "2017-01-18T09:54:13Z",
+      "summary": "Influence diagrams provide a compact graphical representation of decision problems. Several algorithms for the quick computation of their associated expected utilities are available in the literature. However, often they rely on a full quantification of both probabilistic uncertainties and utility values. For problems where all random variables and decision spaces are finite and discrete, here we develop a symbolic way to calculate the expected utilities of influence diagrams that does not require a full numerical representation. Within this approach expected utilities correspond to families of polynomials. After characterizing their polynomial structure, we develop an efficient symbolic algorithm for the propagation of expected utilities through the diagram and provide an implementation of this algorithm using a computer algebra system. We then characterize many of the standard manipulations of influence diagrams as transformations of polynomials. We also generalize the decision analytic framework of these diagrams by defining asymmetries as operations over the expected utility polynomials.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/1607.08485v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/1309.6839v1",
+      "title": "Solving Limited-Memory Influence Diagrams Using Branch-and-Bound Search",
+      "authors": [
+        "Arindam Khaled",
+        "Eric A. Hansen",
+        "Changhe Yuan"
+      ],
+      "published": "2013-09-26T12:41:55Z",
+      "updated": "2013-09-26T12:41:55Z",
+      "summary": "A limited-memory influence diagram (LIMID) generalizes a traditional influence diagram by relaxing the assumptions of regularity and no-forgetting, allowing a wider range of decision problems to be modeled. Algorithms for solving traditional influence diagrams are not easily generalized to solve LIMIDs, however, and only recently have exact algorithms for solving LIMIDs been developed. In this paper, we introduce an exact algorithm for solving LIMIDs that is based on branch-and-bound search. Our approach is related to the approach of solving an influence diagram by converting it to an equivalent decision tree, with the difference that the LIMID is converted to a much smaller decision graph that can be searched more efficiently.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/1309.6839v1",
+      "comment": "Appears in Proceedings of the Twenty-Ninth Conference on Uncertainty in Artificial Intelligence (UAI2013)"
+    },
+    {
+      "id": "http://arxiv.org/abs/1807.06142v2",
+      "title": "Introducing Quantum-Like Influence Diagrams for Violations of the Sure Thing Principle",
+      "authors": [
+        "Catarina Moreira",
+        "Andreas Wichert"
+      ],
+      "published": "2018-07-16T22:39:16Z",
+      "updated": "2020-12-29T17:39:56Z",
+      "summary": "It is the focus of this work to extend and study the previously proposed quantum-like Bayesian networks to deal with decision-making scenarios by incorporating the notion of maximum expected utility in influence diagrams. The general idea is to take advantage of the quantum interference terms produced in the quantum-like Bayesian Network to influence the probabilities used to compute the expected utility of some action. This way, we are not proposing a new type of expected utility hypothesis. On the contrary, we are keeping it under its classical definition. We are only incorporating it as an extension of a probabilistic graphical model in a compact graphical representation called an influence diagram in which the utility function depends on the probabilistic influences of the quantum-like Bayesian network. Our findings suggest that the proposed quantum-like influence digram can indeed take advantage of the quantum interference effects of quantum-like Bayesian Networks to maximise the utility of a cooperative behaviour in detriment of a fully rational defect behaviour under the prisoner's dilemma game.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/1807.06142v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/1110.2741v1",
+      "title": "An Algebraic Graphical Model for Decision with Uncertainties, Feasibilities, and Utilities",
+      "authors": [
+        "C. Pralet",
+        "T. Schiex",
+        "G. Verfaillie"
+      ],
+      "published": "2011-10-12T18:23:33Z",
+      "updated": "2011-10-12T18:23:33Z",
+      "summary": "Numerous formalisms and dedicated algorithms have been designed in the last decades to model and solve decision making problems. Some formalisms, such as constraint networks, can express \"simple\" decision problems, while others are designed to take into account uncertainties, unfeasible decisions, and utilities. Even in a single formalism, several variants are often proposed to model different types of uncertainty (probability, possibility...) or utility (additive or not). In this article, we introduce an algebraic graphical model that encompasses a large number of such formalisms: (1) we first adapt previous structures from Friedman, Chu and Halpern for representing uncertainty, utility, and expected utility in order to deal with generic forms of sequential decision making; (2) on these structures, we then introduce composite graphical models that express information via variables linked by \"local\" functions, thanks to conditional independence; (3) on these graphical models, we finally define a simple class of queries which can represent various scenarios in terms of observabilities and controllabilities. A natural decision-tree semantics for such queries is completed by an equivalent operational semantics, which induces generic algorithms. The proposed framework, called the Plausibility-Feasibility-Utility (PFU) framework, not only provides a better understanding of the links between existing formalisms, but it also covers yet unpublished frameworks (such as possibilistic influence diagrams) and unifies formalisms such as quantified boolean formulas and influence diagrams. Our backtrack and variable elimination generic algorithms are a first step towards unified algorithms.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/1110.2741v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/1206.3246v1",
+      "title": "Strategy Selection in Influence Diagrams using Imprecise Probabilities",
+      "authors": [
+        "Cassio Polpo de Campos",
+        "Qiang Ji"
+      ],
+      "published": "2012-06-13T15:08:24Z",
+      "updated": "2012-06-13T15:08:24Z",
+      "summary": "This paper describes a new algorithm to solve the decision making problem in Influence Diagrams based on algorithms for credal networks. Decision nodes are associated to imprecise probability distributions and a reformulation is introduced that finds the global maximum strategy with respect to the expected utility. We work with Limited Memory Influence Diagrams, which generalize most Influence Diagram proposals and handle simultaneous decisions. Besides the global optimum method, we explore an anytime approximate solution with a guaranteed maximum error and show that imprecise probabilities are handled in a straightforward way. Complexity issues and experiments with random diagrams and an effects-based military planning problem are discussed.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/1206.3246v1",
+      "comment": "Appears in Proceedings of the Twenty-Fourth Conference on Uncertainty in Artificial Intelligence (UAI2008)"
+    },
+    {
+      "id": "http://arxiv.org/abs/1608.00810v2",
+      "title": "Directed expected utility networks",
+      "authors": [
+        "Manuele Leonelli",
+        "Jim Q. Smith"
+      ],
+      "published": "2016-08-02T13:22:49Z",
+      "updated": "2016-10-25T13:16:02Z",
+      "summary": "A variety of statistical graphical models have been defined to represent the conditional independences underlying a random vector of interest. Similarly, many different graphs embedding various types of preferential independences, as for example conditional utility independence and generalized additive independence, have more recently started to appear. In this paper we define a new graphical model, called a directed expected utility network, whose edges depict both probabilistic and utility conditional independences. These embed a very flexible class of utility models, much larger than those usually conceived in standard influence diagrams. Our graphical representation, and various transformations of the original graph into a tree structure, are then used to guide fast routines for the computation of a decision problem's expected utilities. We show that our routines generalize those usually utilized in standard influence diagrams' evaluations under much more restrictive conditions. We then proceed with the construction of a directed expected utility network to support decision makers in the domain of household food security.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/1608.00810v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/1208.1154v1",
+      "title": "Identifying subtree perfectness in decision trees",
+      "authors": [
+        "Nathan Huntley",
+        "Matthias C. M. Troffaes"
+      ],
+      "published": "2012-08-06T12:58:47Z",
+      "updated": "2012-08-06T12:58:47Z",
+      "summary": "In decision problems, often, utilities and probabilities are hard to determine. In such cases, one can resort to so-called choice functions. They provide a means to determine which options in a particular set are optimal, and allow incomparability among any number of options. Applying choice functions in sequential decision problems can be highly non-trivial, as the usual properties of maximising expected utility may no longer be satisfied. In this paper, we study one of these properties: we revisit and reinterpret Selten's concept of subgame perfectness in the context of decision trees, leading us to the concept of subtree perfectness, which basically says that the optimal solution of a decision tree should not depend on any larger tree it may be embedded in. In other words, subtree perfectness excludes counterfactual reasoning, and therefore may be desirable from some philosophical points of view. Subtree perfectness is also desirable from a practical point of view, because it admits efficient algorithms for solving decision trees, such as backward induction. The main contribution of this paper is a very simple non-technical criterion for determining whether any given choice function will satisfy subtree perfectness or not. We demonstrate the theorem and illustrate subtree perfectness, or the lack thereof, through numerous examples, for a wide variety of choice functions, where incomparability amongst strategies can be caused by imprecision in either probabilities or utilities. We find that almost no choice function, except for maximising expected utility, satisfies it in general. We also find that choice functions other than maximising expected utility can satisfy it, provided that we restrict either the structure of the tree, or the structure of the choice function.",
+      "primary_category": "math.ST",
+      "categories": [
+        "math.ST"
+      ],
+      "pdf": "https://arxiv.org/pdf/1208.1154v1",
+      "comment": "23 pages, 28 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/1302.3583v1",
+      "title": "Flexible Policy Construction by Information Refinement",
+      "authors": [
+        "Michael C. Horsch",
+        "David L. Poole"
+      ],
+      "published": "2013-02-13T14:14:40Z",
+      "updated": "2013-02-13T14:14:40Z",
+      "summary": "We report on work towards flexible algorithms for solving decision problems represented as influence diagrams. An algorithm is given to construct a tree structure for each decision node in an influence diagram. Each tree represents a decision function and is constructed incrementally. The improvements to the tree converge to the optimal decision function (neglecting computational costs) and the asymptotic behaviour is only a constant factor worse than dynamic programming techniques, counting the number of Bayesian network queries. Empirical results show how expected utility increases with the size of the tree and the number of Bayesian net calculations.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/1302.3583v1",
+      "comment": "Appears in Proceedings of the Twelfth Conference on Uncertainty in Artificial Intelligence (UAI1996)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2202.11629v1",
+      "title": "A Complete Criterion for Value of Information in Soluble Influence Diagrams",
+      "authors": [
+        "Chris van Merwijk",
+        "Ryan Carey",
+        "Tom Everitt"
+      ],
+      "published": "2022-02-23T17:06:41Z",
+      "updated": "2022-02-23T17:06:41Z",
+      "summary": "Influence diagrams have recently been used to analyse the safety and fairness properties of AI systems. A key building block for this analysis is a graphical criterion for value of information (VoI). This paper establishes the first complete graphical criterion for VoI in influence diagrams with multiple decisions. Along the way, we establish two important techniques for proving properties of multi-decision influence diagrams: ID homomorphisms are structure-preserving transformations of influence diagrams, while a Tree of Systems is collection of paths that captures how information and control can flow in an influence diagram.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2202.11629v1",
+      "comment": "In Proceedings of the AAAI 2022 Conference"
+    },
+    {
+      "id": "http://arxiv.org/abs/2601.08460v1",
+      "title": "An efficient mixed-integer linear programming formulation for solving influence diagrams",
+      "authors": [
+        "Topias Terho",
+        "Fabricio Oliveira",
+        "Ahti Salo",
+        "Pedro Munari"
+      ],
+      "published": "2026-01-13T11:35:55Z",
+      "updated": "2026-01-13T11:35:55Z",
+      "summary": "Influence diagrams represent decision-making problems with interdependencies between random events, decisions, and consequences. Traditionally, they have been solved using algorithms that determine the expected utility-maximizing decision strategy. In contrast, state-of-the-art solution approaches convert influence diagrams into a mixed-integer linear programming (MILP) model, which can be solved with powerful off-the-shelf MILP solvers. From a computational standpoint, the existing MILP formulations can be efficiently solved when applied to influence diagrams that represent periodic (or sequential) decision processes, which can be cast as partially observable Markov Decision Processes. However, they are inefficient in problems that lack a periodic structure or if the nodes in the influence diagram have large state spaces, thus limiting their practical use. In this paper, we present an efficient MILP formulation that is specifically designed for influence diagrams that are challenging for the earlier MILP formulation-based methods. Additionally, we present how the proposed formulation can be adapted to maximize conditional value-at-risk and how chance and logical constraints can be incorporated into the formulation, thus retaining the modeling flexibility of the MILP-based methods. Finally, we perform computational experiments addressing problems from the literature and compare the computational efficiency of the proposed formulation against the available MILP formulations for the reported influence diagrams. We find that the MILP models based on the proposed formulations can be solved significantly more efficiently compared to the state-of-the-art when solving influence diagrams that cannot be cast as partially observable Markov decision processes.",
+      "primary_category": "math.OC",
+      "categories": [
+        "math.OC"
+      ],
+      "pdf": "https://arxiv.org/pdf/2601.08460v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/1302.6824v1",
+      "title": "From Influence Diagrams to Junction Trees",
+      "authors": [
+        "Frank Jensen",
+        "Finn Verner Jensen",
+        "Soren L. Dittmer"
+      ],
+      "published": "2013-02-27T14:17:42Z",
+      "updated": "2013-02-27T14:17:42Z",
+      "summary": "We present an approach to the solution of decision problems formulated as influence diagrams. This approach involves a special triangulation of the underlying graph, the construction of a junction tree with special properties, and a message passing algorithm operating on the junction tree for computation of expected utilities and optimal decision policies.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/1302.6824v1",
+      "comment": "Appears in Proceedings of the Tenth Conference on Uncertainty in Artificial Intelligence (UAI1994)"
+    },
+    {
+      "id": "http://arxiv.org/abs/1210.4911v1",
+      "title": "Multi-objective Influence Diagrams",
+      "authors": [
+        "Radu Marinescu",
+        "Abdul Razak",
+        "Nic Wilson"
+      ],
+      "published": "2012-10-16T17:55:38Z",
+      "updated": "2012-10-16T17:55:38Z",
+      "summary": "We describe multi-objective influence diagrams, based on a set of p objectives, where utility values are vectors in Rp, and are typically only partially ordered. These can still be solved by a variable elimination algorithm, leading to a set of maximal values of expected utility. If the Pareto ordering is used this set can often be prohibitively large. We consider approximate representations of the Pareto set based on e-coverings, allowing much larger problems to be solved. In addition, we define a method for incorporating user tradeoffs, which also greatly improves the efficiency.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/1210.4911v1",
+      "comment": "Appears in Proceedings of the Twenty-Eighth Conference on Uncertainty in Artificial Intelligence (UAI2012)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2601.06405v1",
+      "title": "Bounded Rationality with Subjective Evaluations in Enlivened but Truncated Decision Trees",
+      "authors": [
+        "Peter J. Hammond"
+      ],
+      "published": "2026-01-10T03:04:42Z",
+      "updated": "2026-01-10T03:04:42Z",
+      "summary": "In normative models a decision-maker is usually assumed to be Bayesian rational, and so to maximize subjective expected utility, within a complete and correctly specified decision model. Following the discussion in Hammond (2007) of Schumpeter's (1911, 1934) concept of entrepreneurship, as well as Shackle's (1953) concept of potential surprise, we consider enlivened decision trees whose growth over time cannot be accurately modelled in full detail. An enlivened decision tree involves more severe limitations than a mis-specified model, unforeseen contingencies, or unawareness, all of which are typically modelled with reference to a universal state space large enough to encompass any decision model that an agent may consider. We consider a motivating example based on Homer's classic tale of Odysseus and the Sirens. Though our novel framework transcends standard notions of risk or uncertainty, for finite decision trees that may be truncated because of bounded rationality, an extended and refined form of Bayesian rationality is still possible, with real-valued subjective evaluations instead of consequences attached to terminal nodes where truncations occur. Moreover, these subjective evaluations underlie, for example, the kind of Monte Carlo tree search algorithm used by recent chess-playing software packages. They may also help rationalize the contentious precautionary principle.",
+      "primary_category": "econ.TH",
+      "categories": [
+        "econ.TH"
+      ],
+      "pdf": "https://arxiv.org/pdf/2601.06405v1",
+      "comment": "Full pre-publication version of working paper. It has been submitted for publication with its Sections 4 and 5 omitted. 64 pages, 7 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/1405.5860v1",
+      "title": "Asymmetry of Risk and Value of Information",
+      "authors": [
+        "Roman V. Belavkin"
+      ],
+      "published": "2014-05-19T12:57:15Z",
+      "updated": "2014-05-19T12:57:15Z",
+      "summary": "The von Neumann and Morgenstern theory postulates that rational choice under uncertainty is equivalent to maximization of expected utility (EU). This view is mathematically appealing and natural because of the affine structure of the space of probability measures. Behavioural economists and psychologists, on the other hand, have demonstrated that humans consistently violate the EU postulate by switching from risk-averse to risk-taking behaviour. This paradox has led to the development of descriptive theories of decisions, such as the celebrated prospect theory, which uses an $S$-shaped value function with concave and convex branches explaining the observed asymmetry. Although successful in modelling human behaviour, these theories appear to contradict the natural set of axioms behind the EU postulate. Here we show that the observed asymmetry in behaviour can be explained if, apart from utilities of the outcomes, rational agents also value information communicated by random events. We review the main ideas of the classical value of information theory and its generalizations. Then we prove that the value of information is an $S$-shaped function, and that its asymmetry does not depend on how the concept of information is defined, but follows only from linearity of the expected utility. Thus, unlike many descriptive and `non-expected' utility theories that abandon the linearity (i.e. the `independence' axiom), we formulate a rigorous argument that the von Neumann and Morgenstern rational agents should be both risk-averse and risk-taking if they are not indifferent to information.",
+      "primary_category": "math.OC",
+      "categories": [
+        "math.OC",
+        "cs.GT",
+        "cs.IT",
+        "math.PR"
+      ],
+      "pdf": "https://arxiv.org/pdf/1405.5860v1",
+      "comment": "16 pages, 2 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2105.00545v1",
+      "title": "High Dimensional Decision Making, Upper and Lower Bounds",
+      "authors": [
+        "Farzad Pourbabaee"
+      ],
+      "published": "2021-05-02T20:12:05Z",
+      "updated": "2021-05-02T20:12:05Z",
+      "summary": "A decision maker's utility depends on her action $a\\in A \\subset \\mathbb{R}^d$ and the payoff relevant state of the world $\u03b8\\in \u0398$. One can define the value of acquiring new information as the difference between the maximum expected utility pre- and post information acquisition. In this paper, I find asymptotic results on the expected value of information as $d \\to \\infty$, by using tools from the theory of (sub)-Guassian processes and generic chaining.",
+      "primary_category": "econ.TH",
+      "categories": [
+        "econ.TH",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2105.00545v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/1302.3596v1",
+      "title": "A Graph-Theoretic Analysis of Information Value",
+      "authors": [
+        "Kim-Leng Poh",
+        "Eric J. Horvitz"
+      ],
+      "published": "2013-02-13T14:15:55Z",
+      "updated": "2013-02-13T14:15:55Z",
+      "summary": "We derive qualitative relationships about the informational relevance of variables in graphical decision models based on a consideration of the topology of the models. Specifically, we identify dominance relations for the expected value of information on chance variables in terms of their position and relationships in influence diagrams. The qualitative relationships can be harnessed to generate nonnumerical procedures for ordering uncertain variables in a decision model by their informational relevance.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/1302.3596v1",
+      "comment": "Appears in Proceedings of the Twelfth Conference on Uncertainty in Artificial Intelligence (UAI1996)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2603.11583v4",
+      "title": "UtilityMax Prompting: A Formal Framework for Multi-Objective Large Language Model Tasks",
+      "authors": [
+        "Ofir Marom"
+      ],
+      "published": "2026-03-12T06:17:09Z",
+      "updated": "2026-05-23T15:14:02Z",
+      "summary": "The success of a Large Language Model (LLM) task depends heavily on its prompt. Most use-cases specify prompts using natural language, which is inherently ambiguous when multiple objectives must be simultaneously satisfied. In this paper we introduce UtilityMax Prompting, a framework that specifies tasks using formal mathematical language. We reconstruct the task as an influence diagram in which the LLM's answer is the sole decision variable. A utility function is defined over the conditional probability distributions within the diagram, and the LLM is instructed to find the answer that maximises expected utility. This constrains the LLM to reason explicitly about each component of the objective, directing its output toward a precise optimization target rather than a subjective natural language interpretation. We validate our approach on the MovieLens 1M dataset across three frontier models (Claude Sonnet 4.6, GPT-5.4, and Gemini 2.5 Pro), demonstrating consistent improvements in precision and Normalized Discounted Cumulative Gain (NDCG) over natural language baselines in a multi-objective movie recommendation task.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2603.11583v4",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/1303.1500v1",
+      "title": "Using Potential Influence Diagrams for Probabilistic Inference and Decision Making",
+      "authors": [
+        "Ross D. Shachter",
+        "Pierre Ndilikilikesha"
+      ],
+      "published": "2013-03-06T14:22:47Z",
+      "updated": "2013-03-06T14:22:47Z",
+      "summary": "The potential influence diagram is a generalization of the standard \"conditional\" influence diagram, a directed network representation for probabilistic inference and decision analysis [Ndilikilikesha, 1991]. It allows efficient inference calculations corresponding exactly to those on undirected graphs. In this paper, we explore the relationship between potential and conditional influence diagrams and provide insight into the properties of the potential influence diagram. In particular, we show how to convert a potential influence diagram into a conditional influence diagram, and how to view the potential influence diagram operations in terms of the conditional influence diagram.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/1303.1500v1",
+      "comment": "Appears in Proceedings of the Ninth Conference on Uncertainty in Artificial Intelligence (UAI1993)"
+    },
+    {
+      "id": "http://arxiv.org/abs/1302.4928v1",
+      "title": "Graphical Models for Preference and Utility",
+      "authors": [
+        "Fahiem Bacchus",
+        "Adam J. Grove"
+      ],
+      "published": "2013-02-20T15:18:51Z",
+      "updated": "2013-02-20T15:18:51Z",
+      "summary": "Probabilistic independence can dramatically simplify the task of eliciting, representing, and computing with probabilities in large domains. A key technique in achieving these benefits is the idea of graphical modeling. We survey existing notions of independence for utility functions in a multi-attribute space, and suggest that these can be used to achieve similar advantages. Our new results concern conditional additive independence, which we show always has a perfect representation as separation in an undirected graph (a Markov network). Conditional additive independencies entail a particular functional for the utility function that is analogous to a product decomposition of a probability function, and confers analogous benefits. This functional form has been utilized in the Bayesian network and influence diagram literature, but generally without an explanation in terms of independence. The functional form yields a decomposition of the utility function that can greatly speed up expected utility calculations, particularly when the utility graph has a similar topology to the probabilistic network being used.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/1302.4928v1",
+      "comment": "Appears in Proceedings of the Eleventh Conference on Uncertainty in Artificial Intelligence (UAI1995)"
+    },
+    {
+      "id": "http://arxiv.org/abs/1304.2346v1",
+      "title": "A Method for Using Belief Networks as Influence Diagrams",
+      "authors": [
+        "Gregory F. Cooper"
+      ],
+      "published": "2013-03-27T19:42:15Z",
+      "updated": "2013-03-27T19:42:15Z",
+      "summary": "This paper demonstrates a method for using belief-network algorithms to solve influence diagram problems. In particular, both exact and approximation belief-network algorithms may be applied to solve influence-diagram problems. More generally, knowing the relationship between belief-network and influence-diagram problems may be useful in the design and development of more efficient influence diagram algorithms.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/1304.2346v1",
+      "comment": "Appears in Proceedings of the Fourth Conference on Uncertainty in Artificial Intelligence (UAI1988)"
+    },
+    {
+      "id": "http://arxiv.org/abs/1206.6867v1",
+      "title": "Axiomatic Foundations for a Class of Generalized Expected Utility: Algebraic Expected Utility",
+      "authors": [
+        "Paul Weng"
+      ],
+      "published": "2012-06-27T16:29:06Z",
+      "updated": "2012-06-27T16:29:06Z",
+      "summary": "Expected Utility: Algebraic Expected Utility In this paper, we provide two axiomatizations of algebraic expected utility, which is a particular generalized expected utility, in a von Neumann-Morgenstern setting, i.e. uncertainty representation is supposed to be given and here to be described by a plausibility measure valued on a semiring, which could be partially ordered. We show that axioms identical to those for expected utility entail that preferences are represented by an algebraic expected utility. This algebraic approach allows many previous propositions (expected utility, binary possibilistic utility,...) to be unified in a same general framework and proves that the obtained utility enjoys the same nice features as expected utility: linearity, dynamic consistency, autoduality of the underlying uncertainty measure, autoduality of the decision criterion and possibility of modeling decision maker's attitude toward uncertainty.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.GT"
+      ],
+      "pdf": "https://arxiv.org/pdf/1206.6867v1",
+      "comment": "Appears in Proceedings of the Twenty-Second Conference on Uncertainty in Artificial Intelligence (UAI2006)"
+    },
+    {
+      "id": "http://arxiv.org/abs/1902.07039v2",
+      "title": "Integer programming on the junction tree polytope for influence diagrams",
+      "authors": [
+        "Axel Parmentier",
+        "Victor Cohen",
+        "Vincent Lecl\u00e8re",
+        "Guillaume Obozinski",
+        "Joseph Salmon"
+      ],
+      "published": "2019-02-19T13:22:36Z",
+      "updated": "2019-07-05T16:17:23Z",
+      "summary": "Influence Diagrams (ID) are a flexible tool to represent discrete stochastic optimization problems, including Markov Decision Process (MDP) and Partially Observable MDP as standard examples. More precisely, given random variables considered as vertices of an acyclic digraph, a probabilistic graphical model defines a joint distribution via the conditional distributions of vertices given their parents. In ID, the random variables are represented by a probabilistic graphical model whose vertices are partitioned into three types : chance, decision and utility vertices. The user chooses the distribution of the decision vertices conditionally to their parents in order to maximize the expected utility. Leveraging the notion of rooted junction tree, we present a mixed integer linear formulation for solving an ID, as well as valid inequalities, which lead to a computationally efficient algorithm. We also show that the linear relaxation yields an optimal integer solution for instances that can be solved by the \"single policy update\", the default algorithm for addressing IDs.",
+      "primary_category": "math.OC",
+      "categories": [
+        "math.OC"
+      ],
+      "pdf": "https://arxiv.org/pdf/1902.07039v2",
+      "comment": "36 pages"
+    },
+    {
+      "id": "http://arxiv.org/abs/2512.11833v1",
+      "title": "Soft Decision Tree classifier: explainable and extendable PyTorch implementation",
+      "authors": [
+        "Reuben R Shamir"
+      ],
+      "published": "2025-12-03T09:46:34Z",
+      "updated": "2025-12-03T09:46:34Z",
+      "summary": "We implemented a Soft Decision Tree (SDT) and a Short-term Memory Soft Decision Tree (SM-SDT) using PyTorch. The methods were extensively tested on simulated and clinical datasets. The SDT was visualized to demonstrate the potential for its explainability. SDT, SM-SDT, and XGBoost demonstrated similar area under the curve (AUC) values. These methods were better than Random Forest, Logistic Regression, and Decision Tree. The results on clinical datasets suggest that, aside from a decision tree, all tested classification methods yield comparable results. The code and datasets are available online on GitHub: https://github.com/KI-Research-Institute/Soft-Decision-Tree",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CV"
+      ],
+      "pdf": "https://arxiv.org/pdf/2512.11833v1",
+      "comment": "Keywords: Soft Decision Tree, Short-term Memory Soft Decision Tree, Classification, Explainability"
+    },
+    {
+      "id": "http://arxiv.org/abs/1805.08328v2",
+      "title": "Verifiable Reinforcement Learning via Policy Extraction",
+      "authors": [
+        "Osbert Bastani",
+        "Yewen Pu",
+        "Armando Solar-Lezama"
+      ],
+      "published": "2018-05-22T00:14:32Z",
+      "updated": "2019-01-24T02:53:31Z",
+      "summary": "While deep reinforcement learning has successfully solved many challenging control tasks, its real-world applicability has been limited by the inability to ensure the safety of learned policies. We propose an approach to verifiable reinforcement learning by training decision tree policies, which can represent complex policies (since they are nonparametric), yet can be efficiently verified using existing techniques (since they are highly structured). The challenge is that decision tree policies are difficult to train. We propose VIPER, an algorithm that combines ideas from model compression and imitation learning to learn decision tree policies guided by a DNN policy (called the oracle) and its Q-function, and show that it substantially outperforms two baselines. We use VIPER to (i) learn a provably robust decision tree policy for a variant of Atari Pong with a symbolic state space, (ii) learn a decision tree policy for a toy game based on Pong that provably never loses, and (iii) learn a provably stable decision tree policy for cart-pole. In each case, the decision tree policy achieves performance equal to that of the original DNN policy.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/1805.08328v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/1906.11385v2",
+      "title": "A Tight Analysis of Greedy Yields Subexponential Time Approximation for Uniform Decision Tree",
+      "authors": [
+        "Ray Li",
+        "Percy Liang",
+        "Stephen Mussmann"
+      ],
+      "published": "2019-06-26T23:34:46Z",
+      "updated": "2019-10-21T20:56:43Z",
+      "summary": "Decision Tree is a classic formulation of active learning: given $n$ hypotheses with nonnegative weights summing to 1 and a set of tests that each partition the hypotheses, output a decision tree using the provided tests that uniquely identifies each hypothesis and has minimum (weighted) average depth. Previous works showed that the greedy algorithm achieves a $O(\\log n)$ approximation ratio for this problem and it is NP-hard beat a $O(\\log n)$ approximation, settling the complexity of the problem. However, for Uniform Decision Tree, i.e. Decision Tree with uniform weights, the story is more subtle. The greedy algorithm's $O(\\log n)$ approximation ratio was the best known, but the largest approximation ratio known to be NP-hard is $4-\\varepsilon$. We prove that the greedy algorithm gives a $O(\\frac{\\log n}{\\log C_{OPT}})$ approximation for Uniform Decision Tree, where $C_{OPT}$ is the cost of the optimal tree and show this is best possible for the greedy algorithm. As a corollary, we resolve a conjecture of Kosaraju, Przytycka, and Borgstrom. Leveraging this result, for all $\u03b1\\in(0,1)$, we exhibit a $\\frac{9.01}\u03b1$ approximation algorithm to Uniform Decision Tree running in subexponential time $2^{\\tilde O(n^\u03b1)}$. As a corollary, achieving any super-constant approximation ratio on Uniform Decision Tree is not NP-hard, assuming the Exponential Time Hypothesis. This work therefore adds approximating Uniform Decision Tree to a small list of natural problems that have subexponential time algorithms but no known polynomial time algorithms. All our results hold for Decision Tree with weights not too far from uniform. A key technical contribution of our work is showing a connection between greedy algorithms for Uniform Decision Tree and for Min Sum Set Cover.",
+      "primary_category": "cs.DS",
+      "categories": [
+        "cs.DS",
+        "cs.AI",
+        "cs.CC"
+      ],
+      "pdf": "https://arxiv.org/pdf/1906.11385v2",
+      "comment": "40 pages, 5 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2402.06452v1",
+      "title": "An Algorithmic Framework for Constructing Multiple Decision Trees by Evaluating Their Combination Performance Throughout the Construction Process",
+      "authors": [
+        "Keito Tajima",
+        "Naoki Ichijo",
+        "Yuta Nakahara",
+        "Toshiyasu Matsushima"
+      ],
+      "published": "2024-02-09T14:58:07Z",
+      "updated": "2024-02-09T14:58:07Z",
+      "summary": "Predictions using a combination of decision trees are known to be effective in machine learning. Typical ideas for constructing a combination of decision trees for prediction are bagging and boosting. Bagging independently constructs decision trees without evaluating their combination performance and averages them afterward. Boosting constructs decision trees sequentially, only evaluating a combination performance of a new decision tree and the fixed past decision trees at each step. Therefore, neither method directly constructs nor evaluates a combination of decision trees for the final prediction. When the final prediction is based on a combination of decision trees, it is natural to evaluate the appropriateness of the combination when constructing them. In this study, we propose a new algorithmic framework that constructs decision trees simultaneously and evaluates their combination performance throughout the construction process. Our framework repeats two procedures. In the first procedure, we construct new candidates of combinations of decision trees to find a proper combination of decision trees. In the second procedure, we evaluate each combination performance of decision trees under some criteria and select a better combination. To confirm the performance of the proposed framework, we perform experiments on synthetic and benchmark data.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2402.06452v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2102.06331v1",
+      "title": "Approximate Expected Utility Rationalization",
+      "authors": [
+        "Federico Echenique",
+        "Kota Saito",
+        "Taisuke Imai"
+      ],
+      "published": "2021-02-12T02:37:35Z",
+      "updated": "2021-02-12T02:37:35Z",
+      "summary": "We propose a new measure of deviations from expected utility theory. For any positive number~$e$, we give a characterization of the datasets with a rationalization that is within~$e$ (in beliefs, utility, or perceived prices) of expected utility theory. The number~$e$ can then be used as a measure of how far the data is to expected utility theory. We apply our methodology to data from three large-scale experiments. Many subjects in those experiments are consistent with utility maximization, but not with expected utility maximization. Our measure of distance to expected utility is correlated with subjects' demographic characteristics.",
+      "primary_category": "econ.GN",
+      "categories": [
+        "econ.GN"
+      ],
+      "pdf": "https://arxiv.org/pdf/2102.06331v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2411.01881v2",
+      "title": "Causal Discovery and Classification Using Lempel-Ziv Complexity",
+      "authors": [
+        "Dhruthi",
+        "Nithin Nagaraj",
+        "Harikrishnan N B"
+      ],
+      "published": "2024-11-04T08:24:56Z",
+      "updated": "2024-11-14T16:17:40Z",
+      "summary": "Inferring causal relationships in the decision-making processes of machine learning algorithms is a crucial step toward achieving explainable Artificial Intelligence (AI). In this research, we introduce a novel causality measure and a distance metric derived from Lempel-Ziv (LZ) complexity. We explore how the proposed causality measure can be used in decision trees by enabling splits based on features that most strongly \\textit{cause} the outcome. We further evaluate the effectiveness of the causality-based decision tree and the distance-based decision tree in comparison to a traditional decision tree using Gini impurity. While the proposed methods demonstrate comparable classification performance overall, the causality-based decision tree significantly outperforms both the distance-based decision tree and the Gini-based decision tree on datasets generated from causal models. This result indicates that the proposed approach can capture insights beyond those of classical decision trees, especially in causally structured data. Based on the features used in the LZ causal measure based decision tree, we introduce a causal strength for each features in the dataset so as to infer the predominant causal variables for the occurrence of the outcome.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "stat.ME"
+      ],
+      "pdf": "https://arxiv.org/pdf/2411.01881v2",
+      "comment": "17 pages, 8 figures, 5 tables"
+    },
+    {
+      "id": "http://arxiv.org/abs/2408.11632v1",
+      "title": "Optimizing Interpretable Decision Tree Policies for Reinforcement Learning",
+      "authors": [
+        "Dani\u00ebl Vos",
+        "Sicco Verwer"
+      ],
+      "published": "2024-08-21T14:04:00Z",
+      "updated": "2024-08-21T14:04:00Z",
+      "summary": "Reinforcement learning techniques leveraging deep learning have made tremendous progress in recent years. However, the complexity of neural networks prevents practitioners from understanding their behavior. Decision trees have gained increased attention in supervised learning for their inherent interpretability, enabling modelers to understand the exact prediction process after learning. This paper considers the problem of optimizing interpretable decision tree policies to replace neural networks in reinforcement learning settings. Previous works have relaxed the tree structure, restricted to optimizing only tree leaves, or applied imitation learning techniques to approximately copy the behavior of a neural network policy with a decision tree. We propose the Decision Tree Policy Optimization (DTPO) algorithm that directly optimizes the complete decision tree using policy gradients. Our technique uses established decision tree heuristics for regression to perform policy optimization. We empirically show that DTPO is a competitive algorithm compared to imitation learning algorithms for optimizing decision tree policies in reinforcement learning.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2408.11632v1",
+      "comment": ""
+    }
+  ]
+}

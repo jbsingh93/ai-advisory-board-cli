@@ -1,0 +1,488 @@
+{
+  "query": "abs:\"believability weighted\" OR abs:\"thinking in bets\" OR abs:\"mental models\" OR abs:\"decision quality\" OR abs:\"premortem\" decision",
+  "count": 25,
+  "results": [
+    {
+      "id": "http://arxiv.org/abs/1202.4918v2",
+      "title": "Quantum decision making by social agents",
+      "authors": [
+        "V. I. Yukalov",
+        "D. Sornette"
+      ],
+      "published": "2012-02-21T13:50:44Z",
+      "updated": "2015-10-13T11:23:22Z",
+      "summary": "The influence of additional information on the decision making of agents, who are interacting members of a society, is analyzed within the mathematical framework based on the use of quantum probabilities. The introduction of social interactions, which influence the decisions of individual agents, leads to a generalization of the quantum decision theory developed earlier by the authors for separate individuals. The generalized approach is free of the standard paradoxes of classical decision theory. This approach also explains the error-attenuation effects observed for the paradoxes occurring when decision makers, who are members of a society, consult with each other, increasing in this way the available mutual information. A precise correspondence between quantum decision theory and classical utility theory is formulated via the introduction of an intermediate probabilistic version of utility theory of a novel form, which obeys the requirement that zero-utility prospects should have zero probability weights.",
+      "primary_category": "physics.soc-ph",
+      "categories": [
+        "physics.soc-ph",
+        "q-fin.GN",
+        "quant-ph"
+      ],
+      "pdf": "https://arxiv.org/pdf/1202.4918v2",
+      "comment": "This paper has been withdrawn by the authors because a much extended and improved version has been submitted as arXiv:1510.02686 under the new title \"Role of information in decision making of social agents\""
+    },
+    {
+      "id": "http://arxiv.org/abs/2512.11833v1",
+      "title": "Soft Decision Tree classifier: explainable and extendable PyTorch implementation",
+      "authors": [
+        "Reuben R Shamir"
+      ],
+      "published": "2025-12-03T09:46:34Z",
+      "updated": "2025-12-03T09:46:34Z",
+      "summary": "We implemented a Soft Decision Tree (SDT) and a Short-term Memory Soft Decision Tree (SM-SDT) using PyTorch. The methods were extensively tested on simulated and clinical datasets. The SDT was visualized to demonstrate the potential for its explainability. SDT, SM-SDT, and XGBoost demonstrated similar area under the curve (AUC) values. These methods were better than Random Forest, Logistic Regression, and Decision Tree. The results on clinical datasets suggest that, aside from a decision tree, all tested classification methods yield comparable results. The code and datasets are available online on GitHub: https://github.com/KI-Research-Institute/Soft-Decision-Tree",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CV"
+      ],
+      "pdf": "https://arxiv.org/pdf/2512.11833v1",
+      "comment": "Keywords: Soft Decision Tree, Short-term Memory Soft Decision Tree, Classification, Explainability"
+    },
+    {
+      "id": "http://arxiv.org/abs/1301.2158v1",
+      "title": "Artificial Intelligence Framework for Simulating Clinical Decision-Making: A Markov Decision Process Approach",
+      "authors": [
+        "Casey C. Bennett",
+        "Kris Hauser"
+      ],
+      "published": "2013-01-10T15:29:59Z",
+      "updated": "2013-01-10T15:29:59Z",
+      "summary": "In the modern healthcare system, rapidly expanding costs/complexity, the growing myriad of treatment options, and exploding information streams that often do not effectively reach the front lines hinder the ability to choose optimal treatment decisions over time. The goal in this paper is to develop a general purpose (non-disease-specific) computational/artificial intelligence (AI) framework to address these challenges. This serves two potential functions: 1) a simulation environment for exploring various healthcare policies, payment methodologies, etc., and 2) the basis for clinical artificial intelligence - an AI that can think like a doctor. This approach combines Markov decision processes and dynamic decision networks to learn from clinical data and develop complex plans via simulation of alternative sequential decision paths while capturing the sometimes conflicting, sometimes synergistic interactions of various components in the healthcare system. It can operate in partially observable environments (in the case of missing observations or data) by maintaining belief states about patient health status and functions as an online agent that plans and re-plans. This framework was evaluated using real patient data from an electronic health record. Such an AI framework easily outperforms the current treatment-as-usual (TAU) case-rate/fee-for-service models of healthcare (Cost per Unit Change: $189 vs. $497) while obtaining a 30-35% increase in patient outcomes. Tweaking certain model parameters further enhances this advantage, obtaining roughly 50% more improvement for roughly half the costs. Given careful design and problem formulation, an AI simulation framework can approximate optimal decisions even in complex and uncertain environments. Future work is described that outlines potential lines of research and integration of machine learning algorithms for personalized medicine.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/1301.2158v1",
+      "comment": "Keywords: Markov Decision Process; Dynamic Decision Network; Multi-Agent System; Clinical Artificial Intelligence; Medical Decision Making; Chronic Illness; (2013) Artificial Intelligence in Medicine"
+    },
+    {
+      "id": "http://arxiv.org/abs/2402.14674v2",
+      "title": "Doing AI: Algorithmic decision support as a human activity",
+      "authors": [
+        "Joachim Meyer"
+      ],
+      "published": "2024-02-22T16:29:31Z",
+      "updated": "2024-04-21T15:12:14Z",
+      "summary": "Algorithmic decision support (ADS), using Machine-Learning-based AI, is becoming a major part of many processes. Organizations introduce ADS to improve decision-making and use available data, thereby possibly limiting deviations from the normative \"homo economicus\" and the biases that characterize human decision-making. However, a closer look at the development and use of ADS systems in organizational settings reveals that they necessarily involve a series of largely unspecified human decisions. They begin with deliberations for which decisions to use ADS, continue with choices while developing and deploying the ADS, and end with decisions on how to use the ADS output in an organization's operations. The paper presents an overview of these decisions and some relevant behavioral phenomena. It points out directions for further research, which is essential for correctly assessing the processes and their vulnerabilities. Understanding these behavioral aspects is important for successfully implementing ADS in organizations.",
+      "primary_category": "cs.HC",
+      "categories": [
+        "cs.HC",
+        "econ.GN"
+      ],
+      "pdf": "https://arxiv.org/pdf/2402.14674v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2503.01455v2",
+      "title": "Proper decision trees: An axiomatic framework for solving optimal decision tree problems with arbitrary splitting rules",
+      "authors": [
+        "Xi He",
+        "Max A. Little"
+      ],
+      "published": "2025-03-03T12:14:53Z",
+      "updated": "2025-10-23T08:48:37Z",
+      "summary": "We present an axiomatic framework for analyzing the algorithmic properties of decision trees. This framework supports the classification of decision tree problems through structural and ancestral constraints within a rigorous mathematical foundation. The central focus of this paper is a special class of decision tree problems-which we term proper decision trees-due to their versatility and effectiveness. In terms of versatility, this class subsumes several well-known data structures, including binary space partitioning trees, K-D trees, and machine learning decision tree models. Regarding effectiveness, we prove that only proper decision trees can be uniquely characterized as K-permutations, whereas typical non-proper decision trees correspond to binary-labeled decision trees with substantially greater complexity. Using this formal characterization, we develop a generic algorithmic approach for solving optimal decision tree problems over arbitrary splitting rules and objective functions for proper decision trees. We constructively derive a generic dynamic programming recursion for solving these problems exactly. However, we show that memoization is generally impractical in terms of space complexity, as both datasets and subtrees must be stored. This result contradicts claims in the literature that suggest a trade-off between memoizing datasets and subtrees. Our framework further accommodates constraints such as tree depth and leaf size, and can be accelerated using techniques such as thinning. Finally, we extend our analysis to several non-proper decision trees, including the commonly studied decision tree over binary feature data, the binary search tree, and the tree structure arising in the matrix chain multiplication problem. We demonstrate how these problems can be solved by appropriately modifying or discarding certain axioms.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.DS"
+      ],
+      "pdf": "https://arxiv.org/pdf/2503.01455v2",
+      "comment": "Include various extensions to non-proper decision trees, rewrite the presentation to a more declarative style"
+    },
+    {
+      "id": "http://arxiv.org/abs/1203.5452v1",
+      "title": "Modeling of Mixed Decision Making Process",
+      "authors": [
+        "Nesrine Ben Yahia",
+        "Narj\u00e8s Bellamine",
+        "Henda Ben Ghezala"
+      ],
+      "published": "2012-03-24T22:18:36Z",
+      "updated": "2012-03-24T22:18:36Z",
+      "summary": "Decision making whenever and wherever it is happened is key to organizations success. In order to make correct decision, individuals, teams and organizations need both knowledge management (to manage content) and collaboration (to manage group processes) to make that more effective and efficient. In this paper, we explain the knowledge management and collaboration convergence. Then, we propose a formal description of mixed and multimodal decision making (MDM) process where decision may be made by three possible modes: individual, collective or hybrid. Finally, we explicit the MDM process based on UML-G profile.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/1203.5452v1",
+      "comment": "Keywords-collaborative knowledge management; mixed decision making; dynamicity of actors; UML-G"
+    },
+    {
+      "id": "http://arxiv.org/abs/2111.04380v1",
+      "title": "Ethics-Based Auditing of Automated Decision-Making Systems: Intervention Points and Policy Implications",
+      "authors": [
+        "Jakob Mokander",
+        "Maria Axente"
+      ],
+      "published": "2021-11-08T10:57:26Z",
+      "updated": "2021-11-08T10:57:26Z",
+      "summary": "Organisations increasingly use automated decision-making systems (ADMS) to inform decisions that affect humans and their environment. While the use of ADMS can improve the accuracy and efficiency of decision-making processes, it is also coupled with ethical challenges. Unfortunately, the governance mechanisms currently used to oversee human decision-making often fail when applied to ADMS. In previous work, we proposed that ethics-based auditing (EBA), i.e. a structured process by which ADMS are assessed for consistency with relevant principles or norms, can (a) help organisations verify claims about their ADMS and (b) provide decision-subjects with justifications for the outputs produced by ADMS. In this article, we outline the conditions under which EBA procedures can be feasible and effective in practice. First, we argue that EBA is best understood as a 'soft' yet 'formal' governance mechanism. This implies that the main responsibility of auditors should be to spark ethical deliberation at key intervention points throughout the software development process and ensure that there is sufficient documentation to respond to potential inquiries. Second, we frame ADMS as parts of larger socio-technical systems to demonstrate that to be feasible and effective, EBA procedures must link to intervention points that span all levels of organisational governance and all phases of the software lifecycle. The main function of EBA should therefore be to inform, formalise, assess, and interlink existing governance structures. Finally, we discuss the policy implications of our findings. To support the emergence of feasible and effective EBA procedures, policymakers and regulators could provide standardised reporting formats, facilitate knowledge exchange, provide guidance on how to resolve normative tensions, and create an independent body to oversee EBA of ADMS.",
+      "primary_category": "cs.CY",
+      "categories": [
+        "cs.CY"
+      ],
+      "pdf": "https://arxiv.org/pdf/2111.04380v1",
+      "comment": "Artificial Intelligence, Auditing, Automated Decision-Making, Ethics, Governance, Policy, Sociotechnical systems"
+    },
+    {
+      "id": "http://arxiv.org/abs/2110.10980v1",
+      "title": "Ethics-Based Auditing of Automated Decision-Making Systems: Nature, Scope, and Limitations",
+      "authors": [
+        "Jakob Mokander",
+        "Jessica Morley",
+        "Mariarosaria Taddeo",
+        "Luciano Floridi"
+      ],
+      "published": "2021-10-21T08:51:28Z",
+      "updated": "2021-10-21T08:51:28Z",
+      "summary": "Important decisions that impact human lives, livelihoods, and the natural environment are increasingly being automated. Delegating tasks to so-called automated decision-making systems (ADMS) can improve efficiency and enable new solutions. However, these benefits are coupled with ethical challenges. For example, ADMS may produce discriminatory outcomes, violate individual privacy, and undermine human self-determination. New governance mechanisms are thus needed that help organisations design and deploy ADMS in ways that are ethical, while enabling society to reap the full economic and social benefits of automation. In this article, we consider the feasibility and efficacy of ethics-based auditing (EBA) as a governance mechanism that allows organisations to validate claims made about their ADMS. Building on previous work, we define EBA as a structured process whereby an entity's present or past behaviour is assessed for consistency with relevant principles or norms. We then offer three contributions to the existing literature. First, we provide a theoretical explanation of how EBA can contribute to good governance by promoting procedural regularity and transparency. Second, we propose seven criteria for how to design and implement EBA procedures successfully. Third, we identify and discuss the conceptual, technical, social, economic, organisational, and institutional constraints associated with EBA. We conclude that EBA should be considered an integral component of multifaced approaches to managing the ethical risks posed by ADMS.",
+      "primary_category": "cs.CY",
+      "categories": [
+        "cs.CY",
+        "cs.SE"
+      ],
+      "pdf": "https://arxiv.org/pdf/2110.10980v1",
+      "comment": "Artificial Intelligence, Auditing, Automated Decision-Making, Ethics, Governance"
+    },
+    {
+      "id": "http://arxiv.org/abs/2202.13448v2",
+      "title": "Federated Online Sparse Decision Making",
+      "authors": [
+        "Chi-Hua Wang",
+        "Wenjie Li",
+        "Guang Cheng",
+        "Guang Lin"
+      ],
+      "published": "2022-02-27T20:34:41Z",
+      "updated": "2022-03-20T12:36:16Z",
+      "summary": "This paper presents a novel federated linear contextual bandits model, where individual clients face different K-armed stochastic bandits with high-dimensional decision context and coupled through common global parameters. By leveraging the sparsity structure of the linear reward , a collaborative algorithm named \\texttt{Fedego Lasso} is proposed to cope with the heterogeneity across clients without exchanging local decision context vectors or raw reward data. \\texttt{Fedego Lasso} relies on a novel multi-client teamwork-selfish bandit policy design, and achieves near-optimal regrets for shared parameter cases with logarithmic communication costs. In addition, a new conceptual tool called federated-egocentric policies is introduced to delineate exploration-exploitation trade-off. Experiments demonstrate the effectiveness of the proposed algorithms on both synthetic and real-world datasets.",
+      "primary_category": "stat.ML",
+      "categories": [
+        "stat.ML",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2202.13448v2",
+      "comment": "This paper has been withdrawn by the author due to a revision decision"
+    },
+    {
+      "id": "http://arxiv.org/abs/1908.04005v3",
+      "title": "Decision making in dynamic and interactive environments based on cognitive hierarchy theory, Bayesian inference, and predictive control",
+      "authors": [
+        "Sisi Li",
+        "Nan Li",
+        "Anouck Girard",
+        "Ilya Kolmanovsky"
+      ],
+      "published": "2019-08-12T05:07:12Z",
+      "updated": "2019-09-18T06:04:36Z",
+      "summary": "In this paper, we describe an integrated framework for autonomous decision making in a dynamic and interactive environment. We model the interactions between the ego agent and its operating environment as a two-player dynamic game, and integrate cognitive behavioral models, Bayesian inference, and receding-horizon optimal control to define a dynamically-evolving decision strategy for the ego agent. Simulation examples representing autonomous vehicle control in three traffic scenarios where the autonomous ego vehicle interacts with a human-driven vehicle are reported.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.RO"
+      ],
+      "pdf": "https://arxiv.org/pdf/1908.04005v3",
+      "comment": "2019 IEEE Conference on Decision and Control"
+    },
+    {
+      "id": "http://arxiv.org/abs/2004.07778v1",
+      "title": "Privacy-Preserving Policy Synthesis in Markov Decision Processes",
+      "authors": [
+        "Parham Gohari",
+        "Matthew Hale",
+        "Ufuk Topcu"
+      ],
+      "published": "2020-04-16T17:13:03Z",
+      "updated": "2020-04-16T17:13:03Z",
+      "summary": "In decision-making problems, the actions of an agent may reveal sensitive information that drives its decisions. For instance, a corporation's investment decisions may reveal its sensitive knowledge about market dynamics. To prevent this type of information leakage, we introduce a policy synthesis algorithm that protects the privacy of the transition probabilities in a Markov decision process. We use differential privacy as the mathematical definition of privacy. The algorithm first perturbs the transition probabilities using a mechanism that provides differential privacy. Then, based on the privatized transition probabilities, we synthesize a policy using dynamic programming. Our main contribution is to bound the \"cost of privacy,\" i.e., the difference between the expected total rewards with privacy and the expected total rewards without privacy. We also show that computing the cost of privacy has time complexity that is polynomial in the parameters of the problem. Moreover, we establish that the cost of privacy increases with the strength of differential privacy protections, and we quantify this increase. Finally, numerical experiments on two example environments validate the established relationship between the cost of privacy and the strength of data privacy protections.",
+      "primary_category": "eess.SY",
+      "categories": [
+        "eess.SY",
+        "cs.CR"
+      ],
+      "pdf": "https://arxiv.org/pdf/2004.07778v1",
+      "comment": "Submitted to the Conference on Decision and Control (CDC) 2020"
+    },
+    {
+      "id": "http://arxiv.org/abs/2211.14655v1",
+      "title": "How Crucial is Transformer in Decision Transformer?",
+      "authors": [
+        "Max Siebenborn",
+        "Boris Belousov",
+        "Junning Huang",
+        "Jan Peters"
+      ],
+      "published": "2022-11-26T20:13:22Z",
+      "updated": "2022-11-26T20:13:22Z",
+      "summary": "Decision Transformer (DT) is a recently proposed architecture for Reinforcement Learning that frames the decision-making process as an auto-regressive sequence modeling problem and uses a Transformer model to predict the next action in a sequence of states, actions, and rewards. In this paper, we analyze how crucial the Transformer model is in the complete DT architecture on continuous control tasks. Namely, we replace the Transformer by an LSTM model while keeping the other parts unchanged to obtain what we call a Decision LSTM model. We compare it to DT on continuous control tasks, including pendulum swing-up and stabilization, in simulation and on physical hardware. Our experiments show that DT struggles with continuous control problems, such as inverted pendulum and Furuta pendulum stabilization. On the other hand, the proposed Decision LSTM is able to achieve expert-level performance on these tasks, in addition to learning a swing-up controller on the real system. These results suggest that the strength of the Decision Transformer for continuous control tasks may lie in the overall sequential modeling architecture and not in the Transformer per se.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.RO"
+      ],
+      "pdf": "https://arxiv.org/pdf/2211.14655v1",
+      "comment": "9 pages, 6 figures, Foundation Models for Decision Making Workshop at Neural Information Processing Systems, 2022"
+    },
+    {
+      "id": "http://arxiv.org/abs/0906.4316v2",
+      "title": "Constructive Decision Theory",
+      "authors": [
+        "Lawrence Blume",
+        "David Easley",
+        "Joseph Y. Halpern"
+      ],
+      "published": "2009-06-23T18:22:45Z",
+      "updated": "2021-07-02T16:28:50Z",
+      "summary": "In most contemporary approaches to decision making, a decision problem is described by a sets of states and set of outcomes, and a rich set of acts, which are functions from states to outcomes over which the decision maker (DM) has preferences. Most interesting decision problems, however, do not come with a state space and an outcome space. Indeed, in complex problems it is often far from clear what the state and outcome spaces would be. We present an alternative foundation for decision making, in which the primitive objects of choice are syntactic programs. A representation theorem is proved in the spirit of standard representation theorems, showing that if the DM's preference relation on objects of choice satisfies appropriate axioms, then there exist a set S of states, a set O of outcomes, a way of interpreting the objects of choice as functions from S to O, a probability on S, and a utility function on O, such that the DM prefers choice a to choice b if and only if the expected utility of a is higher than that of b. Thus, the state space and outcome space are subjective, just like the probability and utility; they are not part of the description of the problem. In principle, a modeler can test for SEU behavior without having access to states or outcomes. We illustrate the power of our approach by showing that it can capture decision makers who are subject to framing effects.",
+      "primary_category": "cs.GT",
+      "categories": [
+        "cs.GT",
+        "cs.AI",
+        "econ.TH"
+      ],
+      "pdf": "https://arxiv.org/pdf/0906.4316v2",
+      "comment": "A preliminary version of paper, with the title \"Redoing the Foundations of Decision Theory\" appeared in the Tenth International Conference on Principles of Knowledge Representation and Reasoning. The paper will appear in \"Journal of Economic Theory\""
+    },
+    {
+      "id": "http://arxiv.org/abs/2510.16097v1",
+      "title": "Narrowing Action Choices with AI Improves Human Sequential Decisions",
+      "authors": [
+        "Eleni Straitouri",
+        "Stratis Tsirtsis",
+        "Ander Artola Velasco",
+        "Manuel Gomez-Rodriguez"
+      ],
+      "published": "2025-10-17T18:00:00Z",
+      "updated": "2025-10-17T18:00:00Z",
+      "summary": "Recent work has shown that, in classification tasks, it is possible to design decision support systems that do not require human experts to understand when to cede agency to a classifier or when to exercise their own agency to achieve complementarity$\\unicode{x2014}$experts using these systems make more accurate predictions than those made by the experts or the classifier alone. The key principle underpinning these systems reduces to adaptively controlling the level of human agency, by design. Can we use the same principle to achieve complementarity in sequential decision making tasks? In this paper, we answer this question affirmatively. We develop a decision support system that uses a pre-trained AI agent to narrow down the set of actions a human can take to a subset, and then asks the human to take an action from this action set. Along the way, we also introduce a bandit algorithm that leverages the smoothness properties of the action sets provided by our system to efficiently optimize the level of human agency. To evaluate our decision support system, we conduct a large-scale human subject study ($n = 1{,}600$) where participants play a wildfire mitigation game. We find that participants who play the game supported by our system outperform those who play on their own by $\\sim$$30$% and the AI agent used by our system by $>$$2$%, even though the AI agent largely outperforms participants playing without support. We have made available the data gathered in our human subject study as well as an open source implementation of our system at https://github.com/Networks-Learning/narrowing-action-choices .",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CY",
+        "cs.HC",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2510.16097v1",
+      "comment": "Accepted at the Human-AI Complementarity for Decision Making Workshop 2025 by the NSF AI Institute for Societal Decision Making"
+    },
+    {
+      "id": "http://arxiv.org/abs/2106.03553v2",
+      "title": "Playing with words: Do people exploit loaded language to affect others' decisions for their own benefit?",
+      "authors": [
+        "Valerio Capraro",
+        "Andrea Vanzo",
+        "Antonio Cabrales"
+      ],
+      "published": "2021-06-07T12:33:46Z",
+      "updated": "2021-12-07T13:08:40Z",
+      "summary": "We report on three pre-registered studies testing whether people in the position of describing a decision problem to decision-makers exploit this opportunity for their benefit, by choosing descriptions that may be potentially beneficial for themselves. In Study 1, recipients of an extreme dictator game (where dictators can either take the whole pie for themselves or give it entirely to the receiver) are asked to choose the instructions used to introduce the game to dictators, among six different instructions that are known from previous research to affect dictators' decisions. The results demonstrate that some dictator game recipients tend to choose instructions that make them more likely to receive a higher payoff. Study 2 shows that people who choose descriptions that make them more likely to receive a higher payoff indeed believe that they will receive a higher payoff. Study 3 shows that receivers are more likely than dictators to choose these descriptions. In sum, our work suggests that some people choose descriptions that are beneficial to themselves; we also found some evidence that deliberative thinking and young age are associated with this tendency.",
+      "primary_category": "cs.GT",
+      "categories": [
+        "cs.GT",
+        "physics.soc-ph",
+        "q-bio.PE"
+      ],
+      "pdf": "https://arxiv.org/pdf/2106.03553v2",
+      "comment": "in press at Judgment and Decision Making"
+    },
+    {
+      "id": "http://arxiv.org/abs/2404.05495v1",
+      "title": "Decisioning Workshop 2023",
+      "authors": [
+        "Mario Lezoche",
+        "Sanabria Freddy Mu\u00f1oz",
+        "Collazos Cesar",
+        "Torres Diego",
+        "Agredo Vanessa",
+        "Ruiz Pablo",
+        "Hurtado Julio"
+      ],
+      "published": "2024-04-08T13:17:23Z",
+      "updated": "2024-04-08T13:17:23Z",
+      "summary": "In a knowledge society, the term knowledge must be considered a core resource for organizations. So, beyond being a medium to progress and to innovate, knowledge is one of our most important resources: something necessary to decide.Organizations that are embracing knowledge retention activities are gaining a competitive advantage. Organizational rearrangements from companies, notably outsourcing, increase a possible loss of knowledge, making knowledge retention an essential need for them. When Knowledge is less shared, collaborative decision-making seems harder to obtain insofar as a ``communication breakdown'' characterizes participants' discourse. At best, stakeholders have to finda consensus according to their knowledge. Sharing knowledge ensures its retention and catalyzes the construction of this consensus. Our vision of collaborative decision-making aims not only at increasing the quality of the first parts of the decision-making process: intelligence and design, but also at increasing the acceptance of the choice. Intelligence and design will be done by more than one individual and constructed together; the decision is more easily accepted. The decided choice will then be shared. Thereby where decision-making could be seen as a constructed model, collaborative decision-making, for us,is seen as the use of socio-technical media to improve decision-making performance and acceptability. The shared decision making is a core activity in a lot of human activities. For example, the sustainable decision-making is the job of not only governments and institutions but also broader society. Recognizing the urgent need for sustainability, we can argue that to realize sustainable development, it must be considered as a decision-making strategy. The location of knowledge in the realization of collaborative decision-making has to be regarded insofar as knowledge sharing leads to improve collaborative decision-making: a ``static view'' has to be structured and constitutes the ``collaborative knowledge.'' Knowledge has an important role in individual decision-making, and we consider that for collaborative decision-making, knowledge has to be shared. What is required is a better understanding of the nature of group work''. Knowledge has to be shared, but how do we share knowledge?",
+      "primary_category": "cs.CY",
+      "categories": [
+        "cs.CY"
+      ],
+      "pdf": "https://arxiv.org/pdf/2404.05495v1",
+      "comment": "Decisioning 2023 is the second workshop on Collaboration in knowledge discovery and decision-making, organized by six research teams from France, Argentina, and Colombia to explore the current frontier of knowledge and applications in different areas related to knowledge discovery and decision-making"
+    },
+    {
+      "id": "http://arxiv.org/abs/1810.00829v1",
+      "title": "Adaptive Game-Theoretic Decision Making for Autonomous Vehicle Control at Roundabouts",
+      "authors": [
+        "Ran Tian",
+        "Sisi Li",
+        "Nan Li",
+        "Ilya Kolmanovsky",
+        "Anouck Girard",
+        "Yildiray Yildiz"
+      ],
+      "published": "2018-10-01T17:17:03Z",
+      "updated": "2018-10-01T17:17:03Z",
+      "summary": "In this paper, we propose a decision making algorithm for autonomous vehicle control at a roundabout intersection. The algorithm is based on a game-theoretic model representing the interactions between the ego vehicle and an opponent vehicle, and adapts to an online estimated driver type of the opponent vehicle. Simulation results are reported.",
+      "primary_category": "cs.GT",
+      "categories": [
+        "cs.GT",
+        "cs.LG",
+        "cs.RO"
+      ],
+      "pdf": "https://arxiv.org/pdf/1810.00829v1",
+      "comment": "2018 IEEE Conference on Decision and Control (CDC)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2506.17929v1",
+      "title": "ASTER: Adaptive Spatio-Temporal Early Decision Model for Dynamic Resource Allocation",
+      "authors": [
+        "Shulun Chen",
+        "Wei Shao",
+        "Flora D. Salim",
+        "Hao Xue"
+      ],
+      "published": "2025-06-22T07:49:37Z",
+      "updated": "2025-06-22T07:49:37Z",
+      "summary": "Supporting decision-making has long been a central vision in the field of spatio-temporal intelligence. While prior work has improved the timeliness and accuracy of spatio-temporal forecasting, converting these forecasts into actionable strategies remains a key challenge. A main limitation is the decoupling of the prediction and the downstream decision phases, which can significantly degrade the downstream efficiency. For example, in emergency response, the priority is successful resource allocation and intervention, not just incident prediction. To this end, it is essential to propose an Adaptive Spatio-Temporal Early Decision model (ASTER) that reforms the forecasting paradigm from event anticipation to actionable decision support. This framework ensures that information is directly used for decision-making, thereby maximizing overall effectiveness. Specifically, ASTER introduces a new Resource-aware Spatio-Temporal interaction module (RaST) that adaptively captures long- and short-term dependencies under dynamic resource conditions, producing context-aware spatiotemporal representations. To directly generate actionable decisions, we further design a Preference-oriented decision agent (Poda) based on multi-objective reinforcement learning, which transforms predictive signals into resource-efficient intervention strategies by deriving optimal actions under specific preferences and dynamic constraints. Experimental results on four benchmark datasets demonstrate the state-of-the-art performance of ASTER in improving both early prediction accuracy and resource allocation outcomes across six downstream metrics.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2506.17929v1",
+      "comment": "ASTER: Adaptive Spatio-Temporal Early Decision Model for Dynamic Resource Allocation"
+    },
+    {
+      "id": "http://arxiv.org/abs/2601.10034v1",
+      "title": "Contextuality Derived from Minimal Decision Dynamics: Quantum Tug-of-War Decision Making",
+      "authors": [
+        "Song-Ju Kim"
+      ],
+      "published": "2026-01-15T03:27:28Z",
+      "updated": "2026-01-15T03:27:28Z",
+      "summary": "Decision making often exhibits context dependence that challenges classical probability theory. While quantum cognition has successfully modeled such phenomena, it remains unclear whether quantum probability is merely a convenient assumption or a necessary consequence of decision dynamics. Here we present a theoretical framework in which contextuality arises generatively from physically grounded constraints on decision making. By developing a quantum extension of the Tug-of-War (TOW) model, we show that conservation-based internal state updates and measurement-induced disturbance preclude any non-contextual classical description with a single, unified internal state. Contextuality therefore emerges as a structural consequence of adaptive learning dynamics. We further show that the resulting measurement structure admits Klyachko-Can-Binicioglu-Shumovsky (KCBS)-type contextuality witnesses in a minimal single-system setting. These results indicate that quantum probability is not merely a descriptive convenience, but an unavoidable effective theory for adaptive decision dynamics.",
+      "primary_category": "quant-ph",
+      "categories": [
+        "quant-ph"
+      ],
+      "pdf": "https://arxiv.org/pdf/2601.10034v1",
+      "comment": "This work addresses contextuality and non-Kolmogorovian probability as structural properties of decision dynamics, without assuming quantum physical substrates"
+    },
+    {
+      "id": "http://arxiv.org/abs/1906.05803v1",
+      "title": "Modeling and Interpreting Real-world Human Risk Decision Making with Inverse Reinforcement Learning",
+      "authors": [
+        "Quanying Liu",
+        "Haiyan Wu",
+        "Anqi Liu"
+      ],
+      "published": "2019-06-13T16:35:32Z",
+      "updated": "2019-06-13T16:35:32Z",
+      "summary": "We model human decision-making behaviors in a risk-taking task using inverse reinforcement learning (IRL) for the purposes of understanding real human decision making under risk. To the best of our knowledge, this is the first work applying IRL to reveal the implicit reward function in human risk-taking decision making and to interpret risk-prone and risk-averse decision-making policies. We hypothesize that the state history (e.g. rewards and decisions in previous trials) are related to the human reward function, which leads to risk-averse and risk-prone decisions. We design features that reflect these factors in the reward function of IRL and learn the corresponding weight that is interpretable as the importance of features. The results confirm the sub-optimal risk-related decisions of human-driven by the personalized reward function. In particular, the risk-prone person tends to decide based on the current pump number, while the risk-averse person relies on burst information from the previous trial and the average end status. Our results demonstrate that IRL is an effective tool to model human decision-making behavior, as well as to help interpret the human psychological process in risk decision-making.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "q-bio.NC",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/1906.05803v1",
+      "comment": "Real-world Sequential Decision Making Workshop at ICML 2019"
+    },
+    {
+      "id": "http://arxiv.org/abs/2209.05580v3",
+      "title": "Risk-aware Meta-level Decision Making for Exploration Under Uncertainty",
+      "authors": [
+        "Joshua Ott",
+        "Sung-Kyun Kim",
+        "Amanda Bouman",
+        "Oriana Peltzer",
+        "Mamoru Sobue",
+        "Harrison Delecki",
+        "Mykel J. Kochenderfer",
+        "Joel Burdick",
+        "Ali-akbar Agha-mohammadi"
+      ],
+      "published": "2022-09-12T20:05:14Z",
+      "updated": "2024-04-30T15:38:46Z",
+      "summary": "Robotic exploration of unknown environments is fundamentally a problem of decision making under uncertainty where the robot must account for uncertainty in sensor measurements, localization, action execution, as well as many other factors. For large-scale exploration applications, autonomous systems must overcome the challenges of sequentially deciding which areas of the environment are valuable to explore while safely evaluating the risks associated with obstacles and hazardous terrain. In this work, we propose a risk-aware meta-level decision making framework to balance the tradeoffs associated with local and global exploration. Meta-level decision making builds upon classical hierarchical coverage planners by switching between local and global policies with the overall objective of selecting the policy that is most likely to maximize reward in a stochastic environment. We use information about the environment history, traversability risk, and kinodynamic constraints to reason about the probability of successful policy execution to switch between local and global policies. We have validated our solution in both simulation and on a variety of large-scale real world hardware tests. Our results show that by balancing local and global exploration we are able to significantly explore large-scale environments more efficiently.",
+      "primary_category": "cs.RO",
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2209.05580v3",
+      "comment": "IEEE International Conference on Control, Decision and Information Technologies"
+    },
+    {
+      "id": "http://arxiv.org/abs/1607.08139v1",
+      "title": "Inducing and Mitigating a Self-Reinforcing Degradation in Decision-making Teams",
+      "authors": [
+        "Paul Hubbard",
+        "Alexander Kott",
+        "Michael Martin"
+      ],
+      "published": "2016-07-27T15:08:07Z",
+      "updated": "2016-07-27T15:08:07Z",
+      "summary": "The models in this paper demonstrate how self-reinforcing error due to positive feedback can lead to overload and saturation of decision-making elements, and ultimately the cascading collapse of an organization due to the propagation of overload and erroneous decisions throughout the organization. We begin the paper with an analysis of the stability of the decision-making aspects of command organizations from a system-theoretic perspective. A simple dynamic model shows how an organization can enter into a self-reinforcing cycle of increasing decision workload until the demand for decisions exceeds the decision-making capacity of the organization. We then extend the model to more complex networked organizations and show that they also experience a form of self-reinforcing degradation. In particular, we find that the degradation in decision quality has a tendency to propagate through the hierarchical structure, i.e. overload at one location affects other locations by overloading the higher-level components which then in turn overload their subordinates. Our computational experiments suggest several strategies for mitigating this type of malfunction: dumping excessive load, empowering lower echelons, minimizing the need for coordination, using command-by-negation, insulating weak performers, and applying on-line diagnostics. We describe a method to allocate decision responsibility and arrange information flow dynamically within a team of decision-makers for command and control.",
+      "primary_category": "eess.SY",
+      "categories": [
+        "eess.SY"
+      ],
+      "pdf": "https://arxiv.org/pdf/1607.08139v1",
+      "comment": "A version of this paper appeared as a chapter in the book \"Information Warfare and Organizational Decision-Making\""
+    },
+    {
+      "id": "http://arxiv.org/abs/1811.10735v4",
+      "title": "Automatic Induction of Neural Network Decision Tree Algorithms",
+      "authors": [
+        "Chapman Siu"
+      ],
+      "published": "2018-11-26T23:06:38Z",
+      "updated": "2019-04-25T03:21:04Z",
+      "summary": "This work presents an approach to automatically induction for non-greedy decision trees constructed from neural network architecture. This construction can be used to transfer weights when growing or pruning a decision tree, allowing non-greedy decision tree algorithms to automatically learn and adapt to the ideal architecture. In this work, we examine the underpinning ideas within ensemble modelling and Bayesian model averaging which allow our neural network to asymptotically approach the ideal architecture through weights transfer. Experimental results demonstrate that this approach improves models over fixed set of hyperparameters for decision tree models and decision forest models.",
+      "primary_category": "stat.ML",
+      "categories": [
+        "stat.ML",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/1811.10735v4",
+      "comment": "This is a pre-print of a contribution \"Chapman Siu, Automatic Induction of Neural Network Decision Tree Algorithms.\" To appear in Computing Conference 2019 Proceedings. Advances in Intelligent Systems and Computing. Implementation: https://github.com/chappers/automatic-induction-neural-decision-tree"
+    },
+    {
+      "id": "http://arxiv.org/abs/2202.13252v3",
+      "title": "The Quest for a Common Model of the Intelligent Decision Maker",
+      "authors": [
+        "Richard S. Sutton"
+      ],
+      "published": "2022-02-26T23:40:42Z",
+      "updated": "2022-06-05T22:15:16Z",
+      "summary": "The premise of the Multi-disciplinary Conference on Reinforcement Learning and Decision Making is that multiple disciplines share an interest in goal-directed decision making over time. The idea of this paper is to sharpen and deepen this premise by proposing a perspective on the decision maker that is substantive and widely held across psychology, artificial intelligence, economics, control theory, and neuroscience, which I call the \"common model of the intelligent agent\". The common model does not include anything specific to any organism, world, or application domain. The common model does include aspects of the decision maker's interaction with its world (there must be input and output, and a goal) and internal components of the decision maker (for perception, decision-making, internal evaluation, and a world model). I identify these aspects and components, note that they are given different names in different disciplines but refer essentially to the same ideas, and discuss the challenges and benefits of devising a neutral terminology that can be used across disciplines. It is time to recognize and build on the convergence of multiple diverse disciplines on a substantive common model of the intelligent agent.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2202.13252v3",
+      "comment": "Will appear as an extended abstract at the fifth Multi-disciplinary Conference on Reinforcement Learning and Decision Making, held in Providence, Rhode Island, June 8-11, 2022"
+    },
+    {
+      "id": "http://arxiv.org/abs/2306.06253v2",
+      "title": "Decision Stacks: Flexible Reinforcement Learning via Modular Generative Models",
+      "authors": [
+        "Siyan Zhao",
+        "Aditya Grover"
+      ],
+      "published": "2023-06-09T20:52:16Z",
+      "updated": "2023-10-29T21:48:34Z",
+      "summary": "Reinforcement learning presents an attractive paradigm to reason about several distinct aspects of sequential decision making, such as specifying complex goals, planning future observations and actions, and critiquing their utilities. However, the combined integration of these capabilities poses competing algorithmic challenges in retaining maximal expressivity while allowing for flexibility in modeling choices for efficient learning and inference. We present Decision Stacks, a generative framework that decomposes goal-conditioned policy agents into 3 generative modules. These modules simulate the temporal evolution of observations, rewards, and actions via independent generative models that can be learned in parallel via teacher forcing. Our framework guarantees both expressivity and flexibility in designing individual modules to account for key factors such as architectural bias, optimization objective and dynamics, transferrability across domains, and inference speed. Our empirical results demonstrate the effectiveness of Decision Stacks for offline policy optimization for several MDP and POMDP environments, outperforming existing methods and enabling flexible generative decision making.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2306.06253v2",
+      "comment": "published at NeurIPS 2023, project page: https://siyan-zhao.github.io/decision-stacks/"
+    }
+  ]
+}

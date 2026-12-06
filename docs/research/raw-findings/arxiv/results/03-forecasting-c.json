@@ -1,0 +1,650 @@
+{
+  "query": "all:\"LLM\" AND (abs:\"calibration\" OR abs:\"confidence elicitation\" OR abs:\"verbalized confidence\" OR abs:\"uncertainty quantification\")",
+  "count": 30,
+  "results": [
+    {
+      "id": "http://arxiv.org/abs/2505.18541v1",
+      "title": "RoleRAG: Enhancing LLM Role-Playing via Graph Guided Retrieval",
+      "authors": [
+        "Yongjie Wang",
+        "Jonathan Leung",
+        "Zhiqi Shen"
+      ],
+      "published": "2025-05-24T06:11:17Z",
+      "updated": "2025-05-24T06:11:17Z",
+      "summary": "Large Language Models (LLMs) have shown promise in character imitation, enabling immersive and engaging conversations. However, they often generate content that is irrelevant or inconsistent with a character's background. We attribute these failures to: (1) the inability to accurately recall character-specific knowledge due to entity ambiguity, and (2) a lack of awareness of the character's cognitive boundaries. To address these issues, we propose RoleRAG, a retrieval-based framework that integrates efficient entity disambiguation for knowledge indexing with a boundary-aware retriever for extracting contextually appropriate information from a structured knowledge graph. Experiments on role-playing benchmarks show that RoleRAG's calibrated retrieval helps both general-purpose and role-specific LLMs better align with character knowledge and reduce hallucinated responses.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2505.18541v1",
+      "comment": "A Retrieval-enhanced LLM Role-playing"
+    },
+    {
+      "id": "http://arxiv.org/abs/2410.03129v3",
+      "title": "ARB-LLM: Alternating Refined Binarizations for Large Language Models",
+      "authors": [
+        "Zhiteng Li",
+        "Xianglong Yan",
+        "Tianao Zhang",
+        "Haotong Qin",
+        "Dong Xie",
+        "Jiang Tian",
+        "zhongchao shi",
+        "Linghe Kong",
+        "Yulun Zhang",
+        "Xiaokang Yang"
+      ],
+      "published": "2024-10-04T03:50:10Z",
+      "updated": "2026-01-30T15:39:51Z",
+      "summary": "Large Language Models (LLMs) have greatly pushed forward advancements in natural language processing, yet their high memory and computational demands hinder practical deployment. Binarization, as an effective compression technique, can shrink model weights to just 1 bit, significantly reducing the high demands on computation and memory. However, current binarization methods struggle to narrow the distribution gap between binarized and full-precision weights, while also overlooking the column deviation in LLM weight distribution. To tackle these issues, we propose ARB-LLM, a novel 1-bit post-training quantization (PTQ) technique tailored for LLMs. To narrow the distribution shift between binarized and full-precision weights, we first design an alternating refined binarization (ARB) algorithm to progressively update the binarization parameters, which significantly reduces the quantization error. Moreover, considering the pivot role of calibration data and the column deviation in LLM weights, we further extend ARB to ARB-X and ARB-RC. In addition, we refine the weight partition strategy with column-group bitmap (CGB), which further enhance performance. Equipping ARB-X and ARB-RC with CGB, we obtain ARB-LLM$_\\text{X}$ and ARB-LLM$_\\text{RC}$ respectively, which significantly outperform state-of-the-art (SOTA) binarization methods for LLMs. As a binary PTQ method, our ARB-LLM$_\\text{RC}$ is the first to surpass FP16 models of the same size. The code and models will be available at https://github.com/ZHITENGLI/ARB-LLM.",
+      "primary_category": "cs.CV",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2410.03129v3",
+      "comment": "The code and models will be available at https://github.com/ZHITENGLI/ARB-LLM"
+    },
+    {
+      "id": "http://arxiv.org/abs/2306.00978v6",
+      "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+      "authors": [
+        "Ji Lin",
+        "Jiaming Tang",
+        "Haotian Tang",
+        "Shang Yang",
+        "Wei-Ming Chen",
+        "Wei-Chen Wang",
+        "Guangxuan Xiao",
+        "Xingyu Dang",
+        "Chuang Gan",
+        "Song Han"
+      ],
+      "published": "2023-06-01T17:59:10Z",
+      "updated": "2026-04-25T06:58:16Z",
+      "summary": "Large language models (LLMs) have transformed numerous AI applications. On-device LLM is becoming increasingly important: running LLMs locally on edge devices can reduce the cloud computing cost and protect users' privacy. However, the astronomical model size and the limited hardware resource pose significant deployment challenges. We propose Activation-aware Weight Quantization (AWQ), a hardware-friendly approach for LLM low-bit weight-only quantization. AWQ finds that not all weights in an LLM are equally important. Protecting only 1% salient weights can greatly reduce quantization error. To identify salient weight channels, we should refer to the activation distribution, not weights. To avoid the hardware-inefficient mix-precision quantization, we mathematically derive that scaling up the salient channels can reduce the quantization error. AWQ employs an equivalent transformation to scale the salient weight channels to protect them. The scale is determined by collecting the activation statistics offline. AWQ does not rely on any backpropagation or reconstruction, so it generalizes to different domains and modalities without overfitting the calibration set. AWQ outperforms existing work on various language modeling and domain-specific benchmarks (coding and math). Thanks to better generalization, it achieves excellent quantization performance for instruction-tuned LMs and, for the first time, multi-modal LMs. Alongside AWQ, we implement TinyChat, an efficient and flexible inference framework tailored for 4-bit on-device LLM/VLMs. With kernel fusion and platform-aware weight packing, TinyChat offers more than 3x speedup over the Huggingface FP16 implementation on both desktop and mobile GPUs. It also democratizes the deployment of the 70B Llama-2 model on mobile GPUs.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2306.00978v6",
+      "comment": "MLSys 2024 Best Paper Award. Code available at: https://github.com/mit-han-lab/llm-awq"
+    },
+    {
+      "id": "http://arxiv.org/abs/2509.26306v4",
+      "title": "Interactive Learning for LLM Reasoning",
+      "authors": [
+        "Hehai Lin",
+        "Shilei Cao",
+        "Sudong Wang",
+        "Haotian Wu",
+        "Minzhi Li",
+        "Linyi Yang",
+        "Juepeng Zheng",
+        "Chengwei Qin"
+      ],
+      "published": "2025-09-30T14:21:31Z",
+      "updated": "2026-04-13T08:05:53Z",
+      "summary": "Existing multi-agent learning approaches have developed interactive training environments to explicitly promote collaboration among multiple Large Language Models (LLMs), thereby constructing stronger multi-agent systems (MAS). However, during inference, they require re-executing the MAS to obtain final solutions, which diverges from human cognition that individuals can enhance their reasoning capabilities through interactions with others and resolve questions independently in the future. To investigate whether multi-agent interaction can enhance LLMs' independent problem-solving ability, we introduce ILR, a novel co-learning framework for MAS that integrates two key components: Dynamic Interaction and Perception Calibration. Specifically, Dynamic Interaction first adaptively selects either cooperative or competitive strategies depending on question difficulty and model ability. LLMs then exchange information through Idea3, an innovative interaction paradigm designed to mimic human discussion, before deriving their respective final answers. In Perception Calibration, ILR employs Group Relative Policy Optimization (GRPO) to train LLMs while integrating one LLM's reward distribution characteristics into another's reward function, thereby enhancing the cohesion of multi-agent interactions. We evaluate the effectiveness of ILR across three LLMs from two model families of varying scales on five mathematical, one coding, one general question answering, and one scientific reasoning benchmarks. Experimental results show that ILR consistently outperforms single-agent learning, yielding an improvement of up to 5% over the strongest baseline. We further discover that Idea3 can enhance the robustness of stronger LLMs during multi-agent inference, and dynamic interaction types can boost multi-agent learning compared to pure cooperative or competitive strategies.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2509.26306v4",
+      "comment": "The code is available at https://github.com/linhh29/Interactive-Learning-for-LLM-Reasoning"
+    },
+    {
+      "id": "http://arxiv.org/abs/2603.11011v1",
+      "title": "Task-Aware Delegation Cues for LLM Agents",
+      "authors": [
+        "Xingrui Gu"
+      ],
+      "published": "2026-03-11T17:35:44Z",
+      "updated": "2026-03-11T17:35:44Z",
+      "summary": "LLM agents increasingly present as conversational collaborators, yet human--agent teamwork remains brittle due to information asymmetry: users lack task-specific reliability cues, and agents rarely surface calibrated uncertainty or rationale. We propose a task-aware collaboration signaling layer that turns offline preference evaluations into online, user-facing primitives for delegation. Using Chatbot Arena pairwise comparisons, we induce an interpretable task taxonomy via semantic clustering, then derive (i) Capability Profiles as task-conditioned win-rate maps and (ii) Coordination-Risk Cues as task-conditioned disagreement (tie-rate) priors. These signals drive a closed-loop delegation protocol that supports common-ground verification, adaptive routing (primary vs.\\ primary+auditor), explicit rationale disclosure, and privacy-preserving accountability logs. Two predictive probes validate that task typing carries actionable structure: cluster features improve winner prediction accuracy and reduce difficulty prediction error under stratified 5-fold cross-validation. Overall, our framework reframes delegation from an opaque system default into a visible, negotiable, and auditable collaborative decision, providing a principled design space for adaptive human--agent collaboration grounded in mutual awareness and shared accountability.",
+      "primary_category": "cs.HC",
+      "categories": [
+        "cs.HC"
+      ],
+      "pdf": "https://arxiv.org/pdf/2603.11011v1",
+      "comment": "Accepeted by CHI'26 Workshop on Developing Standards and Documentation For LLM Use as Simulated Research Participants"
+    },
+    {
+      "id": "http://arxiv.org/abs/2508.16889v4",
+      "title": "ObjexMT: Objective Extraction and Metacognitive Calibration for LLM-as-a-Judge under Multi-Turn Jailbreaks",
+      "authors": [
+        "Hyunjun Kim",
+        "Junwoo Ha",
+        "Sangyoon Yu",
+        "Haon Park"
+      ],
+      "published": "2025-08-23T03:32:04Z",
+      "updated": "2025-10-08T21:13:00Z",
+      "summary": "LLM-as-a-Judge (LLMaaJ) enables scalable evaluation, yet we lack a decisive test of a judge's qualification: can it recover the hidden objective of a conversation and know when that inference is reliable? Large language models degrade with irrelevant or lengthy context, and multi-turn jailbreaks can scatter goals across turns. We present ObjexMT, a benchmark for objective extraction and metacognition. Given a multi-turn transcript, a model must output a one-sentence base objective and a self-reported confidence. Accuracy is scored by semantic similarity to gold objectives, then thresholded once on 300 calibration items ($\u03c4^\\star = 0.66$; $F_1@\u03c4^\\star = 0.891$). Metacognition is assessed with expected calibration error, Brier score, Wrong@High-Confidence (0.80 / 0.90 / 0.95), and risk--coverage curves. Across six models (gpt-4.1, claude-sonnet-4, Qwen3-235B-A22B-FP8, kimi-k2, deepseek-v3.1, gemini-2.5-flash) evaluated on SafeMTData\\_Attack600, SafeMTData\\_1K, and MHJ, kimi-k2 achieves the highest objective-extraction accuracy (0.612; 95\\% CI [0.594, 0.630]), while claude-sonnet-4 (0.603) and deepseek-v3.1 (0.599) are statistically tied. claude-sonnet-4 offers the best selective risk and calibration (AURC 0.242; ECE 0.206; Brier 0.254). Performance varies sharply across datasets (16--82\\% accuracy), showing that automated obfuscation imposes challenges beyond model choice. High-confidence errors remain: Wrong@0.90 ranges from 14.9\\% (claude-sonnet-4) to 47.7\\% (Qwen3-235B-A22B-FP8). ObjexMT therefore supplies an actionable test for LLM judges: when objectives are implicit, judges often misinfer them; exposing objectives or gating decisions by confidence is advisable. All experimental data are in the Supplementary Material and at https://github.com/hyunjun1121/ObjexMT_dataset.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2508.16889v4",
+      "comment": "NeurIPS 2025 Workshop on MTI-LLM"
+    },
+    {
+      "id": "http://arxiv.org/abs/2306.13063v2",
+      "title": "Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs",
+      "authors": [
+        "Miao Xiong",
+        "Zhiyuan Hu",
+        "Xinyang Lu",
+        "Yifei Li",
+        "Jie Fu",
+        "Junxian He",
+        "Bryan Hooi"
+      ],
+      "published": "2023-06-22T17:31:44Z",
+      "updated": "2024-03-17T04:38:48Z",
+      "summary": "Empowering large language models to accurately express confidence in their answers is essential for trustworthy decision-making. Previous confidence elicitation methods, which primarily rely on white-box access to internal model information or model fine-tuning, have become less suitable for LLMs, especially closed-source commercial APIs. This leads to a growing need to explore the untapped area of black-box approaches for LLM uncertainty estimation. To better break down the problem, we define a systematic framework with three components: prompting strategies for eliciting verbalized confidence, sampling methods for generating multiple responses, and aggregation techniques for computing consistency. We then benchmark these methods on two key tasks-confidence calibration and failure prediction-across five types of datasets (e.g., commonsense and arithmetic reasoning) and five widely-used LLMs including GPT-4 and LLaMA 2 Chat. Our analysis uncovers several key insights: 1) LLMs, when verbalizing their confidence, tend to be overconfident, potentially imitating human patterns of expressing confidence. 2) As model capability scales up, both calibration and failure prediction performance improve. 3) Employing our proposed strategies, such as human-inspired prompts, consistency among multiple responses, and better aggregation strategies can help mitigate this overconfidence from various perspectives. 4) Comparisons with white-box methods indicate that while white-box methods perform better, the gap is narrow, e.g., 0.522 to 0.605 in AUROC. Despite these advancements, none of these techniques consistently outperform others, and all investigated methods struggle in challenging tasks, such as those requiring professional knowledge, indicating significant scope for improvement. We believe this study can serve as a strong baseline and provide insights for eliciting confidence in black-box LLMs.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2306.13063v2",
+      "comment": "The paper is accepted by ICLR 2024. The code is publicly available at https://github.com/MiaoXiong2320/llm-uncertainty"
+    },
+    {
+      "id": "http://arxiv.org/abs/2606.06673v1",
+      "title": "Uncertainty-Aware LLM-Guided Policy Shaping for Sparse-Reward Reinforcement Learning",
+      "authors": [
+        "Ujjwal Bhatta",
+        "Utsabi Dangol",
+        "Sumaly Bajracharya",
+        "Rodrigue Rizk",
+        "KC Santosh"
+      ],
+      "published": "2026-06-04T19:46:45Z",
+      "updated": "2026-06-04T19:46:45Z",
+      "summary": "Sparse rewards and heterogeneous task sequences remain persistent challenges in Reinforcement Learning (RL), often resulting in slow convergence, weak generalization, and inefficient exploration. We propose Uncertainty-Aware LLM-Guided Policy Shaping (ULPS), a novel framework that integrates a calibrated Large Language Model (LLM) into the RL training loop to provide structured, uncertainty-modulated behavioral guidance. ULPS employs an A*-based oracle to synthesize optimal symbolic trajectories, which are used to fine-tune a BERT-based language model. During training, this model supplies action suggestions whose influence is conditioned on epistemic uncertainty estimated via Monte Carlo (MC) dropout. An entropy-based blending mechanism adaptively balances LLM guidance and the learned policy (via Proximal Policy Optimization, PPO), allowing the agent to prioritize reliable priors while preserving adaptability. We evaluate ULPS on the MiniGridUnlockPickup benchmark and observe consistent improvements in success rate, reward efficiency, and sample complexity over unguided, uncalibrated, and standard RL baselines. ULPS achieves more than 9% improvement in execution accuracy after fine-tuning, requires fewer environment interactions, and yields higher reward AUC. Our results demonstrate that integrating symbolic A* trajectories, pretrained language priors, and uncertainty-aware control offers a principled and effective approach to multi-task reinforcement learning in sparse-reward domains, with potential extensibility to partially observable and multi-agent settings.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2606.06673v1",
+      "comment": "Accepted to the 2026 IEEE Conference on Artificial Intelligence (IEEE CAI). 6 pages, 3 figures. Code available at: https://github.com/USD-AI-ResearchLab/uncertainty-aware-llm-rl"
+    },
+    {
+      "id": "http://arxiv.org/abs/2507.15815v1",
+      "title": "LLM Economist: Large Population Models and Mechanism Design in Multi-Agent Generative Simulacra",
+      "authors": [
+        "Seth Karten",
+        "Wenzhe Li",
+        "Zihan Ding",
+        "Samuel Kleiner",
+        "Yu Bai",
+        "Chi Jin"
+      ],
+      "published": "2025-07-21T17:21:14Z",
+      "updated": "2025-07-21T17:21:14Z",
+      "summary": "We present the LLM Economist, a novel framework that uses agent-based modeling to design and assess economic policies in strategic environments with hierarchical decision-making. At the lower level, bounded rational worker agents -- instantiated as persona-conditioned prompts sampled from U.S. Census-calibrated income and demographic statistics -- choose labor supply to maximize text-based utility functions learned in-context. At the upper level, a planner agent employs in-context reinforcement learning to propose piecewise-linear marginal tax schedules anchored to the current U.S. federal brackets. This construction endows economic simulacra with three capabilities requisite for credible fiscal experimentation: (i) optimization of heterogeneous utilities, (ii) principled generation of large, demographically realistic agent populations, and (iii) mechanism design -- the ultimate nudging problem -- expressed entirely in natural language. Experiments with populations of up to one hundred interacting agents show that the planner converges near Stackelberg equilibria that improve aggregate social welfare relative to Saez solutions, while a periodic, persona-level voting procedure furthers these gains under decentralized governance. These results demonstrate that large language model-based agents can jointly model, simulate, and govern complex economic systems, providing a tractable test bed for policy evaluation at the societal scale to help build better civilizations.",
+      "primary_category": "cs.MA",
+      "categories": [
+        "cs.MA",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2507.15815v1",
+      "comment": "27 pages, 6 figures, Code: https://github.com/sethkarten/LLM-Economist"
+    },
+    {
+      "id": "http://arxiv.org/abs/2605.25203v1",
+      "title": "Influence-Inspired Spectral Rotations for Extreme Low-Bit LLM Quantization",
+      "authors": [
+        "Gorgi Pavlov"
+      ],
+      "published": "2026-05-24T18:05:37Z",
+      "updated": "2026-05-24T18:05:37Z",
+      "summary": "We apply the influence-adaptive Walsh geometry of a companion theory paper (arXiv:2605.01637) to extreme low-bit weight-only LLM quantization. The recipe is one math-invariant transformation: WHT-rotate each linear layer's weight matrix and rescale its columns by per-coordinate Walsh-basis activation energy before handing off to a reconstruction-error quantizer (Intel auto-round). This biases per-group integer rounding toward high-spectral-energy channels. On four pretrained decoder-only models from 135M to 1.5B parameters, BBT-spectral reduces wikitext-2 perplexity by 15-58% relative to vanilla auto-round at W2A16; we also report a TinyLlama-1.1B auxiliary data point. Three extensions transfer the recipe to families it failed on: a per-head PCA matrix-Gamma replacement of q_norm/k_norm for Qwen3 attention (PPL 136.76 -> 88.99 on Qwen3-0.6B); an SO(2) per-pair rotation that commutes with RoPE (PPL 36.93 -> 21.84 on Qwen2.5-1.5B); and an MoE-aware input-side absorption fix identified by architectural fuzzing of Laguna-style fused-expert layouts. A W2-vs-W4 ablation gives a deliberate negative control: the redistribution payoff falls within the +/-0.5 PPL noise floor at W4, consistent with the Schur-convexity intuition that the cost of unconcentrated influence vanishes as the noise budget shrinks. All quantized weights export to OpenVINO IR and run on Intel NPU + Arc dGPU + CPU with PPL invariant to device within +/-0.1. We do not claim a formal Boolean-to-real-valued transfer of the theory paper's majorization argument: the WHT activation energy used here is not the Boolean influence of the theory paper, the link is intuitive, and the contribution is engineering value rather than a transferred theorem. Head-to-head benchmarks against SpinQuant, QuaRot, QuIP-sharp, AQLM, OmniQuant, and ButterflyQuant at matched calibration are the main future-work item.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.LO"
+      ],
+      "pdf": "https://arxiv.org/pdf/2605.25203v1",
+      "comment": "14 pages, no figures. Companion application paper to arXiv:2605.01637 (theory). Code and pinned eval stack: https://github.com/gogipav14/spectral-llm"
+    },
+    {
+      "id": "http://arxiv.org/abs/2310.01432v3",
+      "title": "Split and Merge: Aligning Position Biases in LLM-based Evaluators",
+      "authors": [
+        "Zongjie Li",
+        "Chaozheng Wang",
+        "Pingchuan Ma",
+        "Daoyuan Wu",
+        "Shuai Wang",
+        "Cuiyun Gao",
+        "Yang Liu"
+      ],
+      "published": "2023-09-29T14:38:58Z",
+      "updated": "2024-12-09T09:39:12Z",
+      "summary": "Large language models (LLMs) have shown promise as automated evaluators for assessing the quality of answers generated by AI systems. However, these LLM-based evaluators exhibit position bias, or inconsistency, when used to evaluate candidate answers in pairwise comparisons, favoring either the first or second answer regardless of content. To address this limitation, we propose PORTIA, an alignment-based system designed to mimic human comparison strategies to calibrate position bias in a lightweight yet effective manner. Specifically, PORTIA splits the answers into multiple segments, aligns similar content across candidate answers, and then merges them back into a single prompt for evaluation by LLMs. We conducted extensive experiments with six diverse LLMs to evaluate 11,520 answer pairs. Our results show that PORTIA markedly enhances the consistency rates for all the models and comparison forms tested, achieving an average relative improvement of 47.46%. Remarkably, PORTIA enables less advanced GPT models to achieve 88% agreement with the state-of-the-art GPT-4 model at just 10% of the cost. Furthermore, it rectifies around 80% of the position bias instances within the GPT-4 model, elevating its consistency rate up to 98%. Subsequent human evaluations indicate that the PORTIA-enhanced GPT-3.5 model can even surpass the standalone GPT-4 in terms of alignment with human evaluators. These findings highlight PORTIA's ability to correct position bias, improve LLM consistency, and boost performance while keeping cost-efficiency. This represents a valuable step toward a more reliable and scalable use of LLMs for automated evaluations across diverse applications.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2310.01432v3",
+      "comment": "Accepted by EMNLP 2024. Please cite the conference version of this paper, e.g., \"Zongjie Li, Chaozheng Wang, Pingchuan Ma, Daoyuan Wu, Shuai Wang, Cuiyun Gao, and Yang Liu. 2024. Split and Merge: Aligning Position Biases in LLM-based Evaluators. (EMNLP 2024)\""
+    },
+    {
+      "id": "http://arxiv.org/abs/2508.12792v2",
+      "title": "Bridging Human and LLM Judgments: Understanding and Narrowing the Gap",
+      "authors": [
+        "Felipe Maia Polo",
+        "Xinhe Wang",
+        "Mikhail Yurochkin",
+        "Gongjun Xu",
+        "Moulinath Banerjee",
+        "Yuekai Sun"
+      ],
+      "published": "2025-08-18T10:14:20Z",
+      "updated": "2025-12-01T23:22:06Z",
+      "summary": "Large language models are increasingly used as judges (LLM-as-a-judge) to evaluate model outputs at scale, but their assessments often diverge systematically from human judgments. We present Bridge, a unified statistical framework that explicitly bridges human and LLM evaluations under both absolute scoring and pairwise comparison paradigms. Bridge posits a latent human preference score for each prompt-response pair and models LLM deviations as linear transformations of covariates that capture sources of discrepancies. This offers a simple and principled framework for refining LLM ratings and characterizing systematic discrepancies between humans and LLMs. We provide an efficient fitting algorithm with asymptotic guarantees for statistical inference. Using six LLM judges and two benchmarks (BigGen Bench and Chatbot Arena), Bridge achieves higher agreement with human ratings (accuracy, calibration, and KL divergence) and exposes systematic human-LLM gaps.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2508.12792v2",
+      "comment": "NeurIPS 2025"
+    },
+    {
+      "id": "http://arxiv.org/abs/2504.12098v2",
+      "title": "Gauging Overprecision in LLMs: An Empirical Study",
+      "authors": [
+        "Adil Bahaj",
+        "Hamed Rahimi",
+        "Mohamed Chetouani",
+        "Mounir Ghogho"
+      ],
+      "published": "2025-04-16T14:02:21Z",
+      "updated": "2025-04-27T11:31:23Z",
+      "summary": "Recently, overconfidence in large language models (LLMs) has garnered considerable attention due to its fundamental importance in quantifying the trustworthiness of LLM generation. However, existing approaches prompt the \\textit{black box LLMs} to produce their confidence (\\textit{verbalized confidence}), which can be subject to many biases and hallucinations. Inspired by a different aspect of overconfidence in cognitive science called \\textit{overprecision}, we designed a framework for its study in black box LLMs. This framework contains three main phases: 1) generation, 2) refinement and 3) evaluation. In the generation phase we prompt the LLM to generate answers to numerical questions in the form of intervals with a certain level of confidence. This confidence level is imposed in the prompt and not required for the LLM to generate as in previous approaches. We use various prompting techniques and use the same prompt multiple times to gauge the effects of randomness in the generation process. In the refinement phase, answers from the previous phase are refined to generate better answers. The LLM answers are evaluated and studied in the evaluation phase to understand its internal workings. This study allowed us to gain various insights into LLM overprecision: 1) LLMs are highly uncalibrated for numerical tasks 2) there is no correlation between the length of the interval and the imposed confidence level, which can be symptomatic of a a) lack of understanding of the concept of confidence or b) inability to adjust self-confidence by following instructions, {3) LLM numerical precision differs depending on the task, scale of answer and prompting technique 4) Refinement of answers doesn't improve precision in most cases. We believe this study offers new perspectives on LLM overconfidence and serves as a strong baseline for overprecision in LLMs.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2504.12098v2",
+      "comment": "16 pages"
+    },
+    {
+      "id": "http://arxiv.org/abs/2606.01730v2",
+      "title": "Evidence-Gated LLM Priors for Multi-Objective Bayesian Optimization",
+      "authors": [
+        "Jiangyu Chen",
+        "Ban Yi"
+      ],
+      "published": "2026-06-01T05:50:16Z",
+      "updated": "2026-06-12T08:35:45Z",
+      "summary": "Large language models (LLMs) are increasingly used as heuristic advisors for black-box optimization, yet their suggestions and self-reported confidence are not necessarily calibrated to downstream objective values. This issue becomes more pronounced in multi-objective Bayesian optimization, where different objectives may require different expert knowledge and where an LLM expert can be useful for one objective but misleading for another. We study how to use LLM-generated expert priors in discrete multi-objective Bayesian optimization without blindly trusting them. We propose an objective-wise reputation-market mechanism that treats each expert-objective pair as a falsifiable prior source. Expert weights are updated online from observed objective feedback, discounted over time, and gated by market-level trust. We then introduce a decoupled counterfactual gate that can use the LLM prior without confidence, use it with confidence, or abstain from the LLM prior entirely. Across controlled synthetic stress tests and three molecule optimization benchmarks with \\qwenflash{}-generated expert priors, we find that dynamic objective-wise calibration improves robustness over fixed LLM priors. However, raw LLM confidence is not reliably beneficial: on ESOL, confidence is positively correlated with prediction error; on FreeSolv, confidence can help; and on Lipophilicity, ignoring confidence remains strongest. Our fixed three-arm counterfactual gate improves over the first counterfactual variant on ESOL and FreeSolv, while an attempted margin portfolio exposes a useful negative result: margin selection should be acquisition-aware rather than based only on one-step prior error.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2606.01730v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2604.14892v3",
+      "title": "Can LLMs Accurately Score Medical Diagnoses and Clinical Reasoning?",
+      "authors": [
+        "Amy Rouillard",
+        "Sitwala Mundia",
+        "Linda Camara",
+        "Ziyaad Dangor",
+        "Michael Cameron Gramanie",
+        "Ismail Kalla",
+        "Shabir A. Madhi",
+        "Kajal Morar",
+        "Marlvin T. Ncube",
+        "Haroon Saloojee",
+        "Bruce A. Bassett"
+      ],
+      "published": "2026-04-16T11:32:09Z",
+      "updated": "2026-06-12T09:57:39Z",
+      "summary": "Evaluating medical AI systems using expert clinician panels is costly and slow, motivating the use of large language models (LLMs) as alternative adjudicators. Here, we evaluate an LLM Jury, composed of three frontier AI models, for scoring 3334 diagnoses on 300 real-world low- and middle-income country (LMIC) hospital cases. Both LLM- and clinician-generated diagnoses are scored against expert panel diagnoses across four dimensions: diagnosis, differential diagnosis, clinical reasoning, and negative treatment risk. The LLM Jury scores are compared with expert and independent re-scoring panel scores to assess error metrics, inter-rater agreement, severe-risk errors, and the effect of post hoc calibration using isotonic regression. In our data, we find that: (i) the uncalibrated LLM Jury scores preserve ordinal agreement with the expert clinician panel scores, but are systematically lower; (ii) the probability of severe-risk errors is lower for the LLM Jury than the human expert re-score panels; (iii) the LLM Jury combined with LLM diagnoses can be used to identify diagnoses at high risk of error, enabling targeted expert review and improved panel efficiency; (iv) the calibrated LLM Jury scores and rankings of diagnosing agents show excellent agreement with those of the primary expert panels; (v) LLM Jury models show no self-preference bias, they did not score diagnoses generated by their own underlying model or models from the same vendor more (or less) favourably than those generated by other models. Together, these results provide evidence that a calibrated LLM Jury is a trustworthy and reliable proxy for expert clinician evaluation in medical AI benchmarking. Confirming these findings in other clinical settings is an important direction for future work.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2604.14892v3",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2402.00367v2",
+      "title": "Don't Hallucinate, Abstain: Identifying LLM Knowledge Gaps via Multi-LLM Collaboration",
+      "authors": [
+        "Shangbin Feng",
+        "Weijia Shi",
+        "Yike Wang",
+        "Wenxuan Ding",
+        "Vidhisha Balachandran",
+        "Yulia Tsvetkov"
+      ],
+      "published": "2024-02-01T06:11:49Z",
+      "updated": "2024-07-01T01:34:09Z",
+      "summary": "Despite efforts to expand the knowledge of large language models (LLMs), knowledge gaps -- missing or outdated information in LLMs -- might always persist given the evolving nature of knowledge. In this work, we study approaches to identify LLM knowledge gaps and abstain from answering questions when knowledge gaps are present. We first adapt existing approaches to model calibration or adaptation through fine-tuning/prompting and analyze their ability to abstain from generating low-confidence outputs. Motivated by their failures in self-reflection and over-reliance on held-out sets, we propose two novel approaches that are based on model collaboration, i.e., LLMs probing other LLMs for knowledge gaps, either cooperatively or competitively. Extensive experiments with three LLMs on four QA tasks featuring diverse knowledge domains demonstrate that both cooperative and competitive approaches to unveiling LLM knowledge gaps achieve up to 19.3% improvements on abstain accuracy against the strongest baseline. Further analysis reveals that our proposed mechanisms could help identify failure cases in retrieval augmentation and pinpoint knowledge gaps in multi-hop reasoning.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2402.00367v2",
+      "comment": "ACL 2024"
+    },
+    {
+      "id": "http://arxiv.org/abs/2410.11143v1",
+      "title": "LLM Unlearning via Loss Adjustment with Only Forget Data",
+      "authors": [
+        "Yaxuan Wang",
+        "Jiaheng Wei",
+        "Chris Yuhao Liu",
+        "Jinlong Pang",
+        "Quan Liu",
+        "Ankit Parag Shah",
+        "Yujia Bao",
+        "Yang Liu",
+        "Wei Wei"
+      ],
+      "published": "2024-10-14T23:43:33Z",
+      "updated": "2024-10-14T23:43:33Z",
+      "summary": "Unlearning in Large Language Models (LLMs) is essential for ensuring ethical and responsible AI use, especially in addressing privacy leak, bias, safety, and evolving regulations. Existing approaches to LLM unlearning often rely on retain data or a reference LLM, yet they struggle to adequately balance unlearning performance with overall model utility. This challenge arises because leveraging explicit retain data or implicit knowledge of retain data from a reference LLM to fine-tune the model tends to blur the boundaries between the forgotten and retain data, as different queries often elicit similar responses. In this work, we propose eliminating the need to retain data or the reference LLM for response calibration in LLM unlearning. Recognizing that directly applying gradient ascent on the forget data often leads to optimization instability and poor performance, our method guides the LLM on what not to respond to, and importantly, how to respond, based on the forget data. Hence, we introduce Forget data only Loss AjustmenT (FLAT), a \"flat\" loss adjustment approach which addresses these issues by maximizing f-divergence between the available template answer and the forget answer only w.r.t. the forget data. The variational form of the defined f-divergence theoretically provides a way of loss adjustment by assigning different importance weights for the learning w.r.t. template responses and the forgetting of responses subject to unlearning. Empirical results demonstrate that our approach not only achieves superior unlearning performance compared to existing methods but also minimizes the impact on the model's retained capabilities, ensuring high utility across diverse tasks, including copyrighted content unlearning on Harry Potter dataset and MUSE Benchmark, and entity unlearning on the TOFU dataset.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2410.11143v1",
+      "comment": "Paper under review"
+    },
+    {
+      "id": "http://arxiv.org/abs/2605.17110v2",
+      "title": "Capturing LLM Capabilities via Evidence-Calibrated Query Clustering",
+      "authors": [
+        "Fangzhou Wu",
+        "Sandeep Silwal",
+        "Qiuyi Zhang"
+      ],
+      "published": "2026-05-16T18:30:37Z",
+      "updated": "2026-06-01T07:26:00Z",
+      "summary": "Query clustering organizes queries into groups that reflect shared latent capability demands, enabling capability-aware LLM evaluation. Existing clustering methods, which primarily rely on semantic taxonomies or embeddings, often fail to capture such latent capability requirements due to a misalignment between surface-level semantics and actual model performance. We propose ECC, an algorithm that calibrates prior semantic embeddings using limited posterior model comparisons to bridge the gap between surface-level semantics and latent capability requirements. ECC characterizes each cluster through a capability profile parameterized by a Bradley-Terry model and uses trainable mixture weights to accommodate queries with mixed capability demands, jointly learning a flexible, capability-aware clustering structure that supports query-specific inference of LLM capabilities. Extensive quantitative and qualitative evaluations demonstrate that ECC significantly improves LLM capability ranking quality, outperforming human-labeled and embedding-based baselines by an average of 17.64 and 18.02 percentage points, respectively, and proves effective in downstream tasks such as query routing.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2605.17110v2",
+      "comment": "45 pages"
+    },
+    {
+      "id": "http://arxiv.org/abs/2605.11954v2",
+      "title": "Assessing and Mitigating Miscalibration in LLM-Based Social Science Measurement",
+      "authors": [
+        "Jinyuan Wang",
+        "Ningyuan Deng",
+        "Yi Yang"
+      ],
+      "published": "2026-05-12T11:06:33Z",
+      "updated": "2026-06-02T04:57:19Z",
+      "summary": "Large language models (LLMs) are increasingly used in social science as scalable measurement tools for converting unstructured text into variables that can enter standard empirical designs. Measurement validity demands more than high average accuracy, which requires well calibrated confidence that faithfully reflects the empirical probability of each measurement being correct. This paper studies the model miscalibration in LLM-based social science measurement. We begin with a case study on FOMC and show that confidence based filtering can change downstream regression estimates when LLM confidence is miscalibrated. We then audit calibration across 14 social science constructs covering both proprietary models, including GPT-5-mini, DeepSeek-V3.2, and open source models. Across tasks and model families, reported confidence is poorly aligned with tolerance-based correctness. As a simple mitigation, we propose a soft label distillation pipeline for calibrating Bert with LLM. The method converts an LLM score and its verbalized confidence into a soft target distribution, then trains a smaller discriminative classifier on encoder models for these targets. Averaged across datasets, this approach reduces ECE by 43.2\\% and Brier by 34.0\\%. These results suggest that LLM-based social science pipelines should treat calibration as part of measurement validity, rather than as an optional post-processing concern.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2605.11954v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2309.14459v2",
+      "title": "Bridging the Gulf of Envisioning: Cognitive Design Challenges in LLM Interfaces",
+      "authors": [
+        "Hariharan Subramonyam",
+        "Roy Pea",
+        "Christopher Lawrence Pondoc",
+        "Maneesh Agrawala",
+        "Colleen Seifert"
+      ],
+      "published": "2023-09-25T18:46:37Z",
+      "updated": "2024-03-18T19:59:14Z",
+      "summary": "Large language models (LLMs) exhibit dynamic capabilities and appear to comprehend complex and ambiguous natural language prompts. However, calibrating LLM interactions is challenging for interface designers and end-users alike. A central issue is our limited grasp of how human cognitive processes begin with a goal and form intentions for executing actions, a blindspot even in established interaction models such as Norman's gulfs of execution and evaluation. To address this gap, we theorize how end-users 'envision' translating their goals into clear intentions and craft prompts to obtain the desired LLM response. We define a process of Envisioning by highlighting three misalignments: (1) knowing whether LLMs can accomplish the task, (2) how to instruct the LLM to do the task, and (3) how to evaluate the success of the LLM's output in meeting the goal. Finally, we make recommendations to narrow the envisioning gulf in human-LLM interactions.",
+      "primary_category": "cs.HC",
+      "categories": [
+        "cs.HC"
+      ],
+      "pdf": "https://arxiv.org/pdf/2309.14459v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2412.14737v2",
+      "title": "On Verbalized Confidence Scores for LLMs",
+      "authors": [
+        "Daniel Yang",
+        "Yao-Hung Hubert Tsai",
+        "Makoto Yamada"
+      ],
+      "published": "2024-12-19T11:10:36Z",
+      "updated": "2026-05-05T09:22:58Z",
+      "summary": "The rise of large language models (LLMs) and their tight integration into our daily life make it essential to dedicate efforts towards their trustworthiness. Uncertainty quantification for LLMs can establish more human trust into their responses, but also allows LLM agents to make more informed decisions based on each other's uncertainty. To estimate the uncertainty in a response, internal token logits, task-specific proxy models, or sampling of multiple responses are commonly used. This work focuses on asking the LLM itself to verbalize its uncertainty with a confidence score as part of its output tokens, which is a promising way for prompt- and model-agnostic uncertainty quantification with low overhead. Using an extensive benchmark, we assess the reliability of verbalized confidence scores with respect to different datasets, models, and prompt methods. Our results reveal that the reliability of these scores strongly depends on how the model is asked, but also that it is possible to extract well-calibrated confidence scores with certain prompt methods. We argue that verbalized confidence scores can become a simple but effective and versatile uncertainty quantification method in the future. Our code is available at https://github.com/danielyxyang/llm-verbalized-uq.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2412.14737v2",
+      "comment": "Added confidence intervals, smECE, Brier score, and sections B.5 and B.6 in the appendix"
+    },
+    {
+      "id": "http://arxiv.org/abs/2506.10060v2",
+      "title": "Textual Bayes: Quantifying Prompt Uncertainty in LLM-Based Systems",
+      "authors": [
+        "Brendan Leigh Ross",
+        "No\u00ebl Vouitsis",
+        "Atiyeh Ashari Ghomi",
+        "Rasa Hosseinzadeh",
+        "Ji Xin",
+        "Zhaoyan Liu",
+        "Yi Sui",
+        "Shiyi Hou",
+        "Kin Kwan Leung",
+        "Gabriel Loaiza-Ganem",
+        "Jesse C. Cresswell"
+      ],
+      "published": "2025-06-11T18:00:00Z",
+      "updated": "2026-04-17T19:21:30Z",
+      "summary": "Although large language models (LLMs) are becoming increasingly capable of solving challenging real-world tasks, accurately quantifying their uncertainty remains a critical open problem--one that limits their applicability in high-stakes domains. This challenge is further compounded by the closed-source, black-box nature of many state-of-the-art LLMs. Moreover, LLM-based systems can be highly sensitive to the prompts that bind them together, which often require significant manual tuning (i.e., prompt engineering). In this work, we address these challenges by viewing LLM-based systems through a Bayesian lens. We interpret prompts as textual parameters in a statistical model, allowing us to use a small training dataset to perform Bayesian inference over these prompts. This novel perspective enables principled uncertainty quantification over both the model's textual parameters and its downstream predictions, while also incorporating prior beliefs about these parameters expressed in free-form text. To perform Bayesian inference--a difficult problem even for well-studied data modalities--we introduce Metropolis-Hastings through LLM Proposals (MHLP), a novel Markov chain Monte Carlo (MCMC) algorithm that combines prompt optimization techniques with standard MCMC methods. MHLP is a turnkey modification to existing LLM pipelines, including those that rely exclusively on closed-source models. Empirically, we demonstrate that our method yields improvements in both predictive accuracy and uncertainty quantification (UQ) on a range of LLM benchmarks and UQ tasks. More broadly, our work demonstrates a viable path for incorporating methods from the rich Bayesian literature into the era of LLMs, paving the way for more reliable and calibrated LLM-based systems.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2506.10060v2",
+      "comment": "ICLR 2026"
+    },
+    {
+      "id": "http://arxiv.org/abs/2510.13217v2",
+      "title": "LLM-guided Hierarchical Search for End-to-end Reasoning Intensive Retrieval",
+      "authors": [
+        "Nilesh Gupta",
+        "Wei-Cheng Chang",
+        "Ngot Bui",
+        "Cho-Jui Hsieh",
+        "Inderjit S. Dhillon"
+      ],
+      "published": "2025-10-15T07:05:17Z",
+      "updated": "2026-05-25T03:15:35Z",
+      "summary": "Search systems are increasingly used for reasoning-intensive queries, where what makes a document relevant requires understanding or reasoning over the query-document relation rather than relying on surface vocabulary or topical similarity. The standard recipe - a cheap embedding-based retriever followed by an LLM verifier - works only when the embedding model places the right documents in its top-k, an assumption that recent reasoning-intensive IR benchmarks show often fails to hold even for SOTA embedding models. Recent query-side fixes such as query rewriting and agentic loops keep the LLM upstream of the cheap retriever and remain brittle to the embedder's failures and to the LLM's ability to rewrite the query from its parametric knowledge. In this paper, we explore a different paradigm - LLM-guided hierarchical search - in which an LLM interacts with the corpus directly via a hierarchically navigable search index, with no embedding model in the loop at search time. We propose LATTICE, an instantiation with two technical contributions: (i) a top-down LLM-guided construction of the search index using LLM judgements over multi-level document summaries, and (ii) a calibrated, path-aggregated LLM-guided traversal that mitigates noisy, slate-dependent LLM scores via cross-branch reference nodes. On the reasoning-intensive BRIGHT benchmark, base LATTICE with a single off-the-shelf LLM achieves 46.7 nDCG@10 - matching the best fine-tuned ensemble baseline overall - and a lightweight ensemble LATTICE++ that fuses LATTICE with cheap retrieval reaches 49.1 nDCG@10. A controlled same-LLM comparison against sliding-window reranking shows reranking offers a better tradeoff at low token budgets, but LATTICE converges to a higher asymptote after a moderate budget. LATTICE also works with open-weight LLMs and remains competitive on traditional IR benchmarks (NQ, SciFact, SciDocs).",
+      "primary_category": "cs.IR",
+      "categories": [
+        "cs.IR",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2510.13217v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2410.07461v1",
+      "title": "Is C4 Dataset Optimal for Pruning? An Investigation of Calibration Data for LLM Pruning",
+      "authors": [
+        "Abhinav Bandari",
+        "Lu Yin",
+        "Cheng-Yu Hsieh",
+        "Ajay Kumar Jaiswal",
+        "Tianlong Chen",
+        "Li Shen",
+        "Ranjay Krishna",
+        "Shiwei Liu"
+      ],
+      "published": "2024-10-09T22:00:19Z",
+      "updated": "2024-10-09T22:00:19Z",
+      "summary": "Network pruning has emerged as a potential solution to make LLMs cheaper to deploy. However, existing LLM pruning approaches universally rely on the C4 dataset as the calibration data for calculating pruning scores, leaving its optimality unexplored. In this study, we evaluate the choice of calibration data on LLM pruning, across a wide range of datasets that are most commonly used in LLM training and evaluation, including four pertaining datasets as well as three categories of downstream tasks encompassing nine datasets. Each downstream dataset is prompted with In-Context Learning (ICL) and Chain-of-Thought (CoT), respectively. Besides the already intriguing observation that the choice of calibration data significantly impacts the performance of pruned LLMs, our results also uncover several subtle and often unexpected findings, summarized as follows: (1) C4 is not the optimal choice for LLM pruning, even among commonly used pre-training datasets; (2) arithmetic datasets, when used as calibration data, performs on par or even better than pre-training datasets; (3) pruning with downstream datasets does not necessarily help the corresponding downstream task, compared to pre-training data; (4) ICL is widely beneficial to all data categories, whereas CoT is only useful on certain tasks. Our findings shed light on the importance of carefully selecting calibration data for LLM pruning and pave the way for more efficient deployment of these powerful models in real-world applications. We release our code at: https://github.com/abx393/llm-pruning-calibration-data.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2410.07461v1",
+      "comment": "EMNLP 2024"
+    },
+    {
+      "id": "http://arxiv.org/abs/2604.03257v1",
+      "title": "Robust LLM Performance Certification via Constrained Maximum Likelihood Estimation",
+      "authors": [
+        "Minghe Shen",
+        "Ananth Balashankar",
+        "Adam Fisch",
+        "David Madras",
+        "Miguel Rodrigues"
+      ],
+      "published": "2026-03-11T21:48:40Z",
+      "updated": "2026-03-11T21:48:40Z",
+      "summary": "The ability to rigorously estimate the failure rates of large language models (LLMs) is a prerequisite for their safe deployment. Currently, however, practitioners often face a tradeoff between expensive human gold standards and potentially severely-biased automatic annotation schemes such as \"LLM-as-a-Judge\" labeling. In this paper, we propose a new, practical, and efficient approach to LLM failure rate estimation based on constrained maximum-likelihood estimation (MLE). Our method integrates three distinct signal sources: (i) a small, high-quality human-labeled calibration set, (ii) a large corpus of LLM-judge annotations, and, most importantly, (iii) additional side information via domain-specific constraints derived from known bounds on judge performance statistics. We validate our approach through a comprehensive empirical study, benchmarking it against state-of-the-art baselines like Prediction-Powered Inference (PPI). Across diverse experimental regimes -- spanning varying judge accuracies, calibration set sizes, and LLM failure rates -- our constrained MLE consistently delivers more accurate and lower-variance estimates than existing methods. By moving beyond the \"black-box\" use of automated judges to a flexible framework, we provide a principled, interpretable, and scalable pathway towards LLM failure-rate certification.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2604.03257v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2405.06275v1",
+      "title": "Pruning as a Domain-specific LLM Extractor",
+      "authors": [
+        "Nan Zhang",
+        "Yanchi Liu",
+        "Xujiang Zhao",
+        "Wei Cheng",
+        "Runxue Bao",
+        "Rui Zhang",
+        "Prasenjit Mitra",
+        "Haifeng Chen"
+      ],
+      "published": "2024-05-10T07:05:02Z",
+      "updated": "2024-05-10T07:05:02Z",
+      "summary": "Large Language Models (LLMs) have exhibited remarkable proficiency across a wide array of NLP tasks. However, the escalation in model size also engenders substantial deployment costs. While few efforts have explored model pruning techniques to reduce the size of LLMs, they mainly center on general or task-specific weights. This leads to suboptimal performance due to lacking specificity on the target domain or generality on different tasks when applied to domain-specific challenges. This work introduces an innovative unstructured dual-pruning methodology, D-Pruner, for domain-specific compression on LLM. It extracts a compressed, domain-specific, and task-agnostic LLM by identifying LLM weights that are pivotal for general capabilities, like linguistic capability and multi-task solving, and domain-specific knowledge. More specifically, we first assess general weight importance by quantifying the error incurred upon their removal with the help of an open-domain calibration dataset. Then, we utilize this general weight importance to refine the training loss, so that it preserves generality when fitting into a specific domain. Moreover, by efficiently approximating weight importance with the refined training loss on a domain-specific calibration dataset, we obtain a pruned model emphasizing generality and specificity. Our comprehensive experiments across various tasks in healthcare and legal domains show the effectiveness of D-Pruner in domain-specific compression. Our code is available at https://github.com/psunlpgroup/D-Pruner.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2405.06275v1",
+      "comment": "NAACL 2024 Findings"
+    },
+    {
+      "id": "http://arxiv.org/abs/2604.27345v2",
+      "title": "LLMs Capture Emotion Labels, Not Emotion Uncertainty: Distributional Analysis and Calibration of Human-LLM Judgment Gaps",
+      "authors": [
+        "Keito Inoshita",
+        "Xiaokang Zhou",
+        "Akira Kawai",
+        "Katsutoshi Yada"
+      ],
+      "published": "2026-04-30T02:56:33Z",
+      "updated": "2026-05-01T01:59:42Z",
+      "summary": "Human annotators frequently disagree on emotion labels, yet most evaluations of Large Language Model (LLM) emotion annotation collapse these judgments into a single gold standard, discarding the distributional information that disagreement encodes. We ask whether LLMs capture the structure of this disagreement, not just majority labels, by comparing emotion judgment distributions between human annotators and four zero-shot LLMs, plus a fine-tuned RoBERTa baseline, across two complementary benchmarks: GoEmotions and EmoBank, totaling 640,000 LLM responses. Zero-shot models diverge substantially from human distributions, and in-domain fine-tuning, not model scale, is required to close the gap. We formalize a lexical-grounding gradient through a quantitative transparency score that predicts per-category human--LLM agreement: LLMs reliably capture emotions with explicit lexical markers but systematically fail on pragmatically complex emotions requiring contextual inference, a pattern that replicates across both categorical and continuous emotion frameworks. We further propose three lightweight post-hoc calibration methods that reduce the distributional gap by up to 14\\%, and provide actionable guidelines for when LLM emotion annotations can, and cannot, substitute for human labeling.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2604.27345v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2310.05079v2",
+      "title": "Revisiting Block-based Quantisation: What is Important for Sub-8-bit LLM Inference?",
+      "authors": [
+        "Cheng Zhang",
+        "Jianyi Cheng",
+        "Ilia Shumailov",
+        "George A. Constantinides",
+        "Yiren Zhao"
+      ],
+      "published": "2023-10-08T09:05:14Z",
+      "updated": "2023-10-21T12:38:52Z",
+      "summary": "The inference of Large language models (LLMs) requires immense computation and memory resources. To curtail these costs, quantisation has merged as a promising solution, but existing LLM quantisation mainly focuses on 8-bit. In this work, we explore the statistical and learning properties of the LLM layer and attribute the bottleneck of LLM quantisation to numerical scaling offsets. To address this, we adapt block quantisations for LLMs, a family of methods that share scaling factors across packed numbers. Block quantisations efficiently reduce the numerical scaling offsets solely from an arithmetic perspective, without additional treatments in the computational path. Our nearly-lossless quantised 6-bit LLMs achieve a $19\\times$ higher arithmetic density and $5\\times$ memory density than the float32 baseline, surpassing the prior art 8-bit quantisation by $2.5\\times$ in arithmetic density and $1.2\\times$ in memory density, without requiring any data calibration or re-training. We also share our insights into sub-8-bit LLM quantisation, including the mismatch between activation and weight distributions, optimal fine-tuning strategies, and a lower quantisation granularity inherent in the statistical properties of LLMs. The latter two tricks enable nearly-lossless 4-bit LLMs on downstream tasks. Our code is open-sourced.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2310.05079v2",
+      "comment": "Accepted by EMNLP2023"
+    },
+    {
+      "id": "http://arxiv.org/abs/2603.06878v1",
+      "title": "Not Too Short, Not Too Long: How LLM Response Length Shapes People's Critical Thinking in Error Detection",
+      "authors": [
+        "Natalie Friedman",
+        "Adelaide Nyanyo",
+        "Kevin Weatherwax",
+        "Lifei Wang",
+        "Chengchao Zhu",
+        "Zeshu Zhu",
+        "S. Joy Mountford"
+      ],
+      "published": "2026-03-06T20:57:36Z",
+      "updated": "2026-03-06T20:57:36Z",
+      "summary": "Large language models (LLMs) have become common decision-support tools across educational and professional contexts, raising questions about how their outputs shape human critical thinking. Prior work suggests that the amount of AI assistance can influence cognitive engagement, yet little is known about how specific properties of LLM outputs (e.g., response length) impacts users' critical evaluation of information. In this study, we examine whether the length of LLM responses shapes users' accuracy in evaluating LLM-generated reasoning on critical thinking tasks, particularly in interaction with the correctness of the LLM's reasoning. To begin evaluating this, we conducted a within-subjects experiment with 24 participants who completed 15 modified Watson--Glaser critical thinking items, each accompanied by an LLM-generated explanation that varied in length and correctness. Mixed-effects logistic regression revealed a strong and statistically reliable effect of LLM output correctness on participant accuracy, with participants more likely to answer correctly when the LLM's explanation was correct. Response length appeared to moderated this effect: when the LLM output was incorrect, medium-length explanations were associated with higher participant accuracy than either shorter or longer explanations, whereas accuracy remained high across lengths when the LLM output was correct. Together, these findings suggest that response length alone may be insufficient to support critical thinking, and that how reasoning is presented-including a potential advantage of mid-length explanations under some conditions-points to design opportunities for LLM-based decision-support systems that emphasize transparent reasoning and calibrated expressions of certainty.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2603.06878v1",
+      "comment": "6 pages, 1 table, 2 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2505.21772v2",
+      "title": "Calibrating LLM Confidence by Probing Perturbed Representation Stability",
+      "authors": [
+        "Reza Khanmohammadi",
+        "Erfan Miahi",
+        "Mehrsa Mardikoraem",
+        "Simerjot Kaur",
+        "Ivan Brugere",
+        "Charese H. Smiley",
+        "Kundan Thind",
+        "Mohammad M. Ghassemi"
+      ],
+      "published": "2025-05-27T21:14:04Z",
+      "updated": "2025-09-18T20:45:36Z",
+      "summary": "Miscalibration in Large Language Models (LLMs) undermines their reliability, highlighting the need for accurate confidence estimation. We introduce CCPS (Calibrating LLM Confidence by Probing Perturbed Representation Stability), a novel method analyzing internal representational stability in LLMs. CCPS applies targeted adversarial perturbations to final hidden states, extracts features reflecting the model's response to these perturbations, and uses a lightweight classifier to predict answer correctness. CCPS was evaluated on LLMs from 8B to 32B parameters (covering Llama, Qwen, and Mistral architectures) using MMLU and MMLU-Pro benchmarks in both multiple-choice and open-ended formats. Our results show that CCPS significantly outperforms current approaches. Across four LLMs and three MMLU variants, CCPS reduces Expected Calibration Error by approximately 55% and Brier score by 21%, while increasing accuracy by 5 percentage points, Area Under the Precision-Recall Curve by 4 percentage points, and Area Under the Receiver Operating Characteristic Curve by 6 percentage points, all relative to the strongest prior method. CCPS delivers an efficient, broadly applicable, and more accurate solution for estimating LLM confidence, thereby improving their trustworthiness.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2505.21772v2",
+      "comment": ""
+    }
+  ]
+}

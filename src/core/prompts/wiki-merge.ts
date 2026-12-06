@@ -26,7 +26,8 @@ export type UserInputKind =
   | 'follow_up'
   | 'hitl_response'
   | 'sparring_message'
-  | 'coach_message';
+  | 'coach_message'
+  | 'decision_outcome';
 
 export interface UserFactMergePromptInput {
   /** The user's own words (one utterance, or a coalesced burst of them). */
@@ -52,6 +53,8 @@ const KIND_FRAMING: Record<UserInputKind, string> = {
     'This is the user talking to one advisor in a private 1:1 deep-dive. It tends to be candid and detailed about their real situation.',
   coach_message:
     "This is the user thinking through a hard decision with their principles-based decision coach. It is candid, reflective, and high-signal about their real situation, values, and what they're weighing.",
+  decision_outcome:
+    'This is a resolved decision outcome. Treat it as a past lesson: what the user decided, what happened, what was learned, and how future similar decisions should update.',
 };
 
 export function buildUserFactMergePrompt(input: UserFactMergePromptInput): string {

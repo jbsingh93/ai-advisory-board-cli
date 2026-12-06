@@ -1,0 +1,594 @@
+{
+  "query": "abs:debiasing OR abs:overconfidence calibration decision",
+  "count": 30,
+  "results": [
+    {
+      "id": "http://arxiv.org/abs/1202.4918v2",
+      "title": "Quantum decision making by social agents",
+      "authors": [
+        "V. I. Yukalov",
+        "D. Sornette"
+      ],
+      "published": "2012-02-21T13:50:44Z",
+      "updated": "2015-10-13T11:23:22Z",
+      "summary": "The influence of additional information on the decision making of agents, who are interacting members of a society, is analyzed within the mathematical framework based on the use of quantum probabilities. The introduction of social interactions, which influence the decisions of individual agents, leads to a generalization of the quantum decision theory developed earlier by the authors for separate individuals. The generalized approach is free of the standard paradoxes of classical decision theory. This approach also explains the error-attenuation effects observed for the paradoxes occurring when decision makers, who are members of a society, consult with each other, increasing in this way the available mutual information. A precise correspondence between quantum decision theory and classical utility theory is formulated via the introduction of an intermediate probabilistic version of utility theory of a novel form, which obeys the requirement that zero-utility prospects should have zero probability weights.",
+      "primary_category": "physics.soc-ph",
+      "categories": [
+        "physics.soc-ph",
+        "q-fin.GN",
+        "quant-ph"
+      ],
+      "pdf": "https://arxiv.org/pdf/1202.4918v2",
+      "comment": "This paper has been withdrawn by the authors because a much extended and improved version has been submitted as arXiv:1510.02686 under the new title \"Role of information in decision making of social agents\""
+    },
+    {
+      "id": "http://arxiv.org/abs/2501.19047v5",
+      "title": "Understanding Model Calibration -- A gentle introduction and visual exploration of calibration and the expected calibration error (ECE)",
+      "authors": [
+        "Maja Pavlovic"
+      ],
+      "published": "2025-01-31T11:18:45Z",
+      "updated": "2025-09-12T18:31:29Z",
+      "summary": "To be considered reliable, a model must be calibrated so that its confidence in each decision closely reflects its true outcome. In this blogpost we'll take a look at the most commonly used definition for calibration and then dive into a frequently used evaluation measure for model calibration. We'll then cover some of the drawbacks of this measure and how these surfaced the need for additional notions of calibration, which require their own new evaluation measures. This post is not intended to be an in-depth dissection of all works on calibration, nor does it focus on how to calibrate models. Instead, it is meant to provide a gentle introduction to the different notions and their evaluation measures as well as to re-highlight some issues with a measure that is still widely used to evaluate calibration.",
+      "primary_category": "stat.ME",
+      "categories": [
+        "stat.ME",
+        "cs.AI",
+        "cs.CV",
+        "cs.LG",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2501.19047v5",
+      "comment": "https://openreview.net/forum?id=BxBeCjQd2y"
+    },
+    {
+      "id": "http://arxiv.org/abs/2004.08463v2",
+      "title": "A Unified Calibration Framework for 21 cm Cosmology",
+      "authors": [
+        "Ruby Byrne",
+        "Miguel F. Morales",
+        "Bryna Hazelton",
+        "Michael Wilensky"
+      ],
+      "published": "2020-04-17T21:49:35Z",
+      "updated": "2021-03-02T23:02:37Z",
+      "summary": "Calibration precision is currently a limiting systematic in 21 cm cosmology experiments. While there are innumerable calibration approaches, most can be categorized as either `sky-based,' relying on an extremely accurate model of astronomical foreground emission, or `redundant,' requiring a precisely regular array with near-identical antenna response patterns. Both of these classes of calibration are inflexible to the realities of interferometric measurement. In practice, errors in the foreground model, antenna position offsets, and beam response inhomogeneities degrade calibration performance and contaminate the cosmological signal. Here we show that sky-based and redundant calibration can be unified into a highly general and physically motivated calibration framework based on a Bayesian statistical formalism. Our new framework includes sky and redundant calibration as special cases but can additionally support relaxing the rigid assumptions implicit in those approaches. Furthermore, we present novel calibration techniques such as redundant calibration for arrays with no redundant baselines, representing an alternative calibration method for imaging arrays such as the MWA Phase I. These new calibration approaches could mitigate systematics and reduce calibration error, thereby improving the precision of cosmological measurements.",
+      "primary_category": "astro-ph.IM",
+      "categories": [
+        "astro-ph.IM",
+        "astro-ph.CO"
+      ],
+      "pdf": "https://arxiv.org/pdf/2004.08463v2",
+      "comment": "Accepted for publication in MNRAS. This updated version has a section exploring the effects of the unified calibration framework on simulated data and comparing unified calibration to sky-based and redundant calibration. It also has an expanded discussion of calibration biases"
+    },
+    {
+      "id": "http://arxiv.org/abs/2411.02988v2",
+      "title": "Confidence Calibration of Classifiers with Many Classes",
+      "authors": [
+        "Adrien LeCoz",
+        "St\u00e9phane Herbin",
+        "Faouzi Adjed"
+      ],
+      "published": "2024-11-05T10:51:01Z",
+      "updated": "2024-11-06T10:08:30Z",
+      "summary": "For classification models based on neural networks, the maximum predicted class probability is often used as a confidence score. This score rarely predicts well the probability of making a correct prediction and requires a post-processing calibration step. However, many confidence calibration methods fail for problems with many classes. To address this issue, we transform the problem of calibrating a multiclass classifier into calibrating a single surrogate binary classifier. This approach allows for more efficient use of standard calibration methods. We evaluate our approach on numerous neural networks used for image or text classification and show that it significantly enhances existing calibration methods.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2411.02988v2",
+      "comment": "NeurIPS 2024; code available at https://github.com/allglc/tva-calibration"
+    },
+    {
+      "id": "http://arxiv.org/abs/2509.18426v2",
+      "title": "Automatic Model Extraction of the Match Standard in Symmetric--Reciprocal--Match Calibration",
+      "authors": [
+        "Ziad Hatab",
+        "Michael Ernst Gadringer",
+        "Arash Arsanjani",
+        "Wolfgang Boesch"
+      ],
+      "published": "2025-09-22T21:13:15Z",
+      "updated": "2026-01-30T06:45:34Z",
+      "summary": "This paper addresses the modeling of parasitics of the match standard in the symmetric-reciprocal-match (SRM) calibration method of vector network analyzers (VNAs). In the general SRM procedure, the match standard is assumed to be fully known. Here, we demonstrate that the match can be modeled with an arbitrary frequency-dependent model using a non-linear global optimization procedure. To highlight the validity of the suggested approach, numerical tests were conducted, demonstrating the ability to recover the match standard parasitic model down to software numerical precision. Additionally, we performed microstrip line measurements to compare the SRM calibration with match modeling to the multiline thru-reflect-line (TRL) calibration one, showing that automatic model extraction can achieve accuracy similar to using a match standard defined through multiline TRL calibration.",
+      "primary_category": "eess.SP",
+      "categories": [
+        "eess.SP",
+        "physics.ins-det"
+      ],
+      "pdf": "https://arxiv.org/pdf/2509.18426v2",
+      "comment": "https://github.com/ZiadHatab/srm-calibration"
+    },
+    {
+      "id": "http://arxiv.org/abs/1012.2631v2",
+      "title": "Monte Carlo uncertainty estimation for wavelength calibration",
+      "authors": [
+        "Thang H. L.",
+        "Nguyen D. D.",
+        "Dung D. N."
+      ],
+      "published": "2010-12-13T05:14:36Z",
+      "updated": "2010-12-14T02:43:40Z",
+      "summary": "CIPM published the Supplement I for GUM in 2008 as not only an alternative approach to estimate the uncertainty for a given calibration measurement but also as a proper uncertainty estimation one, whenever any of the conditions imposed in GUM which must be satisfied does not hold [1, 2]. Before the introduction of the new approach in the Supplement I, namely Monte Carlo (MC) method, the GUM rules have been always applied even if in cases where the mentioned conditions were not fulfilled. After or even before the official introduction of this MC method, a number of published papers in uncertainty estimation by using MC method had been shown up, giving more insight for the ways the uncertainties estimated and also for the specific calibration measurements under investigation themselves [3 - 16]. However, in most of those published papers, the application conditions required before a method selection should be analyzed, in fact, has been ignored. In our uncertainty study for wavelength calibration by using beat frequency technique, the application conditions have not been ignored but analyzed carefully and it was found that a GUM application condition was unsatisfactory. However, all the MC method conditions for this calibration problem have been well fulfilled. A computer program was then coded [17] following the steps in the Supplement I. The resultant outputs showed difference in statistical nature and suggested to replace the MC method to the GUM one as soon as possible for this case.",
+      "primary_category": "physics.data-an",
+      "categories": [
+        "physics.data-an"
+      ],
+      "pdf": "https://arxiv.org/pdf/1012.2631v2",
+      "comment": "Monte Carlo, uncertainty, wavelength calibration, VMI"
+    },
+    {
+      "id": "http://arxiv.org/abs/2303.10559v3",
+      "title": "Deep Learning for Camera Calibration and Beyond: A Survey",
+      "authors": [
+        "Kang Liao",
+        "Lang Nie",
+        "Shujuan Huang",
+        "Chunyu Lin",
+        "Jing Zhang",
+        "Yao Zhao",
+        "Moncef Gabbouj",
+        "Dacheng Tao"
+      ],
+      "published": "2023-03-19T04:00:05Z",
+      "updated": "2025-02-24T02:40:11Z",
+      "summary": "Camera calibration involves estimating camera parameters to infer geometric features from captured sequences, which is crucial for computer vision and robotics. However, conventional calibration is laborious and requires dedicated collection. Recent efforts show that learning-based solutions have the potential to be used in place of the repeatability works of manual calibrations. Among these solutions, various learning strategies, networks, geometric priors, and datasets have been investigated. In this paper, we provide a comprehensive survey of learning-based camera calibration techniques, by analyzing their strengths and limitations. Our main calibration categories include the standard pinhole camera model, distortion camera model, cross-view model, and cross-sensor model, following the research trend and extended applications. As there is no unified benchmark in this community, we collect a holistic calibration dataset that can serve as a public platform to evaluate the generalization of existing methods. It comprises both synthetic and real-world data, with images and videos captured by different cameras in diverse scenes. Toward the end of this paper, we discuss the challenges and provide further research directions. To our knowledge, this is the first survey for the learning-based camera calibration (spanned 10 years). The summarized methods, datasets, and benchmarks are available and will be regularly updated at https://github.com/KangLiao929/Awesome-Deep-Camera-Calibration.",
+      "primary_category": "cs.CV",
+      "categories": [
+        "cs.CV"
+      ],
+      "pdf": "https://arxiv.org/pdf/2303.10559v3",
+      "comment": "Github repository: https://github.com/KangLiao929/Awesome-Deep-Camera-Calibration"
+    },
+    {
+      "id": "http://arxiv.org/abs/2305.03597v2",
+      "title": "A Thru-free Multiline Calibration",
+      "authors": [
+        "Ziad Hatab",
+        "Michael Ernst Gadringer",
+        "Wolfgang B\u00f6sch"
+      ],
+      "published": "2023-05-05T15:01:16Z",
+      "updated": "2023-08-11T16:16:06Z",
+      "summary": "This paper proposes a modification to the traditional multiline thru-reflect-line (TRL) or line-reflect-line (LRL) calibration method used for vector network analyzers (VNAs). Our proposed method eliminates the need for a thru (or line) standard by using an arbitrary transmissive two-port device in combination with an additional reflect standard. This combination of standards allows us to arbitrarily set the location of the calibration plane using physical artifacts. In contrast to the standard multiline TRL method, the suggested approach avoids a post-processing step to shift the calibration plane if a line standard is used. We demonstrate our proposed method with measurements on a printed circuit board (PCB) and compare it to the multiline TRL method with a perfectly defined thru.",
+      "primary_category": "physics.app-ph",
+      "categories": [
+        "physics.app-ph",
+        "eess.SP"
+      ],
+      "pdf": "https://arxiv.org/pdf/2305.03597v2",
+      "comment": "GitHub: https://github.com/ZiadHatab/thru-free-multiline-calibration"
+    },
+    {
+      "id": "http://arxiv.org/abs/astro-ph/0211651v1",
+      "title": "The Wavelength Calibration of the WFC grism",
+      "authors": [
+        "A. Pasquali",
+        "N. Pirzkal",
+        "J. R. Walsh"
+      ],
+      "published": "2002-11-29T16:06:03Z",
+      "updated": "2002-11-29T16:06:03Z",
+      "summary": "We present the wavelength solution derived for the G800L grism with the Wide Field Channel from the spectra of two Galactic Wolf-Rayet stars, WR 45 and WR 96. The data were acquired in-orbit during the SMOV tests and the early INTERIM calibration program. We have obtained an average dispersion of 39.2 A/pix in the first order, 20.5 A/pix in the second and -42.5 A/pix in the negative first order. We show that the wavelength solution is strongly field-dependent, with an amplitude of the variation of about 11% from the center of the WFC aperture to the corners. The direction of the field-dependence is the diagonal from the image left top corner (amplifier A) to the bottom right corner (amplifier D). These trends are observed for all grism orders. We also describe the calibration files derived from the SMOV and INTERIM data which are used by the ST-ECF slitless extraction code aXe.",
+      "primary_category": "astro-ph",
+      "categories": [
+        "astro-ph"
+      ],
+      "pdf": "https://arxiv.org/pdf/astro-ph/0211651v1",
+      "comment": "Proceeding for The 2002 HST Calibration Workshop, 9 pages"
+    },
+    {
+      "id": "http://arxiv.org/abs/2411.13343v1",
+      "title": "Fact-Level Confidence Calibration and Self-Correction",
+      "authors": [
+        "Yige Yuan",
+        "Bingbing Xu",
+        "Hexiang Tan",
+        "Fei Sun",
+        "Teng Xiao",
+        "Wei Li",
+        "Huawei Shen",
+        "Xueqi Cheng"
+      ],
+      "published": "2024-11-20T14:15:18Z",
+      "updated": "2024-11-20T14:15:18Z",
+      "summary": "Confidence calibration in LLMs, i.e., aligning their self-assessed confidence with the actual accuracy of their responses, enabling them to self-evaluate the correctness of their outputs. However, current calibration methods for LLMs typically estimate two scalars to represent overall response confidence and correctness, which is inadequate for long-form generation where the response includes multiple atomic facts and may be partially confident and correct. These methods also overlook the relevance of each fact to the query. To address these challenges, we propose a Fact-Level Calibration framework that operates at a finer granularity, calibrating confidence to relevance-weighted correctness at the fact level. Furthermore, comprehensive analysis under the framework inspired the development of Confidence-Guided Fact-level Self-Correction ($\\textbf{ConFix}$), which uses high-confidence facts within a response as additional knowledge to improve low-confidence ones. Extensive experiments across four datasets and six models demonstrate that ConFix effectively mitigates hallucinations without requiring external knowledge sources such as retrieval systems.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2411.13343v1",
+      "comment": "Code is available at https://github.com/yuanyige/fact-calibration"
+    },
+    {
+      "id": "http://arxiv.org/abs/2512.18641v3",
+      "title": "The Choice of Line Lengths in Multiline Thru-Reflect-Line Calibration",
+      "authors": [
+        "Ziad Hatab",
+        "Michael Gadringer",
+        "Wolfgang B\u00f6sch"
+      ],
+      "published": "2025-12-21T08:31:08Z",
+      "updated": "2026-05-31T21:11:37Z",
+      "summary": "This paper presents an analysis and rigorous procedure for determining the optimal lengths of line standards in multiline thru-reflect-line (TRL) calibration of vector network analyzers (VNAs). The solution is obtained through nonlinear constrained optimization of the eigenvalue problem in multiline TRL calibration. Additionally, we propose a simplified approach for near-optimal length selection based on predefined sparse rulers. Alongside the length calculation, we discuss the required number of lines to meet bandwidth requirements. The proposed methods are validated through measurements of multiple multiline TRL calibration kits on printed circuit boards of different materials and stackups, covering frequencies up to 150 GHz. A measurement-based Monte Carlo uncertainty analysis, using error boxes derived from impedance standard substrate measurements, demonstrates that the proposed line lengths distribute calibration uncertainty more evenly across lines compared to a commercial calibration kit. Practical examples are provided for various applications, including lossy and dispersive lines, as well as banded solutions for waveguides.",
+      "primary_category": "eess.SP",
+      "categories": [
+        "eess.SP",
+        "physics.ins-det"
+      ],
+      "pdf": "https://arxiv.org/pdf/2512.18641v3",
+      "comment": "https://github.com/ZiadHatab/line-length-multiline-trl-calibration"
+    },
+    {
+      "id": "http://arxiv.org/abs/2404.13503v5",
+      "title": "Calibration Error for Decision Making",
+      "authors": [
+        "Lunjia Hu",
+        "Yifan Wu"
+      ],
+      "published": "2024-04-21T01:53:20Z",
+      "updated": "2024-10-10T22:15:26Z",
+      "summary": "Calibration allows predictions to be reliably interpreted as probabilities by decision makers. We propose a decision-theoretic calibration error, the Calibration Decision Loss (CDL), defined as the maximum improvement in decision payoff obtained by calibrating the predictions, where the maximum is over all payoff-bounded decision tasks. Vanishing CDL guarantees the payoff loss from miscalibration vanishes simultaneously for all downstream decision tasks. We show separations between CDL and existing calibration error metrics, including the most well-studied metric Expected Calibration Error (ECE). Our main technical contribution is a new efficient algorithm for online calibration that achieves near-optimal $O(\\frac{\\log T}{\\sqrt{T}})$ expected CDL, bypassing the $\u03a9(T^{-0.472})$ lower bound for ECE by Qiao and Valiant (2021).",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.DS",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2404.13503v5",
+      "comment": "In FOCS 2024"
+    },
+    {
+      "id": "http://arxiv.org/abs/astro-ph/0105045v1",
+      "title": "Stellar models in IR calibration",
+      "authors": [
+        "L. Decin"
+      ],
+      "published": "2001-05-03T06:48:36Z",
+      "updated": "2001-05-03T06:48:36Z",
+      "summary": "For the astronomical community analyzing ISO-SWS data, a first point to assess when judging and qualifying the observational data concerns the flux calibration accuracy. Since the calibration process is not straightforward and since a wrong calibration may lead to an over- or underestimation of the results, knowledge on the full calibration process and on the still remaining calibration problems is crucial when processing the data. One way to detect calibration problems is by comparing observed data with theoretical predictions of a whole sample of calibration sources. By using an iterative process in which improvements on both the calibration and the theoretical modelling are involved, we will demonstrate that a consistent theoretical data-set of infrared spectra has been constructed. This data-set has been used to derive the OLP10 flux calibration of the ISO-SWS. We will shown that the relative flux calibration accuracy of (high-flux) ISO-SWS observations has reached a 2% level of accuracy in band 1 and that the flux calibration accuracy in band 2 has improved significantly with the introduction of the memory-effect corrrection and the use of our synthetic spectra for the flux calibration derivation, reaching a 6% level of accuracy in band 2.",
+      "primary_category": "astro-ph",
+      "categories": [
+        "astro-ph"
+      ],
+      "pdf": "https://arxiv.org/pdf/astro-ph/0105045v1",
+      "comment": "6 pages, 9 figures, to appear in the Proceedings of the Conference \"The Calibration Legacy of the ISO Mission\", VILSPA, Spain February 2001 (ESA SP-481)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2209.09163v3",
+      "title": "Validation of the Reference Impedance in Multiline Calibration with Stepped Impedance Standards",
+      "authors": [
+        "Ziad Hatab",
+        "Michael Ernst Gadringer",
+        "Ahmad Bader Alothman Alterkawi",
+        "Wolfgang B\u00f6sch"
+      ],
+      "published": "2022-09-19T16:32:37Z",
+      "updated": "2023-08-31T21:02:29Z",
+      "summary": "This paper presents a new technique for evaluating the consistency of the reference impedance in multiline thru-reflect-line (TRL) calibration. During the calibration process, it is assumed that all transmission line standards have the same characteristic impedance. However, these assumptions are prone to errors due to imperfections, which can affect the validity of the reference impedance after calibration. Our proposed method involves using multiple stepped impedance lines of different lengths to extract the broadband reflection coefficient of the impedance transition. This reflection coefficient can be used to validate the reference impedance experimentally without requiring fully defined standards. We demonstrate this method using multiline TRL based on microstrip structures on a printed circuit board (PCB) with an on-wafer probing setup.",
+      "primary_category": "physics.app-ph",
+      "categories": [
+        "physics.app-ph",
+        "eess.SP"
+      ],
+      "pdf": "https://arxiv.org/pdf/2209.09163v3",
+      "comment": "Github: https://github.com/ZiadHatab/verification-multiline-trl-calibration"
+    },
+    {
+      "id": "http://arxiv.org/abs/2306.04590v2",
+      "title": "Proximity-Informed Calibration for Deep Neural Networks",
+      "authors": [
+        "Miao Xiong",
+        "Ailin Deng",
+        "Pang Wei Koh",
+        "Jiaying Wu",
+        "Shen Li",
+        "Jianqing Xu",
+        "Bryan Hooi"
+      ],
+      "published": "2023-06-07T16:40:51Z",
+      "updated": "2024-03-17T06:43:38Z",
+      "summary": "Confidence calibration is central to providing accurate and interpretable uncertainty estimates, especially under safety-critical scenarios. However, we find that existing calibration algorithms often overlook the issue of *proximity bias*, a phenomenon where models tend to be more overconfident in low proximity data (i.e., data lying in the sparse region of the data distribution) compared to high proximity samples, and thus suffer from inconsistent miscalibration across different proximity samples. We examine the problem over 504 pretrained ImageNet models and observe that: 1) Proximity bias exists across a wide variety of model architectures and sizes; 2) Transformer-based models are relatively more susceptible to proximity bias than CNN-based models; 3) Proximity bias persists even after performing popular calibration algorithms like temperature scaling; 4) Models tend to overfit more heavily on low proximity samples than on high proximity samples. Motivated by the empirical findings, we propose ProCal, a plug-and-play algorithm with a theoretical guarantee to adjust sample confidence based on proximity. To further quantify the effectiveness of calibration algorithms in mitigating proximity bias, we introduce proximity-informed expected calibration error (PIECE) with theoretical analysis. We show that ProCal is effective in addressing proximity bias and improving calibration on balanced, long-tail, and distribution-shift settings under four metrics over various model architectures. We believe our findings on proximity bias will guide the development of *fairer and better-calibrated* models, contributing to the broader pursuit of trustworthy AI. Our code is available at: https://github.com/MiaoXiong2320/ProximityBias-Calibration.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2306.04590v2",
+      "comment": "The paper is accepted by NeurIPS 2023. The code is available at: https://github.com/MiaoXiong2320/ProximityBias-Calibration"
+    },
+    {
+      "id": "http://arxiv.org/abs/1710.08901v1",
+      "title": "Calibration of Machine Learning Classifiers for Probability of Default Modelling",
+      "authors": [
+        "Pedro G. Fonseca",
+        "Hugo D. Lopes"
+      ],
+      "published": "2017-10-24T17:36:51Z",
+      "updated": "2017-10-24T17:36:51Z",
+      "summary": "Binary classification is highly used in credit scoring in the estimation of probability of default. The validation of such predictive models is based both on rank ability, and also on calibration (i.e. how accurately the probabilities output by the model map to the observed probabilities). In this study we cover the current best practices regarding calibration for binary classification, and explore how different approaches yield different results on real world credit scoring data. The limitations of evaluating credit scoring models using only rank ability metrics are explored. A benchmark is run on 18 real world datasets, and results compared. The calibration techniques used are Platt Scaling and Isotonic Regression. Also, different machine learning models are used: Logistic Regression, Random Forest Classifiers, and Gradient Boosting Classifiers. Results show that when the dataset is treated as a time series, the use of re-calibration with Isotonic Regression is able to improve the long term calibration better than the alternative methods. Using re-calibration, the non-parametric models are able to outperform the Logistic Regression on Brier Score Loss.",
+      "primary_category": "econ.EM",
+      "categories": [
+        "econ.EM",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/1710.08901v1",
+      "comment": "Keywords: Binary classification, Probability of Default, Calibration, Credit Risk, Isotonic Regression, Platt Scaling"
+    },
+    {
+      "id": "http://arxiv.org/abs/2504.15582v1",
+      "title": "Smooth Calibration and Decision Making",
+      "authors": [
+        "Jason Hartline",
+        "Yifan Wu",
+        "Yunran Yang"
+      ],
+      "published": "2025-04-22T04:55:41Z",
+      "updated": "2025-04-22T04:55:41Z",
+      "summary": "Calibration requires predictor outputs to be consistent with their Bayesian posteriors. For machine learning predictors that do not distinguish between small perturbations, calibration errors are continuous in predictions, e.g., smooth calibration error (Foster and Hart, 2018), Distance to Calibration (Blasiok et al., 2023a). On the contrary, decision-makers who use predictions make optimal decisions discontinuously in probabilistic space, experiencing loss from miscalibration discontinuously. Calibration errors for decision-making are thus discontinuous, e.g., Expected Calibration Error (Foster and Vohra, 1997), and Calibration Decision Loss (Hu and Wu, 2024). Thus, predictors with a low calibration error for machine learning may suffer a high calibration error for decision-making, i.e., they may not be trustworthy for decision-makers optimizing assuming their predictions are correct. It is natural to ask if post-processing a predictor with a low calibration error for machine learning is without loss to achieve a low calibration error for decision-making. In our paper, we show that post-processing an online predictor with $\u03b5$ distance to calibration achieves $O(\\sqrt\u03b5)$ ECE and CDL, which is asymptotically optimal. The post-processing algorithm adds noise to make predictions differentially private. The optimal bound from low distance to calibration predictors from post-processing is non-optimal compared with existing online calibration algorithms that directly optimize for ECE and CDL.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.DS",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2504.15582v1",
+      "comment": "In FORC 2025"
+    },
+    {
+      "id": "http://arxiv.org/abs/2207.01242v2",
+      "title": "Parametric and Multivariate Uncertainty Calibration for Regression and Object Detection",
+      "authors": [
+        "Fabian K\u00fcppers",
+        "Jonas Schneider",
+        "Anselm Haselhoff"
+      ],
+      "published": "2022-07-04T08:00:20Z",
+      "updated": "2022-08-19T08:39:03Z",
+      "summary": "Reliable spatial uncertainty evaluation of object detection models is of special interest and has been subject of recent work. In this work, we review the existing definitions for uncertainty calibration of probabilistic regression tasks. We inspect the calibration properties of common detection networks and extend state-of-the-art recalibration methods. Our methods use a Gaussian process (GP) recalibration scheme that yields parametric distributions as output (e.g. Gaussian or Cauchy). The usage of GP recalibration allows for a local (conditional) uncertainty calibration by capturing dependencies between neighboring samples. The use of parametric distributions such as as Gaussian allows for a simplified adaption of calibration in subsequent processes, e.g., for Kalman filtering in the scope of object tracking. In addition, we use the GP recalibration scheme to perform covariance estimation which allows for post-hoc introduction of local correlations between the output quantities, e.g., position, width, or height in object detection. To measure the joint calibration of multivariate and possibly correlated data, we introduce the quantile calibration error which is based on the Mahalanobis distance between the predicted distribution and the ground truth to determine whether the ground truth is within a predicted quantile. Our experiments show that common detection models overestimate the spatial uncertainty in comparison to the observed error. We show that the simple Isotonic Regression recalibration method is sufficient to achieve a good uncertainty quantification in terms of calibrated quantiles. In contrast, if normal distributions are required for subsequent processes, our GP-Normal recalibration method yields the best results. Finally, we show that our covariance estimation method is able to achieve best calibration results for joint multivariate calibration.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2207.01242v2",
+      "comment": "Accepted to SAIAD 2022 Workshop at ECCV. Source code at https://github.com/EFS-OpenSource/calibration-framework"
+    },
+    {
+      "id": "http://arxiv.org/abs/2107.05719v1",
+      "title": "Calibrating Predictions to Decisions: A Novel Approach to Multi-Class Calibration",
+      "authors": [
+        "Shengjia Zhao",
+        "Michael P. Kim",
+        "Roshni Sahoo",
+        "Tengyu Ma",
+        "Stefano Ermon"
+      ],
+      "published": "2021-07-12T20:17:28Z",
+      "updated": "2021-07-12T20:17:28Z",
+      "summary": "When facing uncertainty, decision-makers want predictions they can trust. A machine learning provider can convey confidence to decision-makers by guaranteeing their predictions are distribution calibrated -- amongst the inputs that receive a predicted class probabilities vector $q$, the actual distribution over classes is $q$. For multi-class prediction problems, however, achieving distribution calibration tends to be infeasible, requiring sample complexity exponential in the number of classes $C$. In this work, we introduce a new notion -- \\emph{decision calibration} -- that requires the predicted distribution and true distribution to be ``indistinguishable'' to a set of downstream decision-makers. When all possible decision makers are under consideration, decision calibration is the same as distribution calibration. However, when we only consider decision makers choosing between a bounded number of actions (e.g. polynomial in $C$), our main result shows that decisions calibration becomes feasible -- we design a recalibration algorithm that requires sample complexity polynomial in the number of actions and the number of classes. We validate our recalibration algorithm empirically: compared to existing methods, decision calibration improves decision-making on skin lesion and ImageNet classification with modern neural network predictors.",
+      "primary_category": "stat.ML",
+      "categories": [
+        "stat.ML",
+        "cs.LG",
+        "stat.ME"
+      ],
+      "pdf": "https://arxiv.org/pdf/2107.05719v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2205.08701v1",
+      "title": "Extrinsic Calibration of LiDAR, IMU and Camera",
+      "authors": [
+        "Subodh Mishra",
+        "Srikanth Saripalli"
+      ],
+      "published": "2022-05-18T03:20:15Z",
+      "updated": "2022-05-18T03:20:15Z",
+      "summary": "In this work we present a novel method to jointly calibrate a sensor suite consisting a 3D-LiDAR, Inertial Measurement Unit (IMU) and Camera under an Extended Kalman Filter (EKF) framework. We exploit pairwise constraints between the 3 sensor pairs to perform EKF update and experimentally demonstrate the superior performance obtained with joint calibration as against individual sensor pair calibration.",
+      "primary_category": "cs.RO",
+      "categories": [
+        "cs.RO"
+      ],
+      "pdf": "https://arxiv.org/pdf/2205.08701v1",
+      "comment": "Workshop on Challenges in Sensor Calibration for Robotics Applications at the 17th INTERNATIONAL CONFERENCE ON INTELLIGENT AUTONOMOUS SYSTEMS (IAS-17), ZAGREB, CROATIA"
+    },
+    {
+      "id": "http://arxiv.org/abs/2604.09529v1",
+      "title": "VL-Calibration: Decoupled Confidence Calibration for Large Vision-Language Models Reasoning",
+      "authors": [
+        "Wenyi Xiao",
+        "Xinchi Xu",
+        "Leilei Gan"
+      ],
+      "published": "2026-04-10T17:47:19Z",
+      "updated": "2026-04-10T17:47:19Z",
+      "summary": "Large Vision Language Models (LVLMs) achieve strong multimodal reasoning but frequently exhibit hallucinations and incorrect responses with high certainty, which hinders their usage in high-stakes domains. Existing verbalized confidence calibration methods, largely developed for text-only LLMs, typically optimize a single holistic confidence score using binary answer-level correctness. This design is mismatched to LVLMs: an incorrect prediction may arise from perceptual failures or from reasoning errors given correct perception, and a single confidence conflates these sources while visual uncertainty is often dominated by language priors. To address these issues, we propose VL-Calibration, a reinforcement learning framework that explicitly decouples confidence into visual and reasoning confidence. To supervise visual confidence without ground-truth perception labels, we introduce an intrinsic visual certainty estimation that combines (i) visual grounding measured by KL-divergence under image perturbations and (ii) internal certainty measured by token entropy. We further propose token-level advantage reweighting to focus optimization on tokens based on visual certainty, suppressing ungrounded hallucinations while preserving valid perception. Experiments on thirteen benchmarks show that VL-Calibration effectively improves calibration while boosting visual reasoning accuracy, and it generalizes to out-of-distribution benchmarks across model scales and architectures.",
+      "primary_category": "cs.CV",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2604.09529v1",
+      "comment": "24 pages, ACL 2026 Main. Repository: https://github.com/Mr-Loevan/VL-Calibration"
+    },
+    {
+      "id": "http://arxiv.org/abs/2510.23471v1",
+      "title": "Robust Decision Making with Partially Calibrated Forecasts",
+      "authors": [
+        "Shayan Kiyani",
+        "Hamed Hassani",
+        "George Pappas",
+        "Aaron Roth"
+      ],
+      "published": "2025-10-27T16:09:07Z",
+      "updated": "2025-10-27T16:09:07Z",
+      "summary": "Calibration has emerged as a foundational goal in ``trustworthy machine learning'', in part because of its strong decision theoretic semantics. Independent of the underlying distribution, and independent of the decision maker's utility function, calibration promises that amongst all policies mapping predictions to actions, the uniformly best policy is the one that ``trusts the predictions'' and acts as if they were correct. But this is true only of \\emph{fully calibrated} forecasts, which are tractable to guarantee only for very low dimensional prediction problems. For higher dimensional prediction problems (e.g. when outcomes are multiclass), weaker forms of calibration have been studied that lack these decision theoretic properties. In this paper we study how a conservative decision maker should map predictions endowed with these weaker (``partial'') calibration guarantees to actions, in a way that is robust in a minimax sense: i.e. to maximize their expected utility in the worst case over distributions consistent with the calibration guarantees. We characterize their minimax optimal decision rule via a duality argument, and show that surprisingly, ``trusting the predictions and acting accordingly'' is recovered in this minimax sense by \\emph{decision calibration} (and any strictly stronger notion of calibration), a substantially weaker and more tractable condition than full calibration. For calibration guarantees that fall short of decision calibration, the minimax optimal decision rule is still efficiently computable, and we provide an empirical evaluation of a natural one that applies to any regression model solved to optimize squared error.",
+      "primary_category": "stat.ML",
+      "categories": [
+        "stat.ML",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2510.23471v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2511.13699v1",
+      "title": "Efficient Calibration for Decision Making",
+      "authors": [
+        "Parikshit Gopalan",
+        "Konstantinos Stavropoulos",
+        "Kunal Talwar",
+        "Pranay Tankala"
+      ],
+      "published": "2025-11-17T18:52:00Z",
+      "updated": "2025-11-17T18:52:00Z",
+      "summary": "A decision-theoretic characterization of perfect calibration is that an agent seeking to minimize a proper loss in expectation cannot improve their outcome by post-processing a perfectly calibrated predictor. Hu and Wu (FOCS'24) use this to define an approximate calibration measure called calibration decision loss ($\\mathsf{CDL}$), which measures the maximal improvement achievable by any post-processing over any proper loss. Unfortunately, $\\mathsf{CDL}$ turns out to be intractable to even weakly approximate in the offline setting, given black-box access to the predictions and labels. We suggest circumventing this by restricting attention to structured families of post-processing functions $K$. We define the calibration decision loss relative to $K$, denoted $\\mathsf{CDL}_K$ where we consider all proper losses but restrict post-processings to a structured family $K$. We develop a comprehensive theory of when $\\mathsf{CDL}_K$ is information-theoretically and computationally tractable, and use it to prove both upper and lower bounds for natural classes $K$. In addition to introducing new definitions and algorithmic techniques to the theory of calibration for decision making, our results give rigorous guarantees for some widely used recalibration procedures in machine learning.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.DS",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2511.13699v1",
+      "comment": "50 pages, 3 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2512.11833v1",
+      "title": "Soft Decision Tree classifier: explainable and extendable PyTorch implementation",
+      "authors": [
+        "Reuben R Shamir"
+      ],
+      "published": "2025-12-03T09:46:34Z",
+      "updated": "2025-12-03T09:46:34Z",
+      "summary": "We implemented a Soft Decision Tree (SDT) and a Short-term Memory Soft Decision Tree (SM-SDT) using PyTorch. The methods were extensively tested on simulated and clinical datasets. The SDT was visualized to demonstrate the potential for its explainability. SDT, SM-SDT, and XGBoost demonstrated similar area under the curve (AUC) values. These methods were better than Random Forest, Logistic Regression, and Decision Tree. The results on clinical datasets suggest that, aside from a decision tree, all tested classification methods yield comparable results. The code and datasets are available online on GitHub: https://github.com/KI-Research-Institute/Soft-Decision-Tree",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CV"
+      ],
+      "pdf": "https://arxiv.org/pdf/2512.11833v1",
+      "comment": "Keywords: Soft Decision Tree, Short-term Memory Soft Decision Tree, Classification, Explainability"
+    },
+    {
+      "id": "http://arxiv.org/abs/2002.00976v2",
+      "title": "Calibration Method and Uncertainty for the Primordial Inflation Explorer (PIXIE)",
+      "authors": [
+        "A. Kogut",
+        "D. J. Fixsen"
+      ],
+      "published": "2020-02-03T19:00:13Z",
+      "updated": "2021-03-04T20:58:21Z",
+      "summary": "The Primordial Inflation Explorer (PIXIE) is an Explorer-class mission concept to measure cosmological signals from both linear polarization of the cosmic microwave background and spectral distortions from a perfect blackbody. The targeted measurement sensitivity is 2--4 orders of magnitude below competing astrophysical foregrounds, placing stringent requirements on instrument calibration. An on-board blackbody calibrator presents a polarizing Fourier transform spectrometer with a known signal to enable conversion of the sampled interference fringe patterns from telemetry units to physical units. We describe the instrumentation and operations needed to calibrate PIXIE, derive the expected uncertainty for the intensity, polarization, and frequency scales, and show the effect of calibration uncertainty in the derived cosmological signals. In-flight calibration is expected to be accurate to a few parts in $10^6$ at frequencies dominated by the CMB, and a few parts in $10^4$ at higher frequencies dominated by the diffuse dust foreground.",
+      "primary_category": "astro-ph.IM",
+      "categories": [
+        "astro-ph.IM"
+      ],
+      "pdf": "https://arxiv.org/pdf/2002.00976v2",
+      "comment": "18 pages including 8 figures. Added material on frequency calibration, matches final published version"
+    },
+    {
+      "id": "http://arxiv.org/abs/2510.19126v1",
+      "title": "An Efficient Calibration Framework for Volatility Derivatives under Rough Volatility with Jumps",
+      "authors": [
+        "Keyuan Wu",
+        "Tenghan Zhong",
+        "Yuxuan Ouyang"
+      ],
+      "published": "2025-10-21T23:10:40Z",
+      "updated": "2025-10-21T23:10:40Z",
+      "summary": "We present a fast and robust calibration method for stochastic volatility models that admit Fourier-analytic transform-based pricing via characteristic functions. The design is structure-preserving: we keep the original pricing transform and (i) split the pricing formula into data-independent inte- grals and a market-dependent remainder; (ii) precompute those data-independent integrals with GPU acceleration; and (iii) approximate only the remaining, market-dependent pricing map with a small neural network. We instantiate the workflow on a rough volatility model with tempered-stable jumps tailored to power-type volatility derivatives and calibrate it to VIX options with a global-to-local search. We verify that a pure-jump rough volatility model adequately captures the VIX dynamics, consistent with prior empirical findings, and demonstrate that our calibration method achieves high accuracy and speed.",
+      "primary_category": "q-fin.CP",
+      "categories": [
+        "q-fin.CP",
+        "q-fin.PR"
+      ],
+      "pdf": "https://arxiv.org/pdf/2510.19126v1",
+      "comment": "Code repository: https://github.com/TenghanZhong/GPU-NN-Option-Calibration"
+    },
+    {
+      "id": "http://arxiv.org/abs/2309.02886v2",
+      "title": "Symmetric-Reciprocal-Match Method for Vector Network Analyzer Calibration",
+      "authors": [
+        "Ziad Hatab",
+        "Michael Ernst Gadringer",
+        "Wolfgang B\u00f6sch"
+      ],
+      "published": "2023-09-06T10:20:57Z",
+      "updated": "2023-12-18T15:07:20Z",
+      "summary": "This paper proposes a new approach, the symmetric-reciprocal-match (SRM) method, for calibrating vector network analyzers (VNAs). The method involves using multiple symmetric one-port loads, a two-port reciprocal device, and a matched load. The load standards consist of two-port symmetric one-port devices, and at least three unique loads are used. However, the specific impedances of the loads are not specified. The reciprocal device can be any transmissive device, although a non-reciprocal device can also be used if only the one-port error boxes are of interest. The matched load is fully defined and can be asymmetric. We numerically demonstrated the proposed method's accuracy with synthetic data and with measurements of coaxial standards using a commercial short-open-load-reciprocal (SOLR) calibration kit with verification standards. An advantage of the proposed method is that only the match standard is defined, whereas the remaining standards are partially defined, either through symmetry or reciprocity.",
+      "primary_category": "eess.SP",
+      "categories": [
+        "eess.SP",
+        "physics.ins-det"
+      ],
+      "pdf": "https://arxiv.org/pdf/2309.02886v2",
+      "comment": "GitHub: https://github.com/ZiadHatab/srm-calibration"
+    },
+    {
+      "id": "http://arxiv.org/abs/2603.04538v1",
+      "title": "InverseNet: Benchmarking Operator Mismatch and Calibration Across Compressive Imaging Modalities",
+      "authors": [
+        "Chengshuai Yang",
+        "Xin Yuan"
+      ],
+      "published": "2026-03-04T19:25:32Z",
+      "updated": "2026-03-04T19:25:32Z",
+      "summary": "State-of-the-art EfficientSCI loses 20.58 dB when its assumed forward operator deviates from physical reality in just eight parameters, yet no existing benchmark quantifies operator mismatch, the default condition in deployed compressive imaging systems. We introduce InverseNet, the first cross-modality benchmark for operator mismatch, spanning CASSI, CACTI, and single-pixel cameras. Evaluating 12 methods under a four-scenario protocol (ideal, mismatched, oracle-corrected, blind calibration) across 27 simulated scenes and 9 real hardware captures, we find: (1) deep learning methods lose 10-21 dB under mismatch, eliminating their advantage over classical baselines; (2) performance and robustness are inversely correlated across modalities (Spearman r_s = -0.71, p < 0.01); (3) mask-oblivious architectures recover 0% of mismatch losses regardless of calibration quality, while operator-conditioned methods recover 41-90%; (4) blind grid-search calibration recovers 85-100% of the oracle bound without ground truth. Real hardware experiments confirm that simulation trends transfer to physical data. Code will be released upon acceptance.",
+      "primary_category": "cs.CV",
+      "categories": [
+        "cs.CV"
+      ],
+      "pdf": "https://arxiv.org/pdf/2603.04538v1",
+      "comment": "Benchmarking Operator Mismatch and Calibration Across Compressive Imaging Modalities"
+    },
+    {
+      "id": "http://arxiv.org/abs/2606.19719v1",
+      "title": "Closing the Calibration Gap in Semantic Caching",
+      "authors": [
+        "Aditeya Baral",
+        "Radoslav Ralev",
+        "Iliya Sotirov Zhechev",
+        "Srijith Rajamohan",
+        "Jen Agarwal"
+      ],
+      "published": "2026-06-18T02:34:33Z",
+      "updated": "2026-06-18T02:34:33Z",
+      "summary": "Semantic caching cuts LLM inference costs by serving a cached response to semantically similar queries. Standard practice evaluates these systems using PR-AUC, a metric that only measures how well scores rank and ignores whether they are usable at a fixed threshold. We show this mismatch leads to systematically poor deployment choices, as models with the highest PR-AUC are often the worst in operation. We introduce Precision-Cache Hit Ratio (P-CHR) AUC, a cache-aware metric that measures precision across cache utilization levels, and Calibration Retention Rate (CRR), which captures how much offline ranking quality survives at deployment. We decompose the operational gap between offline and deployed quality into a recoverable calibration component and an irreducible structural component fixed by the dataset's positive rate. Our experiments show that the calibration gap is governed by the training objective rather than data scale, and post-hoc calibration only partially closes it. Ultimately, model selection for semantic caching is a calibration problem, not a ranking one, and measuring it is the first step to closing the gap.",
+      "primary_category": "cs.IR",
+      "categories": [
+        "cs.IR",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2606.19719v1",
+      "comment": "23 pages, 2 figures. Source code: https://github.com/aditeyabaral/calibration-gap-semantic-caching ; Models and Datasets: https://huggingface.co/redis"
+    },
+    {
+      "id": "http://arxiv.org/abs/2012.10988v2",
+      "title": "Post-hoc Uncertainty Calibration for Domain Drift Scenarios",
+      "authors": [
+        "Christian Tomani",
+        "Sebastian Gruber",
+        "Muhammed Ebrar Erdem",
+        "Daniel Cremers",
+        "Florian Buettner"
+      ],
+      "published": "2020-12-20T18:21:13Z",
+      "updated": "2021-06-23T15:01:51Z",
+      "summary": "We address the problem of uncertainty calibration. While standard deep neural networks typically yield uncalibrated predictions, calibrated confidence scores that are representative of the true likelihood of a prediction can be achieved using post-hoc calibration methods. However, to date the focus of these approaches has been on in-domain calibration. Our contribution is two-fold. First, we show that existing post-hoc calibration methods yield highly over-confident predictions under domain shift. Second, we introduce a simple strategy where perturbations are applied to samples in the validation set before performing the post-hoc calibration step. In extensive experiments, we demonstrate that this perturbation step results in substantially better calibration under domain shift on a wide range of architectures and modelling tasks.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2012.10988v2",
+      "comment": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2021. Code available at https://github.com/tochris/calibration-domain-drift"
+    }
+  ]
+}

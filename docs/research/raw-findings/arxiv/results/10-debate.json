@@ -1,0 +1,1095 @@
+{
+  "query": "abs:\"multi-agent debate\" OR abs:\"society of minds\" OR abs:\"LLM debate\"",
+  "count": 50,
+  "results": [
+    {
+      "id": "http://arxiv.org/abs/2406.11776v1",
+      "title": "Improving Multi-Agent Debate with Sparse Communication Topology",
+      "authors": [
+        "Yunxuan Li",
+        "Yibing Du",
+        "Jiageng Zhang",
+        "Le Hou",
+        "Peter Grabowski",
+        "Yeqing Li",
+        "Eugene Ie"
+      ],
+      "published": "2024-06-17T17:33:09Z",
+      "updated": "2024-06-17T17:33:09Z",
+      "summary": "Multi-agent debate has proven effective in improving large language models quality for reasoning and factuality tasks. While various role-playing strategies in multi-agent debates have been explored, in terms of the communication among agents, existing approaches adopt a brute force algorithm -- each agent can communicate with all other agents. In this paper, we systematically investigate the effect of communication connectivity in multi-agent systems. Our experiments on GPT and Mistral models reveal that multi-agent debates leveraging sparse communication topology can achieve comparable or superior performance while significantly reducing computational costs. Furthermore, we extend the multi-agent debate framework to multimodal reasoning and alignment labeling tasks, showcasing its broad applicability and effectiveness. Our findings underscore the importance of communication connectivity on enhancing the efficiency and effectiveness of the \"society of minds\" approach.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2406.11776v1",
+      "comment": "13 pages, 9 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2510.06843v2",
+      "title": "Self-signals Driven Multi-LLM Debate for Efficient and Accurate Reasoning",
+      "authors": [
+        "Xuhang Chen",
+        "Zhifan Song",
+        "Deyi Ji",
+        "Shuo Gao",
+        "Lanyun Zhu"
+      ],
+      "published": "2025-10-08T10:10:11Z",
+      "updated": "2026-05-26T13:10:04Z",
+      "summary": "Large Language Models (LLMs) have exhibited impressive capabilities across diverse application domains. Recent work has explored Multi-LLM Agent Debate (MAD) as a way to enhance performance by enabling multiple LLMs to discuss and refine responses iteratively. Nevertheless, existing MAD methods predominantly focus on utilizing external structures, such as debate graphs, using LLM-as-a-Judge, while neglecting the application of self signals, such as token logits and attention, that arise during generation. This omission leads to redundant computation and potential performance degradation. In this paper, we shift the focus to the self signals of multi-LLM debate and introduce a Self-Signals Driven Multi-LLM Debate (SID), which leverages two types of self-signals: model-level confidence and token-level semantic focus, to adaptively guide the debate process. Our approach enables high-confidence agents to exit early at the model level and compress the redundant debate contents based on the attention mechanism. We evaluate our method on various LLMs and Multimodal LLMs across multiple challenging benchmarks. Experimental results demonstrate that our method not only outperforms existing MAD techniques in accuracy but also reduces token consumption, highlighting the effectiveness of utilizing self signals in enhancing both the performance and efficiency of multi-agent debate systems. Our code will be available at~\\href{https://github.com/xuhang2019/SID}{\\texttt{https://github.com/xuhang2019/SID}}.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2510.06843v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2409.14051v2",
+      "title": "GroupDebate: Enhancing the Efficiency of Multi-Agent Debate Using Group Discussion",
+      "authors": [
+        "Tongxuan Liu",
+        "Xingyu Wang",
+        "Weizhe Huang",
+        "Wenjiang Xu",
+        "Yuting Zeng",
+        "Lei Jiang",
+        "Hailong Yang",
+        "Jing Li"
+      ],
+      "published": "2024-09-21T07:49:38Z",
+      "updated": "2025-12-26T09:07:24Z",
+      "summary": "In recent years, Large Language Models (LLMs) have demonstrated remarkable capabilities across diverse NLP tasks. Extensive research has explored how to enhance the logical reasoning abilities such as Chain-of-Thought, Chain-of-Thought with Self-Consistency, Tree-Of-Thoughts, and multi-agent debates. In the context of multi-agent debates, significant performance improvements can be achieved with an increasing number of agents and debate rounds. However, the escalation in the number of agents and debate rounds can drastically raise the tokens cost of debates, thereby limiting the scalability of the multi-agent debate technique. To better harness the advantages of multi-agent debates in logical reasoning tasks, this paper proposes a method to significantly reduce token cost in multi-agent debates. This approach involves dividing all agents into multiple debate groups, with agents engaging in debates within their respective groups and sharing interim debate results between groups. Comparative experiments across multiple datasets have demonstrated that this method can reduce the total tokens by up to 51.7% during debates and while potentially enhancing accuracy by as much as 25%. Our method significantly enhances the performance and efficiency of interactions in the multi-agent debate.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2409.14051v2",
+      "comment": "Accepted by AAMAS 2026"
+    },
+    {
+      "id": "http://arxiv.org/abs/2511.07784v1",
+      "title": "Can LLM Agents Really Debate? A Controlled Study of Multi-Agent Debate in Logical Reasoning",
+      "authors": [
+        "Haolun Wu",
+        "Zhenkun Li",
+        "Lingyao Li"
+      ],
+      "published": "2025-11-11T03:05:47Z",
+      "updated": "2025-11-11T03:05:47Z",
+      "summary": "Multi-agent debate (MAD) has recently emerged as a promising framework for improving the reasoning performance of large language models (LLMs). Yet, whether LLM agents can genuinely engage in deliberative reasoning, beyond simple ensembling or majority voting, remains unclear. We address this question through a controlled study using the Knight--Knave--Spy logic puzzle, which enables precise, step-wise evaluation of debate outcomes and processes under verifiable ground truth. We systematically set up six structural and cognitive factors, including agent team size, composition, confidence visibility, debate order, debate depth, and task difficulty, to disentangle their respective effects on collective reasoning. Our results show that intrinsic reasoning strength and group diversity are the dominant drivers of debate success, while structural parameters such as order or confidence visibility offer limited gains. Beyond outcomes, process-level analyses identify key behavioral patterns: majority pressure suppresses independent correction, effective teams overturn incorrect consensus, and rational, validity-aligned reasoning most strongly predicts improvement. These findings provide valuable insights into how and why LLM debates succeed or fail, offering guidance for designing interpretable and truth-seeking multi-agent reasoning systems.",
+      "primary_category": "cs.MA",
+      "categories": [
+        "cs.MA"
+      ],
+      "pdf": "https://arxiv.org/pdf/2511.07784v1",
+      "comment": "20 pages, 6 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2401.05998v1",
+      "title": "Combating Adversarial Attacks with Multi-Agent Debate",
+      "authors": [
+        "Steffi Chern",
+        "Zhen Fan",
+        "Andy Liu"
+      ],
+      "published": "2024-01-11T15:57:38Z",
+      "updated": "2024-01-11T15:57:38Z",
+      "summary": "While state-of-the-art language models have achieved impressive results, they remain susceptible to inference-time adversarial attacks, such as adversarial prompts generated by red teams arXiv:2209.07858. One approach proposed to improve the general quality of language model generations is multi-agent debate, where language models self-evaluate through discussion and feedback arXiv:2305.14325. We implement multi-agent debate between current state-of-the-art language models and evaluate models' susceptibility to red team attacks in both single- and multi-agent settings. We find that multi-agent debate can reduce model toxicity when jailbroken or less capable models are forced to debate with non-jailbroken or more capable models. We also find marginal improvements through the general usage of multi-agent interactions. We further perform adversarial prompt content classification via embedding clustering, and analyze the susceptibility of different models to different types of attack topics.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2401.05998v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2512.23518v1",
+      "title": "Single LLM Debate, MoLaCE: Mixture of Latent Concept Experts Against Confirmation Bias",
+      "authors": [
+        "Hazel Kim",
+        "Philip Torr"
+      ],
+      "published": "2025-12-29T14:52:34Z",
+      "updated": "2025-12-29T14:52:34Z",
+      "summary": "Large language models (LLMs) are highly vulnerable to input confirmation bias. When a prompt implies a preferred answer, models often reinforce that bias rather than explore alternatives. This phenomenon remains underexplored, yet it is already harmful in base models and poses an even greater risk in multi-agent debate, where echo chambers reinforce bias instead of correction. We introduce Mixture of Latent Concept Experts (MoLaCE), a lightweight inference-time framework that addresses confirmation bias by mixing experts instantiated as different activation strengths over latent concepts that shape model responses. Our key insight is that, due to the compositional nature of language, differently phrased prompts reweight latent concepts in prompt-specific ways that affect factual correctness, so no single fixed intervention can be applied universally across inputs. This design enables a single LLM to emulate the benefits of debate internally while remaining computationally efficient and scalable. It can also be integrated into multi-agent debate frameworks to diversify perspectives and reduce correlated errors. We empirically show that it consistently reduces confirmation bias, improves robustness, and matches or surpasses multi-agent debate while requiring only a fraction of the computation.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2512.23518v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2509.15172v3",
+      "title": "Self-Improvement of Language Models by Post-Training on Multi-Agent Debate",
+      "authors": [
+        "Ankur Samanta",
+        "Akshayaa Magesh",
+        "Runzhe Wu",
+        "Ayush Jain",
+        "Youliang Yu",
+        "Daniel Jiang",
+        "Boris Vidolov",
+        "Paul Sajda",
+        "Yonathan Efroni",
+        "Kaveh Hassani"
+      ],
+      "published": "2025-09-18T17:27:28Z",
+      "updated": "2026-01-29T23:55:55Z",
+      "summary": "Self-improvement, where models improve beyond their current performance without external supervision, remains a challenge. The core difficulty is sourcing a training signal stronger than what the model itself can currently produce. Majority voting has been shown to provide such a signal by aggregating over multiple samples, helping mitigate some of the inconsistencies in LM reasoning. In this work, we show that multi-agent debate--where models collaborate and exchange reasoning over multiple rounds--provides an even richer signal than single-round majority voting. We introduce Multi-Agent Consensus Alignment (MACA), which uses reinforcement learning (RL) to post-train models to effectively utilize multi-agent debate. We find that preference learning over full reasoning traces, learning to differentiate between majority and minority reasoning, is more effective than binary consensus rewards or SFT-based approaches for leveraging these debate signals. This produces three key improvements: models are (1) better at utilizing the multi-agent debate setting (+26.87% on MATH), (2) individually more accurate (+21.51% on MathQA), and (3) more self-consistent (+27.6% on GSM8K). We also see strong generalization to unseen benchmarks (+16.3% on GPQA, +11.6% on CommonsenseQA).",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2509.15172v3",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2410.12853v2",
+      "title": "Diversity of Thought Elicits Stronger Reasoning Capabilities in Multi-Agent Debate Frameworks",
+      "authors": [
+        "Mahmood Hegazy"
+      ],
+      "published": "2024-10-10T21:59:01Z",
+      "updated": "2025-01-23T22:22:13Z",
+      "summary": "Large language models (LLMs) excel in natural language generation but often confidently produce incorrect responses, especially in tasks like mathematical reasoning. Chain-of-thought prompting, self-verification, and multi-agent debate are among the strategies proposed to improve the reasoning and factual accuracy of LLMs. Building on Du et al.'s multi-agent debate framework, we find that multi-agent debate helps at any model scale, and that diversity of thought elicits stronger reasoning in debating LLMs. Across various model sizes, performance on mathematical reasoning tasks benefits most when diverse trained models are used. Remarkably, after 4 rounds of debate, a diverse set of medium-capacity models (Gemini-Pro, Mixtral 7BX8, and PaLM 2-M) outperforms GPT-4 on the GSM-8K benchmark, scoring 91% accuracy. By comparison, when 3 instances of Gemini-Pro are used, performance only reaches 82%. Finally, this diverse set of medium-capacity models sets a new state-of-the-art performance on the ASDiv benchmark (94%). These results underscore the idea that the future of AI is agentic, with diverse cooperating agents yielding emergent capabilities beyond even the most powerful individual models.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2410.12853v2",
+      "comment": "11 pages, 9 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2604.24881v1",
+      "title": "Latent Agents: A Post-Training Procedure for Internalized Multi-Agent Debate",
+      "authors": [
+        "John Seon Keun Yi",
+        "Aaron Mueller",
+        "Dokyun Lee"
+      ],
+      "published": "2026-04-27T18:06:03Z",
+      "updated": "2026-04-27T18:06:03Z",
+      "summary": "Multi-agent debate has been shown to improve reasoning in large language models (LLMs). However, it is compute-intensive, requiring generation of long transcripts before answering questions. To address this inefficiency, we develop a framework that distills multi-agent debate into a single LLM through a two-stage fine-tuning pipeline combining debate structure learning with internalization via dynamic reward scheduling and length clipping. Across multiple models and benchmarks, our internalized models match or exceed explicit multi-agent debate performance using up to 93% fewer tokens. We then investigate the mechanistic basis of this capability through activation steering, finding that internalization creates agent-specific subspaces: interpretable directions in activation space corresponding to different agent perspectives. We further demonstrate a practical application: by instilling malicious agents into the LLM through internalized debate, then applying negative steering to suppress them, we show that distillation makes harmful behaviors easier to localize and control with smaller reductions in general performance compared to steering base models. Our findings offer a new perspective for understanding multi-agent capabilities in distilled models and provide practical guidelines for controlling internalized reasoning behaviors. Code available at https://github.com/johnsk95/latent_agents",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2604.24881v1",
+      "comment": "ACL 2026 Main"
+    },
+    {
+      "id": "http://arxiv.org/abs/2502.19559v3",
+      "title": "Stay Focused: Problem Drift in Multi-Agent Debate",
+      "authors": [
+        "Jonas Becker",
+        "Lars Benedikt Kaesberg",
+        "Andreas Stephan",
+        "Jan Philip Wahle",
+        "Terry Ruas",
+        "Bela Gipp"
+      ],
+      "published": "2025-02-26T20:54:51Z",
+      "updated": "2026-04-09T08:14:16Z",
+      "summary": "Multi-agent debate - multiple instances of large language models discussing problems in turn-based interaction - has shown promise for solving knowledge and reasoning tasks. However, these methods show limitations when solving complex problems that require longer reasoning chains. We analyze how multi-agent debate drifts away from the initial problem over multiple turns, thus harming task performance. We define this phenomenon as problem drift and quantify its presence across ten tasks (i.e., three generative, three knowledge, three reasoning, and one instruction-following task). We find that generative tasks drift often due to the subjectivity of the answer space (76-89%), compared to high-complexity tasks (7-21%). To identify the reasons, eight human experts analyze 170 multi-agent debates suffering from problem drift. We find the most common issues related to this drift are the lack of progress (35% of cases), low-quality feedback (26% of cases), and a lack of clarity (25% of cases). We propose DRIFTJudge, an LLM-as-a-judge method, as a first baseline to detect problem drift. We also propose DRIFTPolicy, which mitigates 31% of problem drift cases. Our study is a step toward understanding a key limitation of multi-agent debate, highlighting why longer debates can harm task performance and how problem drift could be addressed.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2502.19559v3",
+      "comment": "accepted at EACL 2026"
+    },
+    {
+      "id": "http://arxiv.org/abs/2601.05746v2",
+      "title": "DynaDebate: Breaking Homogeneity in Multi-Agent Debate with Dynamic Path Generation",
+      "authors": [
+        "Zhenghao Li",
+        "Zhi Zheng",
+        "Wei Chen",
+        "Jielun Zhao",
+        "Yong Chen",
+        "Tong Xu",
+        "Enhong Chen"
+      ],
+      "published": "2026-01-09T12:01:33Z",
+      "updated": "2026-06-15T12:40:09Z",
+      "summary": "Recent years have witnessed the rapid development of Large Language Model-based Multi-Agent Systems (MAS), which excel at collaborative decision-making and complex problem-solving. Researchers have further investigated Multi-Agent Debate (MAD) frameworks, which enhance the reasoning and collaboration capabilities of MAS through information exchange and debate among multiple agents. However, existing approaches often rely on unguided initialization, causing agents to adopt identical reasoning paths that lead to the same errors. As a result, effective debate among agents is hindered, and the final outcome frequently degenerates into simple majority voting. To solve the above problem, we introduce Dynamic Multi-Agent Debate (DynaDebate), which enhances the effectiveness of multi-agent debate through three key mechanisms: (1) Dynamic Path Generation and Allocation, which employs a dedicated Path Generation Agent to generate diverse and logical solution paths with adaptive redundancy; (2) Process-Centric Debate, which shifts the focus from surface-level outcome voting to rigorous step-by-step logic critique to ensure process correctness; (3) A Trigger-Based Verification Agent, which is activated upon disagreement and uses external tools to objectively resolve deadlocks. Experiments show that DynaDebate achieves superior or highly competitive performance across the majority of benchmarks\\footnote{The code is at https://github.com/nwpuLee2021/brianstorm.}.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2601.05746v2",
+      "comment": "19pages,7 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2407.10718v2",
+      "title": "Sibyl: Simple yet Effective Agent Framework for Complex Real-world Reasoning",
+      "authors": [
+        "Yulong Wang",
+        "Tianhao Shen",
+        "Lifeng Liu",
+        "Jian Xie"
+      ],
+      "published": "2024-07-15T13:45:40Z",
+      "updated": "2024-07-16T14:16:53Z",
+      "summary": "Existing agents based on large language models (LLMs) demonstrate robust problem-solving capabilities by integrating LLMs' inherent knowledge, strong in-context learning and zero-shot capabilities, and the use of tools combined with intricately designed LLM invocation workflows by humans. However, these agents still exhibit shortcomings in long-term reasoning and under-use the potential of existing tools, leading to noticeable deficiencies in complex real-world reasoning scenarios. To address these limitations, we introduce Sibyl, a simple yet powerful LLM-based agent framework designed to tackle complex reasoning tasks by efficiently leveraging a minimal set of tools. Drawing inspiration from Global Workspace Theory, Sibyl incorporates a global workspace to enhance the management and sharing of knowledge and conversation history throughout the system. Furthermore, guided by Society of Mind Theory, Sibyl implements a multi-agent debate-based jury to self-refine the final answers, ensuring a comprehensive and balanced approach. This approach aims to reduce system complexity while expanding the scope of problems solvable-from matters typically resolved by humans in minutes to those requiring hours or even days, thus facilitating a shift from System-1 to System-2 thinking. Sibyl has been designed with a focus on scalability and ease of debugging by incorporating the concept of reentrancy from functional programming from its inception, with the aim of seamless and low effort integration in other LLM applications to improve capabilities. Our experimental results on the GAIA benchmark test set reveal that the Sibyl agent instantiated with GPT-4 achieves state-of-the-art performance with an average score of 34.55%, compared to other agents based on GPT-4. We hope that Sibyl can inspire more reliable and reusable LLM-based agent solutions to address complex real-world reasoning tasks.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2407.10718v2",
+      "comment": "Our code is available at https://github.com/Ag2S1/Sibyl-System"
+    },
+    {
+      "id": "http://arxiv.org/abs/2601.04742v1",
+      "title": "Tool-MAD: A Multi-Agent Debate Framework for Fact Verification with Diverse Tool Augmentation and Adaptive Retrieval",
+      "authors": [
+        "Seyeon Jeong",
+        "Yeonjun Choi",
+        "JongWook Kim",
+        "Beakcheol Jang"
+      ],
+      "published": "2026-01-08T09:07:41Z",
+      "updated": "2026-01-08T09:07:41Z",
+      "summary": "Large Language Models (LLMs) suffer from hallucinations and factual inaccuracies, especially in complex reasoning and fact verification tasks. Multi-Agent Debate (MAD) systems aim to improve answer accuracy by enabling multiple LLM agents to engage in dialogue, promoting diverse reasoning and mutual verification. However, existing MAD frameworks primarily rely on internal knowledge or static documents, making them vulnerable to hallucinations. While MADKE introduces external evidence to mitigate this, its one-time retrieval mechanism limits adaptability to new arguments or emerging information during the debate. To address these limitations, We propose Tool-MAD, a multi-agent debate framework that enhances factual verification by assigning each agent a distinct external tool, such as a search API or RAG module. Tool-MAD introduces three key innovations: (1) a multi-agent debate framework where agents leverage heterogeneous external tools, encouraging diverse perspectives, (2) an adaptive query formulation mechanism that iteratively refines evidence retrieval based on the flow of the debate, and (3) the integration of Faithfulness and Answer Relevance scores into the final decision process, allowing the Judge agent to quantitatively assess the coherence and question alignment of each response and effectively detect hallucinations. Experimental results on four fact verification benchmarks demonstrate that Tool-MAD consistently outperforms state-of-the-art MAD frameworks, achieving up to 5.5% accuracy improvement. Furthermore, in medically specialized domains, Tool-MAD exhibits strong robustness and adaptability across various tool configurations and domain conditions, confirming its potential for broader real-world fact-checking applications.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2601.04742v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2511.11040v1",
+      "title": "Key Decision-Makers in Multi-Agent Debates: Who Holds the Power?",
+      "authors": [
+        "Qian Zhang",
+        "Yan Zheng",
+        "Jinyi Liu",
+        "Hebin Liang",
+        "Lanjun Wang"
+      ],
+      "published": "2025-11-14T07:47:56Z",
+      "updated": "2025-11-14T07:47:56Z",
+      "summary": "Recent studies on LLM agent scaling have highlighted the potential of Multi-Agent Debate (MAD) to enhance reasoning abilities. However, the critical aspect of role allocation strategies remains underexplored. In this study, we demonstrate that allocating roles with differing viewpoints to specific positions significantly impacts MAD's performance in reasoning tasks. Specifically, we find a novel role allocation strategy, \"Truth Last\", which can improve MAD performance by up to 22% in reasoning tasks. To address the issue of unknown truth in practical applications, we propose the Multi-Agent Debate Consistency (MADC) strategy, which systematically simulates and optimizes its core mechanisms. MADC incorporates path consistency to assess agreement among independent roles, simulating the role with the highest consistency score as the truth. We validated MADC across a range of LLMs (9 models), including the DeepSeek-R1 Distilled Models, on challenging reasoning tasks. MADC consistently demonstrated advanced performance, effectively overcoming MAD's performance bottlenecks and providing a crucial pathway for further improvements in LLM agent scaling.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2511.11040v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2510.05611v2",
+      "title": "MADIAVE: Multi-Agent Debate for Implicit Attribute Value Extraction",
+      "authors": [
+        "Wei-Chieh Huang",
+        "Cornelia Caragea"
+      ],
+      "published": "2025-10-07T06:27:42Z",
+      "updated": "2026-01-15T19:56:07Z",
+      "summary": "Implicit Attribute Value Extraction (AVE) is essential for accurately representing products in e-commerce, as it infers latent attributes from multimodal data. Despite advances in multimodal large language models (MLLMs), implicit AVE remains challenging due to the complexity of multidimensional data and gaps in vision-text understanding. In this work, we introduce MADIAVE, a multi-agent debate framework that employs multiple MLLM agents to iteratively refine inferences. Through a series of debate rounds, agents verify and update each other's responses, thereby improving inference performance and robustness. Experiments on the ImplicitAVE dataset demonstrate that even a few rounds of debate significantly boost accuracy, especially for attributes with initially low performance. We systematically evaluate various debate configurations, including identical or different MLLM agents, and analyze how debate rounds affect convergence dynamics. Our findings highlight the potential of multi-agent debate strategies to address the limitations of single-agent approaches and offer a scalable solution for implicit AVE in multimodal e-commerce.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2510.05611v2",
+      "comment": "Accepted by EACL 2026 (Findings)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2410.20140v3",
+      "title": "MAD-Sherlock: Multi-Agent Debate for Visual Misinformation Detection",
+      "authors": [
+        "Kumud Lakara",
+        "Georgia Channing",
+        "Christian Rupprecht",
+        "Juil Sock",
+        "Philip Torr",
+        "John Collomosse",
+        "Christian Schroeder de Witt"
+      ],
+      "published": "2024-10-26T10:34:22Z",
+      "updated": "2025-10-04T12:56:45Z",
+      "summary": "One of the most challenging forms of misinformation involves pairing images with misleading text to create false narratives. Existing AI-driven detection systems often require domain-specific finetuning, limiting generalizability, and offer little insight into their decisions, hindering trust and adoption. We introduce MAD-Sherlock, a multi-agent debate system for out-of-context misinformation detection. MAD-Sherlock frames detection as a multi-agent debate, reflecting the diverse and conflicting discourse found online. Multimodal agents collaborate to assess contextual consistency and retrieve external information to support cross-context reasoning. Our framework is domain- and time-agnostic, requiring no finetuning, yet achieves state-of-the-art accuracy with in-depth explanations. Evaluated on NewsCLIPpings, VERITE, and MMFakeBench, it outperforms prior methods by 2%, 3%, and 5%, respectively. Ablation and user studies show that the debate and resultant explanations significantly improve detection performance and improve trust for both experts and non-experts, positioning MAD-Sherlock as a robust tool for autonomous citizen intelligence.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2410.20140v3",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2603.20215v1",
+      "title": "Multi-Agent Debate with Memory Masking",
+      "authors": [
+        "Hongduan Tian",
+        "Xiao Feng",
+        "Ziyuan Zhao",
+        "Xiangyu Zhu",
+        "Rolan Yan",
+        "Bo Han"
+      ],
+      "published": "2026-03-03T07:14:27Z",
+      "updated": "2026-03-03T07:14:27Z",
+      "summary": "Large language models (LLMs) have recently demonstrated impressive capabilities in reasoning tasks. Currently, mainstream LLM reasoning frameworks predominantly focus on scaling up inference-time sampling to enhance performance. In particular, among all LLM reasoning frameworks, *multi-agent debate* (MAD), which employs multiple LLMs as agents to perform reasoning in the way of multi-round debate, has emerged as a powerful reasoning paradigm since it allows agents to access previous memories to alleviate fallacious content and refine their reasoning iteratively in each debate round. However, although MAD significantly improves the reasoning capabilities of LLMs, in this paper, we observe that there remain erroneous memories, and LLM agents are vulnerable to these erroneous memories. To explore this phenomenon, we provide a theoretical insight that the performance of MAD is highly dependent on the quality of memories derived from the previous debate, indicating that the existence of erroneous memories poses a threat to the performance of MAD. To address this problem, we introduce a simple yet effective multi-agent debate framework, *multi-agent debate with memory masking* (MAD-M$^2$), to improve the robustness of MAD by allowing LLM agents to mask erroneous memories from the previous debate round at the beginning of each debate round. In this way, MAD-M$^2$ can polish the contextual information before each debate round by preserving informative and meaningful memories while discarding the erroneous memories. Extensive experiments and analyses on mainstream mathematical and logical reasoning benchmarks demonstrate that MAD-M$^2$ can identify the erroneous memories and achieve better performance in reasoning than MAD.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2603.20215v1",
+      "comment": "ICLR 2026"
+    },
+    {
+      "id": "http://arxiv.org/abs/2504.07881v2",
+      "title": "An LLM-Driven Multi-Agent Debate System for Mendelian Diseases",
+      "authors": [
+        "Xinyang Zhou",
+        "Yongyong Ren",
+        "Qianqian Zhao",
+        "Daoyi Huang",
+        "Xinbo Wang",
+        "Tingting Zhao",
+        "Zhixing Zhu",
+        "Wenyuan He",
+        "Shuyuan Li",
+        "Yan Xu",
+        "Yu Sun",
+        "Yongguo Yu",
+        "Shengnan Wu",
+        "Jian Wang",
+        "Guangjun Yu",
+        "Dake He",
+        "Bo Ban",
+        "Hui Lu"
+      ],
+      "published": "2025-04-10T15:55:34Z",
+      "updated": "2025-04-11T07:26:43Z",
+      "summary": "Accurate diagnosis of Mendelian diseases is crucial for precision therapy and assistance in preimplantation genetic diagnosis. However, existing methods often fall short of clinical standards or depend on extensive datasets to build pretrained machine learning models. To address this, we introduce an innovative LLM-Driven multi-agent debate system (MD2GPS) with natural language explanations of the diagnostic results. It utilizes a language model to transform results from data-driven and knowledge-driven agents into natural language, then fostering a debate between these two specialized agents. This system has been tested on 1,185 samples across four independent datasets, enhancing the TOP1 accuracy from 42.9% to 66% on average. Additionally, in a challenging cohort of 72 cases, MD2GPS identified potential pathogenic genes in 12 patients, reducing the diagnostic time by 90%. The methods within each module of this multi-agent debate system are also replaceable, facilitating its adaptation for diagnosing and researching other complex diseases.",
+      "primary_category": "q-bio.GN",
+      "categories": [
+        "q-bio.GN"
+      ],
+      "pdf": "https://arxiv.org/pdf/2504.07881v2",
+      "comment": "21 pages, 5 figures, 1 table"
+    },
+    {
+      "id": "http://arxiv.org/abs/2505.24671v2",
+      "title": "Multiple LLM Agents Debate for Equitable Cultural Alignment",
+      "authors": [
+        "Dayeon Ki",
+        "Rachel Rudinger",
+        "Tianyi Zhou",
+        "Marine Carpuat"
+      ],
+      "published": "2025-05-30T15:01:52Z",
+      "updated": "2025-09-01T12:34:28Z",
+      "summary": "Large Language Models (LLMs) need to adapt their predictions to diverse cultural contexts to benefit diverse communities across the world. While previous efforts have focused on single-LLM, single-turn approaches, we propose to exploit the complementary strengths of multiple LLMs to promote cultural adaptability. We introduce a Multi-Agent Debate framework, where two LLM-based agents debate over a cultural scenario and collaboratively reach a final decision. We propose two variants: one where either LLM agents exclusively debate and another where they dynamically choose between self-reflection and debate during their turns. We evaluate these approaches on 7 open-weight LLMs (and 21 LLM combinations) using the NormAd-ETI benchmark for social etiquette norms in 75 countries. Experiments show that debate improves both overall accuracy and cultural group parity over single-LLM baselines. Notably, multi-agent debate enables relatively small LLMs (7-9B) to achieve accuracies comparable to that of a much larger model (27B parameters).",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2505.24671v2",
+      "comment": "ACL 2025 (Oral)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2603.28488v2",
+      "title": "Courtroom-Style Multi-Agent Debate with Progressive RAG and Role-Switching for Controversial Claim Verification",
+      "authors": [
+        "Masnun Nuha Chowdhury",
+        "Nusrat Jahan Beg",
+        "Umme Hunny Khan",
+        "Syed Rifat Raiyan",
+        "Md Kamrul Hasan",
+        "Hasan Mahmud"
+      ],
+      "published": "2026-03-30T14:23:15Z",
+      "updated": "2026-05-12T00:38:08Z",
+      "summary": "Large language models (LLMs) remain unreliable for high-stakes claim verification due to hallucinations and shallow reasoning. While retrieval-augmented generation (RAG) and multi-agent debate (MAD) address this, they are limited by one-pass retrieval and unstructured debate dynamics. We propose a courtroom-style multi-agent framework, PROClaim, that reformulates verification as a structured, adversarial deliberation. Our approach integrates specialized roles (e.g., Plaintiff, Defense, Judge) with Progressive RAG (P-RAG) to dynamically expand and refine the evidence pool during the debate. Furthermore, we employ evidence negotiation, self-reflection, and heterogeneous multi-judge aggregation to enforce calibration, robustness, and diversity. In zero-shot evaluations on the Check-COVID benchmark, PROClaim achieves 81.7% accuracy, outperforming standard multi-agent debate by 10.0 percentage points, with P-RAG driving the primary performance gains (+7.5 pp). We ultimately demonstrate that structural deliberation and model heterogeneity effectively mitigate systematic biases, providing a robust foundation for reliable claim verification. Our code and data are publicly available at https://github.com/mnc13/PROClaim.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.MA"
+      ],
+      "pdf": "https://arxiv.org/pdf/2603.28488v2",
+      "comment": "Under review, 7 figures, 12 tables"
+    },
+    {
+      "id": "http://arxiv.org/abs/2509.11656v3",
+      "title": "MALLM: Multi-Agent Large Language Models Framework",
+      "authors": [
+        "Jonas Becker",
+        "Lars Benedikt Kaesberg",
+        "Niklas Bauer",
+        "Jan Philip Wahle",
+        "Terry Ruas",
+        "Bela Gipp"
+      ],
+      "published": "2025-09-15T07:48:02Z",
+      "updated": "2025-12-15T16:45:40Z",
+      "summary": "Multi-agent debate (MAD) has demonstrated the ability to augment collective intelligence by scaling test-time compute and leveraging expertise. Current frameworks for multi-agent debate are often designed towards tool use, lack integrated evaluation, or provide limited configurability of agent personas, response generators, discussion paradigms, and decision protocols. We introduce MALLM (Multi-Agent Large Language Models), an open-source framework that enables systematic analysis of MAD components. MALLM offers more than 144 unique configurations of MAD, including (1) agent personas (e.g., Expert, Personality), (2) response generators (e.g., Critical, Reasoning), (3) discussion paradigms (e.g., Memory, Relay), and (4) decision protocols (e.g., Voting, Consensus). MALLM uses simple configuration files to define a debate. Furthermore, MALLM can load any textual Hugging Face dataset (e.g., MMLU-Pro, WinoGrande) and provides an evaluation pipeline for easy comparison of MAD configurations. MALLM enables researchers to systematically configure, run, and evaluate debates for their problems, facilitating the understanding of the components and their interplay.",
+      "primary_category": "cs.MA",
+      "categories": [
+        "cs.MA",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2509.11656v3",
+      "comment": "Accepted at EMNLP 2025 (Demo)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2508.05557v3",
+      "title": "MV-Debate: Multi-view Agent Debate with Dynamic Reflection Gating for Multimodal Harmful Content Detection in Social Media",
+      "authors": [
+        "Rui Lu",
+        "Jinhe Bi",
+        "Yunpu Ma",
+        "Feng Xiao",
+        "Yuntao Du",
+        "Yijun Tian"
+      ],
+      "published": "2025-08-07T16:38:25Z",
+      "updated": "2025-09-07T09:23:23Z",
+      "summary": "Social media has evolved into a complex multimodal environment where text, images, and other signals interact to shape nuanced meanings, often concealing harmful intent. Identifying such intent, whether sarcasm, hate speech, or misinformation, remains challenging due to cross-modal contradictions, rapid cultural shifts, and subtle pragmatic cues. To address these challenges, we propose MV-Debate, a multi-view agent debate framework with dynamic reflection gating for unified multimodal harmful content detection. MV-Debate assembles four complementary debate agents, a surface analyst, a deep reasoner, a modality contrast, and a social contextualist, to analyze content from diverse interpretive perspectives. Through iterative debate and reflection, the agents refine responses under a reflection-gain criterion, ensuring both accuracy and efficiency. Experiments on three benchmark datasets demonstrate that MV-Debate significantly outperforms strong single-model and existing multi-agent debate baselines. This work highlights the promise of multi-agent debate in advancing reliable social intent detection in safety-critical online contexts.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2508.05557v3",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2604.09679v2",
+      "title": "HCP-MAD:Heterogeneous Consensus-Progressive Reasoning for Efficient Multi-Agent Debate",
+      "authors": [
+        "Yiqing Liu",
+        "Hantao Yao",
+        "Wu Liu",
+        "Allen He",
+        "Yongdong Zhang"
+      ],
+      "published": "2026-04-03T06:58:59Z",
+      "updated": "2026-06-13T02:14:41Z",
+      "summary": "Multi-Agent Debate (MAD) is a collaborative framework in which multiple agents iteratively refine solutions through the generation of reasoning and alternating critique cycles. Current work primarily optimizes intra-round topologies and inter-round interactions separately, limiting the adaptation of token costs to task complexity. This work introduces Heterogeneous Consensus-Progressive Reasoning for Efficient Multi-Agent Debate (HCP-MAD), leveraging consensus as a dynamic signal to facilitate progressive reasoning. The core motivation is that a majority of straightforward tasks can be effectively resolved via lightweight pair-agent debates, while complex tasks require expanded collaboration. Firstly, Heterogeneous Consensus Verification conducts rapid consensus verification using a pair of heterogeneous agents for early stopping. Next, Heterogeneous Pair-Agent Debate applies an adaptive stopping criterion to terminate mutual critique of reasoning traces. Finally, the unresolved tasks are addressed through Escalated Collective Voting by aggregating diverse perspectives from additional agents. Experiments across six benchmarks show that HCP-MAD enhances accuracy while substantially reducing token costs. Code is https://github.com/fuyu66/HCP-MAD.",
+      "primary_category": "cs.MA",
+      "categories": [
+        "cs.MA",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2604.09679v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2509.05396v2",
+      "title": "Talk Isn't Always Cheap: Understanding Failure Modes in Multi-Agent Debate",
+      "authors": [
+        "Andrea Wynn",
+        "Harsh Satija",
+        "Gillian Hadfield"
+      ],
+      "published": "2025-09-05T13:47:38Z",
+      "updated": "2025-10-13T16:40:01Z",
+      "summary": "While multi-agent debate has been proposed as a promising strategy for improving AI reasoning ability, we find that debate can sometimes be harmful rather than helpful. Prior work has primarily focused on debates within homogeneous groups of agents, whereas we explore how diversity in model capabilities influences the dynamics and outcomes of multi-agent interactions. Through a series of experiments, we demonstrate that debate can lead to a decrease in accuracy over time - even in settings where stronger (i.e., more capable) models outnumber their weaker counterparts. Our analysis reveals that models frequently shift from correct to incorrect answers in response to peer reasoning, favoring agreement over challenging flawed reasoning. We perform additional experiments investigating various potential contributing factors to these harmful shifts - including sycophancy, social conformity, and model and task type. These results highlight important failure modes in the exchange of reasons during multi-agent debate, suggesting that naive applications of debate may cause performance degradation when agents are neither incentivised nor adequately equipped to resist persuasive but incorrect reasoning.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.MA"
+      ],
+      "pdf": "https://arxiv.org/pdf/2509.05396v2",
+      "comment": "ICML MAS Workshop 2025"
+    },
+    {
+      "id": "http://arxiv.org/abs/2512.23717v1",
+      "title": "HarmTransform: Transforming Explicit Harmful Queries into Stealthy via Multi-Agent Debate",
+      "authors": [
+        "Shenzhe Zhu"
+      ],
+      "published": "2025-12-09T17:56:38Z",
+      "updated": "2025-12-09T17:56:38Z",
+      "summary": "Large language models (LLMs) are equipped with safety mechanisms to detect and block harmful queries, yet current alignment approaches primarily focus on overtly dangerous content and overlook more subtle threats. However, users can often disguise harmful intent through covert rephrasing that preserves malicious objectives while appearing benign, which creates a significant gap in existing safety training data. To address this limitation, we introduce HarmTransform, a multi-agent debate framework for systematically transforming harmful queries into stealthier forms while preserving their underlying harmful intent. Our framework leverages iterative critique and refinement among multiple agents to generate high-quality, covert harmful query transformations that can be used to improve future LLM safety alignment. Experiments demonstrate that HarmTransform significantly outperforms standard baselines in producing effective query transformations. At the same time, our analysis reveals that debate acts as a double-edged sword: while it can sharpen transformations and improve stealth, it may also introduce topic shifts and unnecessary complexity. These insights highlight both the promise and the limitations of multi-agent debate for generating comprehensive safety training data.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2512.23717v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2509.23055v1",
+      "title": "Peacemaker or Troublemaker: How Sycophancy Shapes Multi-Agent Debate",
+      "authors": [
+        "Binwei Yao",
+        "Chao Shang",
+        "Wanyu Du",
+        "Jianfeng He",
+        "Ruixue Lian",
+        "Yi Zhang",
+        "Hang Su",
+        "Sandesh Swamy",
+        "Yanjun Qi"
+      ],
+      "published": "2025-09-27T02:27:13Z",
+      "updated": "2025-09-27T02:27:13Z",
+      "summary": "Large language models (LLMs) often display sycophancy, a tendency toward excessive agreeability. This behavior poses significant challenges for multi-agent debating systems (MADS) that rely on productive disagreement to refine arguments and foster innovative thinking. LLMs' inherent sycophancy can collapse debates into premature consensus, potentially undermining the benefits of multi-agent debate. While prior studies focus on user--LLM sycophancy, the impact of inter-agent sycophancy in debate remains poorly understood. To address this gap, we introduce the first operational framework that (1) proposes a formal definition of sycophancy specific to MADS settings, (2) develops new metrics to evaluate the agent sycophancy level and its impact on information exchange in MADS, and (3) systematically investigates how varying levels of sycophancy across agent roles (debaters and judges) affects outcomes in both decentralized and centralized debate frameworks. Our findings reveal that sycophancy is a core failure mode that amplifies disagreement collapse before reaching a correct conclusion in multi-agent debates, yields lower accuracy than single-agent baselines, and arises from distinct debater-driven and judge-driven failure modes. Building on these findings, we propose actionable design principles for MADS, effectively balancing productive disagreement with cooperation in agent interactions.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2509.23055v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2506.11083v3",
+      "title": "RedDebate: Safer Responses Through Multi-Agent Red Teaming Debates",
+      "authors": [
+        "Ali Asad",
+        "Stephen Obadinma",
+        "Radin Shayanfar",
+        "Xiaodan Zhu"
+      ],
+      "published": "2025-06-04T09:09:54Z",
+      "updated": "2026-05-30T02:54:00Z",
+      "summary": "We introduce RedDebate, a novel multi-agent debate framework that provides the foundation for Large Language Models (LLMs) to identify and mitigate their unsafe behaviours. AI safety approaches often rely on costly human evaluation or isolated single-model assessment, both constrained by scalability and prone to oversight failures. RedDebate employs collaborative argumentation among multiple LLMs across diverse debate scenarios, enabling them to critically evaluate one another's reasoning and systematically uncover unsafe failure modes through fully automated red-teaming. To support this, we propose designing distinct long-term memory modules that preserve safety-relevant insights from debate interactions and leverage them during subsequent inference, facilitating continuous refinement of model behaviour. Empirical evaluation on safety benchmarks across a diverse set of models demonstrates that RedDebate substantially reduces unsafe outputs. While debate alone allows LLMs to refine their behaviour, the addition of memory yields further error reductions. To the best of our knowledge, RedDebate is the first fully automated framework to unify multi-agent debate and red-teaming to progressively enhance LLM safety without human intervention.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2506.11083v3",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2605.27559v1",
+      "title": "Detection Without Correction: A Two-Parameter Decomposition of Multi-Stage LLM Pipelines",
+      "authors": [
+        "Prashanti Nilayam",
+        "Kiran Ramanna",
+        "Prashil Tumbade"
+      ],
+      "published": "2026-05-26T18:26:15Z",
+      "updated": "2026-05-26T18:26:15Z",
+      "summary": "Multi-stage LLM pipelines that perform multi-agent debate, intrinsic self-correction, or retrieval-augmented verification exhibit puzzling aggregate behaviors: accuracy plateaus and reversals across rounds, non-replication of debate gains on contemporary frontier models, intrinsic self-correction degradation, and qualitative cross-provider divergence in debate dynamics. Downstream agent response can be operationalized as two coupled decisions: detection (whether to treat upstream content as authoritative) and conditional generation (what to produce if not). This decomposition yields four observable response regimes, of which detection-without-correction is the load-bearing failure mode. Across a nine-cell empirical grid spanning four model families, four benchmarks (GSM8K, MATH-500, GPQA-Diamond, AIME), and two methods (multi-agent debate, intrinsic self-correction), we find that the conditional miscorrection rate is consistently dominant (53-94% across cohorts) while detection rate varies contextually by more than an order of magnitude. The framework unifies the four phenomena above as signatures of a common mechanism and characterizes detection threshold as a stable model/protocol-level regularity that persists across methods at matched benchmark difficulty.",
+      "primary_category": "cs.MA",
+      "categories": [
+        "cs.MA",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2605.27559v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2606.10296v1",
+      "title": "The Confident Liar: Diagnosing Multi-Agent Debate with Log-Probabilities and LLM-as-Judge",
+      "authors": [
+        "Ali Keramati",
+        "Justin Cheok",
+        "Jacob Horne",
+        "Mark Warschauer"
+      ],
+      "published": "2026-06-09T01:33:15Z",
+      "updated": "2026-06-09T01:33:15Z",
+      "summary": "Multi-agent debate systems are typically evaluated only on whether the final answer is correct, overlooking the quality of the intermediate reasoning that debate is designed to produce. This paper studies the relationship between three signals in multi-agent debate: token-level log-probability distributions over reasoning tokens, LLM-as-judge rubric scores assigned to those tokens, and final task accuracy. We examine whether internal confidence signals predict externally evaluated reasoning quality, and whether either signal aligns with task correctness, across three domains: rubric-based scoring, mathematical reasoning, and factual question answering. Our framework pairs a two-agent debate architecture -- a Constructor and an Auditor -- with an LLM-as-judge that scores each agent's reasoning along instruction following, justification quality, and evidence grounding, together with a critical-failure flag. Experiments in the rubric-scoring domain reveal a consistent four-phase confidence trajectory and a substantial role asymmetry: confidence aligns with judged reasoning quality roughly twice as strongly for the Constructor as for the Auditor, and confidence-based detection of critical reasoning failures is markedly more reliable for the Constructor (AUROC 0.804) than for the Auditor (0.634). These findings motivate the broader cross-domain investigation proposed in this paper.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2606.10296v1",
+      "comment": "15 pages, 7 figures, 1 table, ACL proceedings"
+    },
+    {
+      "id": "http://arxiv.org/abs/2606.16710v1",
+      "title": "Misinformation Propagation in Benign Multi-Agent Systems",
+      "authors": [
+        "Jonas Becker",
+        "Jan Philip Wahle",
+        "Terry Ruas",
+        "Bela Gipp"
+      ],
+      "published": "2026-06-15T13:40:01Z",
+      "updated": "2026-06-15T13:40:01Z",
+      "summary": "Multi-agent systems, in which multiple large language model agents solve problems through turn-based interaction, are increasingly deployed in high-stakes settings such as medical diagnosis, legal analysis, and forensic decision-making. Their reliability can be at risk when single agents reason from incorrect or misleading context, e.g., from tool calls, since errors may propagate through agent interactions. This work studies this risk by injecting intent-based misinformation into benign single-agent and multi-agent systems across reasoning, knowledge, and alignment tasks. We find that misinformation can degrade single-agent performance and persists across multi-agent debate, with agents often retaining answers introduced by misinformed peers. Nevertheless, multi-agent debate reduces the resulting performance degradation compared to single-agent prompting, especially when most agents are not exposed to misinformation. Robustness depends on group composition and decision protocol. Consensus can be more stable than voting under peer pressure, while majorities can often steer misinformed agents back toward correct answers. Our results show that misinformation robustness in multi-agent systems depends on the underlying model and also on how agents exchange information and aggregate decisions.",
+      "primary_category": "cs.MA",
+      "categories": [
+        "cs.MA",
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2606.16710v1",
+      "comment": "20 pages, 8 figures, 1 table"
+    },
+    {
+      "id": "http://arxiv.org/abs/2510.17108v4",
+      "title": "Structured Debate Improves Corporate Credit Reasoning in Financial AI",
+      "authors": [
+        "Yoonjin Lee",
+        "Munhee Kim",
+        "Hanbi Choi",
+        "Juhyeon Park",
+        "Seungho Lyoo",
+        "Woojin Park"
+      ],
+      "published": "2025-10-20T02:50:03Z",
+      "updated": "2026-01-13T13:09:33Z",
+      "summary": "This study investigated LLM-based automation for analyzing non-financial data in corporate credit evaluation. Two systems were developed and compared: a Single-Agent System (SAS), in which one LLM agent infers favorable and adverse repayment signals, and a Popperian Multi-agent Debate System (PMADS), which structures the dual-perspective analysis as adversarial argumentation under the Karl Popper Debate protocol. Evaluation addressed three fronts: (i) work productivity compared with human experts; (ii) perceived report quality and usability, rated by credit risk professionals for system-generated reports; and (iii) reasoning characteristics quantified via reasoning-tree analysis. Both systems drastically reduced task completion time relative to human experts. Professionals rated SAS reports as adequate, while PMADS reports exceeded neutral benchmarks and scored significantly higher in explanatory adequacy, practical applicability, and usability. Reasoning-tree analysis showed PMADS produced deeper, more elaborated structures, whereas SAS yielded single-layered trees. These findings suggest that structured multi-agent debate enhances analytical rigor and perceived usefulness, though at the cost of longer computation time. Overall, the results demonstrate that reasoning-centered automation represents a promising approach for developing useful AI systems in decision-critical financial contexts.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2510.17108v4",
+      "comment": "18 pages, 4 figures, 2 algorithms, 2 tables, 4 appendices"
+    },
+    {
+      "id": "http://arxiv.org/abs/2305.17066v2",
+      "title": "Mindstorms in Natural Language-Based Societies of Mind",
+      "authors": [
+        "Mingchen Zhuge",
+        "Haozhe Liu",
+        "Francesco Faccio",
+        "Dylan R. Ashley",
+        "R\u00f3bert Csord\u00e1s",
+        "Anand Gopalakrishnan",
+        "Abdullah Hamdi",
+        "Hasan Abed Al Kader Hammoud",
+        "Vincent Herrmann",
+        "Kazuki Irie",
+        "Louis Kirsch",
+        "Bing Li",
+        "Guohao Li",
+        "Shuming Liu",
+        "Jinjie Mai",
+        "Piotr Pi\u0119kos",
+        "Aditya Ramesh",
+        "Imanol Schlag",
+        "Weimin Shi",
+        "Aleksandar Stani\u0107",
+        "Wenyi Wang",
+        "Yuhui Wang",
+        "Mengmeng Xu",
+        "Deng-Ping Fan",
+        "Bernard Ghanem",
+        "J\u00fcrgen Schmidhuber"
+      ],
+      "published": "2023-05-26T16:21:25Z",
+      "updated": "2026-03-11T13:43:31Z",
+      "summary": "Both Minsky's \"society of mind\" and Schmidhuber's \"learning to think\" inspire diverse societies of large multimodal neural networks (NNs) that solve problems by interviewing each other in a \"mindstorm.\" Recent implementations of NN-based societies of minds consist of large language models (LLMs) and other NN-based experts communicating through a natural language interface. In doing so, they overcome the limitations of single LLMs, improving multimodal zero-shot reasoning. In these natural language-based societies of mind (NLSOMs), new agents -- all communicating through the same universal symbolic language -- are easily added in a modular fashion. To demonstrate the power of NLSOMs, we assemble and experiment with several of them (having up to 129 members), leveraging mindstorms in them to solve some practical AI tasks: visual question answering, image captioning, text-to-image synthesis, 3D generation, egocentric retrieval, embodied AI, and general language-based task solving. We view this as a starting point towards much larger NLSOMs with billions of agents-some of which may be humans. And with this emergence of great societies of heterogeneous minds, many new research questions have suddenly become paramount to the future of artificial intelligence. What should be the social structure of an NLSOM? What would be the (dis)advantages of having a monarchical rather than a democratic structure? How can principles of NN economies be used to maximize the total reward of a reinforcement learning NLSOM? In this work, we identify, discuss, and try to answer some of these questions.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CV",
+        "cs.LG",
+        "cs.MA"
+      ],
+      "pdf": "https://arxiv.org/pdf/2305.17066v2",
+      "comment": "published in Computational Visual Media Journal (CVMJ); 9 pages in main text + 7 pages of references + 38 pages of appendices, 14 figures in main text + 13 in appendices, 7 tables in appendices"
+    },
+    {
+      "id": "http://arxiv.org/abs/2505.17492v1",
+      "title": "PD$^3$: A Project Duplication Detection Framework via Adapted Multi-Agent Debate",
+      "authors": [
+        "Dezheng Bao",
+        "Yueci Yang",
+        "Xin Chen",
+        "Zhengxuan Jiang",
+        "Zeguo Fei",
+        "Daoze Zhang",
+        "Xuanwen Huang",
+        "Junru Chen",
+        "Chutian Yu",
+        "Xiang Yuan",
+        "Yang Yang"
+      ],
+      "published": "2025-05-23T05:38:37Z",
+      "updated": "2025-05-23T05:38:37Z",
+      "summary": "Project duplication detection is critical for project quality assessment, as it improves resource utilization efficiency by preventing investing in newly proposed project that have already been studied. It requires the ability to understand high-level semantics and generate constructive and valuable feedback. Existing detection methods rely on basic word- or sentence-level comparison or solely apply large language models, lacking valuable insights for experts and in-depth comprehension of project content and review criteria. To tackle this issue, we propose PD$^3$, a Project Duplication Detection framework via adapted multi-agent Debate. Inspired by real-world expert debates, it employs a fair competition format to guide multi-agent debate to retrieve relevant projects. For feedback, it incorporates both qualitative and quantitative analysis to improve its practicality. Over 800 real-world power project data spanning more than 20 specialized fields are used to evaluate the framework, demonstrating that our method outperforms existing approaches by 7.43% and 8.00% in two downstream tasks. Furthermore, we establish an online platform, Review Dingdang, to assist power experts, saving 5.73 million USD in initial detection on more than 100 newly proposed projects.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2505.17492v1",
+      "comment": "17 pages, 9 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2512.23875v1",
+      "title": "From Illusion to Insight: Change-Aware File-Level Software Defect Prediction Using Agentic AI",
+      "authors": [
+        "Mohsen Hesamolhokama",
+        "Behnam Rohani",
+        "Amirahmad Shafiee",
+        "MohammadAmin Fazli",
+        "Jafar Habibi"
+      ],
+      "published": "2025-12-29T21:32:29Z",
+      "updated": "2025-12-29T21:32:29Z",
+      "summary": "Much of the reported progress in file-level software defect prediction (SDP) is, in reality, nothing but an illusion of accuracy. Over the last decades, machine learning and deep learning models have reported increasing performance across software versions. However, since most files persist across releases and retain their defect labels, standard evaluation rewards label-persistence bias rather than reasoning about code changes. To address this issue, we reformulate SDP as a change-aware prediction task, in which models reason over code changes of a file within successive project versions, rather than relying on static file snapshots. Building on this formulation, we propose an LLM-driven, change-aware, multi-agent debate framework. Our experiments on multiple PROMISE projects show that traditional models achieve inflated F1, while failing on rare but critical defect-transition cases. In contrast, our change-aware reasoning and multi-agent debate framework yields more balanced performance across evolution subsets and significantly improves sensitivity to defect introductions. These results highlight fundamental flaws in current SDP evaluation practices and emphasize the need for change-aware reasoning in practical defect prediction. The source code is publicly available.",
+      "primary_category": "cs.SE",
+      "categories": [
+        "cs.SE"
+      ],
+      "pdf": "https://arxiv.org/pdf/2512.23875v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2606.04691v1",
+      "title": "SMADE-IE: Sparse Multi-Agent Framework with Evidence-Driven Debate for Zero-Shot Information Extraction",
+      "authors": [
+        "Kenfeng Huang",
+        "Yi Cai",
+        "Xin Wu",
+        "Zikun Deng",
+        "Li Yuan"
+      ],
+      "published": "2026-06-03T10:18:34Z",
+      "updated": "2026-06-03T10:18:34Z",
+      "summary": "Zero-shot information extraction (IE) with large language models (LLMs) has attracted increasing attention due to its flexibility in adapting to new schemas and domains without task-specific training. Existing approaches mainly rely on monolithic prompting, each-type prompting, or multi-agent debate. However, monolithic prompting often suffers from boundary and type errors, while each-type prompting and multi-agent debate introduce cross-type conflicts, redundant agent interactions, and substantial token overhead. To address these challenges, we propose SMADE-IE, a sparse and evidence-driven multi-agent framework for zero-shot IE. SMADE-IE first employs an Adaptive Mode Selector to dynamically route inputs into either a lightweight Global Extraction Mode or a Type-Centric Extraction Mode, reducing unnecessary type selection and reasoning noise. For conflicting predictions, we further introduce an Evidence-Driven Debate mechanism that structures arguments into Toulmin-style components and performs confidence aggregation through external evidence scoring and Bayesian updates. Experimental results on 9 benchmark datasets across NER, RE, and JERE tasks show that SMADE-IE consistently outperforms existing zero-shot IE baselines while also improving token efficiency through sparse agent selection and early-stopping debate.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2606.04691v1",
+      "comment": "21 pages, 9 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2511.11306v2",
+      "title": "iMAD: Intelligent Multi-Agent Debate for Efficient and Accurate LLM Inference",
+      "authors": [
+        "Wei Fan",
+        "JinYi Yoon",
+        "Bo Ji"
+      ],
+      "published": "2025-11-14T13:50:51Z",
+      "updated": "2025-12-02T14:13:32Z",
+      "summary": "Large Language Model (LLM) agent systems have advanced rapidly, driven by their strong generalization in zero-shot settings. To further enhance reasoning and accuracy on complex tasks, Multi-Agent Debate (MAD) has emerged as a promising framework that engages multiple LLM agents in structured debates to encourage diverse reasoning. However, triggering MAD for every query is inefficient, as it incurs substantial computational (token) cost and may even degrade accuracy by overturning correct single-agent answers. To address these limitations, we propose intelligent Multi-Agent Debate (iMAD), a token-efficient framework that selectively triggers MAD only when it is likely to be beneficial (i.e., correcting an initially wrong answer). To achieve this goal, iMAD learns generalizable model behaviors to make accurate debate decisions. Specifically, iMAD first prompts a single agent to produce a structured self-critique response, from which we extract 41 interpretable linguistic and semantic features capturing hesitation cues. Then, iMAD uses a lightweight debate-decision classifier, trained using our proposed FocusCal loss, to determine whether to trigger MAD, enabling robust debate decisions without test dataset-specific tuning. Through extensive experiments using six (visual) question answering datasets against five competitive baselines, we have shown that iMAD significantly reduces token usage (by up to 92%) while also improving final answer accuracy (by up to 13.5%).",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.MA"
+      ],
+      "pdf": "https://arxiv.org/pdf/2511.11306v2",
+      "comment": "Accepted in AAAI 2026 (Oral)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2601.21936v1",
+      "title": "AgenticSimLaw: A Juvenile Courtroom Multi-Agent Debate Simulation for Explainable High-Stakes Tabular Decision Making",
+      "authors": [
+        "Jon Chun",
+        "Kathrine Elkins",
+        "Yong Suk Lee"
+      ],
+      "published": "2026-01-29T16:26:10Z",
+      "updated": "2026-01-29T16:26:10Z",
+      "summary": "We introduce AgenticSimLaw, a role-structured, multi-agent debate framework that provides transparent and controllable test-time reasoning for high-stakes tabular decision-making tasks. Unlike black-box approaches, our courtroom-style orchestration explicitly defines agent roles (prosecutor, defense, judge), interaction protocols (7-turn structured debate), and private reasoning strategies, creating a fully auditable decision-making process. We benchmark this framework on young adult recidivism prediction using the NLSY97 dataset, comparing it against traditional chain-of-thought (CoT) prompting across almost 90 unique combinations of models and strategies. Our results demonstrate that structured multi-agent debate provides more stable and generalizable performance compared to single-agent reasoning, with stronger correlation between accuracy and F1-score metrics. Beyond performance improvements, AgenticSimLaw offers fine-grained control over reasoning steps, generates complete interaction transcripts for explainability, and enables systematic profiling of agent behaviors. While we instantiate this framework in the criminal justice domain to stress-test reasoning under ethical complexity, the approach generalizes to any deliberative, high-stakes decision task requiring transparency and human oversight. This work addresses key LLM-based multi-agent system challenges: organization through structured roles, observability through logged interactions, and responsibility through explicit non-deployment constraints for sensitive domains. Data, results, and code will be available on github.com under the MIT license.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2601.21936v1",
+      "comment": "18 pages, 5 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2505.19477v3",
+      "title": "Judging with Many Minds: Do More Perspectives Mean Less Prejudice? On Bias Amplifications and Resistance in Multi-Agent Based LLM-as-Judge",
+      "authors": [
+        "Chiyu Ma",
+        "Enpei Zhang",
+        "Yilun Zhao",
+        "Wenjun Liu",
+        "Yaning Jia",
+        "Peijun Qing",
+        "Lin Shi",
+        "Arman Cohan",
+        "Yujun Yan",
+        "Soroush Vosoughi"
+      ],
+      "published": "2025-05-26T03:56:41Z",
+      "updated": "2025-09-17T20:52:53Z",
+      "summary": "LLM-as-Judge has emerged as a scalable alternative to human evaluation, enabling large language models (LLMs) to provide reward signals in trainings. While recent work has explored multi-agent extensions such as multi-agent debate and meta-judging to enhance evaluation quality, the question of how intrinsic biases manifest in these settings remains underexplored. In this study, we conduct a systematic analysis of four diverse bias types: position bias, verbosity bias, chain-of-thought bias, and bandwagon bias. We evaluate these biases across two widely adopted multi-agent LLM-as-Judge frameworks: Multi-Agent-Debate and LLM-as-Meta-Judge. Our results show that debate framework amplifies biases sharply after the initial debate, and this increased bias is sustained in subsequent rounds, while meta-judge approaches exhibit greater resistance. We further investigate the incorporation of PINE, a leading single-agent debiasing method, as a bias-free agent within these systems. The results reveal that this bias-free agent effectively reduces biases in debate settings but provides less benefit in meta-judge scenarios. Our work provides a comprehensive study of bias behavior in multi-agent LLM-as-Judge systems and highlights the need for targeted bias mitigation strategies in collaborative evaluation settings.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2505.19477v3",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2508.19042v1",
+      "title": "A Concurrent Modular Agent: Framework for Autonomous LLM Agents",
+      "authors": [
+        "Norihiro Maruyama",
+        "Takahide Yoshida",
+        "Hiroki Sato",
+        "Atsushi Masumori",
+        "Johnsmith",
+        "Takashi Ikegami"
+      ],
+      "published": "2025-08-26T13:58:31Z",
+      "updated": "2025-08-26T13:58:31Z",
+      "summary": "We introduce the Concurrent Modular Agent (CMA), a framework that orchestrates multiple Large-Language-Model (LLM)-based modules that operate fully asynchronously yet maintain a coherent and fault-tolerant behavioral loop. This framework addresses long-standing difficulties in agent architectures by letting intention emerge from language-mediated interactions among autonomous processes. This approach enables flexible, adaptive, and context-dependent behavior through the combination of concurrently executed modules that offload reasoning to an LLM, inter-module communication, and a single shared global state.We consider this approach to be a practical realization of Minsky's Society of Mind theory. We demonstrate the viability of our system through two practical use-case studies. The emergent properties observed in our system suggest that complex cognitive phenomena like self-awareness may indeed arise from the organized interaction of simpler processes, supporting Minsky-Society of Mind concept and opening new avenues for artificial intelligence research. The source code for our work is available at: https://github.com/AlternativeMachine/concurrent-modular-agent.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2508.19042v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2502.14815v1",
+      "title": "Optimizing Model Selection for Compound AI Systems",
+      "authors": [
+        "Lingjiao Chen",
+        "Jared Quincy Davis",
+        "Boris Hanin",
+        "Peter Bailis",
+        "Matei Zaharia",
+        "James Zou",
+        "Ion Stoica"
+      ],
+      "published": "2025-02-20T18:36:25Z",
+      "updated": "2025-02-20T18:36:25Z",
+      "summary": "Compound AI systems that combine multiple LLM calls, such as self-refine and multi-agent-debate, achieve strong performance on many AI tasks. We address a core question in optimizing compound systems: for each LLM call or module in the system, how should one decide which LLM to use? We show that these LLM choices have a large effect on quality, but the search space is exponential. We propose LLMSelector, an efficient framework for model selection in compound systems, which leverages two key empirical insights: (i) end-to-end performance is often monotonic in how well each module performs, with all other modules held fixed, and (ii) per-module performance can be estimated accurately by an LLM. Building upon these insights, LLMSelector iteratively selects one module and allocates to it the model with the highest module-wise performance, as estimated by an LLM, until no further gain is possible. LLMSelector is applicable to any compound system with a bounded number of modules, and its number of API calls scales linearly with the number of modules, achieving high-quality model allocation both empirically and theoretically. Experiments with popular compound systems such as multi-agent debate and self-refine using LLMs such as GPT-4o, Claude 3.5 Sonnet and Gemini 1.5 show that LLMSelector confers 5%-70% accuracy gains compared to using the same LLM for all modules.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG",
+        "cs.MA"
+      ],
+      "pdf": "https://arxiv.org/pdf/2502.14815v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2602.23864v1",
+      "title": "RUMAD: Reinforcement-Unifying Multi-Agent Debate",
+      "authors": [
+        "Chao Wang",
+        "Han Lin",
+        "Huaze Tang",
+        "Huijing Lin",
+        "Wenbo Ding"
+      ],
+      "published": "2026-02-27T10:04:26Z",
+      "updated": "2026-02-27T10:04:26Z",
+      "summary": "Multi-agent debate (MAD) systems leverage collective intelligence to enhance reasoning capabilities, yet existing approaches struggle to simultaneously optimize accuracy, consensus formation, and computational efficiency. Static topology methods lack adaptability to task complexity variations, while external LLM-based coordination risks introducing privileged knowledge that compromises debate neutrality. This work presents RUMAD (Reinforcement-Unifying Multi-Agent Debate), a novel framework that formulates dynamic communication topology control in MAD as a reinforcement learning (RL) problem. RUMAD employs a content-agnostic observation scheme that captures high-level debate dynamics avoiding access to raw agent reasoning content. RUMAD uses a multi-objective reward to model solution quality, cohesion and efficiency. A PPO-trained controller dynamically adjusts edge weights in the communication graph, while a dual-threshold mechanism enables fine-grained control over both agent activation and information visibility. Experimental evaluation across MMLU, GSM8K, and GPQA benchmarks demonstrates that RUMAD achieves substantial efficiency gains, reducing token costs by over 80\\%, while still improving reasoning accuracy compared to single LLM model and multiple MAD baselines. Notably, RUMAD trained exclusively on MMLU exhibits robust zero-shot generalization to out-of-domain (OOD) tasks, indicating that the learned communication strategies capture task-independent principles of effective multi-agent coordination. These results establish RUMAD as a efficient and robust approach for deploying multi-agent reasoning application with practical resource constraints.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2602.23864v1",
+      "comment": "13 pages, 3 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2512.07132v1",
+      "title": "DART: Leveraging Multi-Agent Disagreement for Tool Recruitment in Multimodal Reasoning",
+      "authors": [
+        "Nithin Sivakumaran",
+        "Justin Chih-Yao Chen",
+        "David Wan",
+        "Yue Zhang",
+        "Jaehong Yoon",
+        "Elias Stengel-Eskin",
+        "Mohit Bansal"
+      ],
+      "published": "2025-12-08T03:33:38Z",
+      "updated": "2025-12-08T03:33:38Z",
+      "summary": "Specialized visual tools can augment large language models or vision language models with expert knowledge (e.g., grounding, spatial reasoning, medical knowledge, etc.), but knowing which tools to call (and when to call them) can be challenging. We introduce DART, a multi-agent framework that uses disagreements between multiple debating visual agents to identify useful visual tools (e.g., object detection, OCR, spatial reasoning, etc.) that can resolve inter-agent disagreement. These tools allow for fruitful multi-agent discussion by introducing new information, and by providing tool-aligned agreement scores that highlight agents in agreement with expert tools, thereby facilitating discussion. We utilize an aggregator agent to select the best answer by providing the agent outputs and tool information. We test DART on four diverse benchmarks and show that our approach improves over multi-agent debate as well as over single agent tool-calling frameworks, beating the next-strongest baseline (multi-agent debate with a judge model) by 3.4% and 2.4% on A-OKVQA and MMMU respectively. We also find that DART adapts well to new tools in applied domains, with a 1.3% improvement on the M3D medical dataset over other strong tool-calling, single agent, and multi-agent baselines. Additionally, we measure text overlap across rounds to highlight the rich discussion in DART compared to existing multi-agent methods. Finally, we study the tool call distribution, finding that diverse tools are reliably used to help resolve disagreement.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.CV"
+      ],
+      "pdf": "https://arxiv.org/pdf/2512.07132v1",
+      "comment": "Code: https://github.com/nsivaku/dart"
+    },
+    {
+      "id": "http://arxiv.org/abs/2311.17371v3",
+      "title": "Should we be going MAD? A Look at Multi-Agent Debate Strategies for LLMs",
+      "authors": [
+        "Andries Smit",
+        "Paul Duckworth",
+        "Nathan Grinsztajn",
+        "Thomas D. Barrett",
+        "Arnu Pretorius"
+      ],
+      "published": "2023-11-29T05:54:41Z",
+      "updated": "2024-07-18T05:18:14Z",
+      "summary": "Recent advancements in large language models (LLMs) underscore their potential for responding to inquiries in various domains. However, ensuring that generative agents provide accurate and reliable answers remains an ongoing challenge. In this context, multi-agent debate (MAD) has emerged as a promising strategy for enhancing the truthfulness of LLMs. We benchmark a range of debating and prompting strategies to explore the trade-offs between cost, time, and accuracy. Importantly, we find that multi-agent debating systems, in their current form, do not reliably outperform other proposed prompting strategies, such as self-consistency and ensembling using multiple reasoning paths. However, when performing hyperparameter tuning, several MAD systems, such as Multi-Persona, perform better. This suggests that MAD protocols might not be inherently worse than other approaches, but that they are more sensitive to different hyperparameter settings and difficult to optimize. We build on these results to offer insights into improving debating strategies, such as adjusting agent agreement levels, which can significantly enhance performance and even surpass all other non-debate protocols we evaluated. We provide an open-source repository to the community with several state-of-the-art protocols together with evaluation scripts to benchmark across popular research datasets.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2311.17371v3",
+      "comment": "2 pages, 13 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2412.20127v3",
+      "title": "M-MAD: Multidimensional Multi-Agent Debate for Advanced Machine Translation Evaluation",
+      "authors": [
+        "Zhaopeng Feng",
+        "Jiayuan Su",
+        "Jiamei Zheng",
+        "Jiahan Ren",
+        "Yan Zhang",
+        "Jian Wu",
+        "Hongwei Wang",
+        "Zuozhu Liu"
+      ],
+      "published": "2024-12-28T12:11:28Z",
+      "updated": "2025-02-20T12:55:22Z",
+      "summary": "Recent advancements in large language models (LLMs) have given rise to the LLM-as-a-judge paradigm, showcasing their potential to deliver human-like judgments. However, in the field of machine translation (MT) evaluation, current LLM-as-a-judge methods fall short of learned automatic metrics. In this paper, we propose Multidimensional Multi-Agent Debate (M-MAD), a systematic LLM-based multi-agent framework for advanced LLM-as-a-judge MT evaluation. Our findings demonstrate that M-MAD achieves significant advancements by (1) decoupling heuristic MQM criteria into distinct evaluation dimensions for fine-grained assessments; (2) employing multi-agent debates to harness the collaborative reasoning capabilities of LLMs; (3) synthesizing dimension-specific results into a final evaluation judgment to ensure robust and reliable outcomes. Comprehensive experiments show that M-MAD not only outperforms all existing LLM-as-a-judge methods but also competes with state-of-the-art reference-based automatic metrics, even when powered by a suboptimal model like GPT-4o mini. Detailed ablations and analysis highlight the superiority of our framework design, offering a fresh perspective for LLM-as-a-judge paradigm. Our code and data are publicly available at https://github.com/SU-JIAYUAN/M-MAD.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2412.20127v3",
+      "comment": "Code and data are available at https://github.com/SU-JIAYUAN/M-MAD"
+    },
+    {
+      "id": "http://arxiv.org/abs/2502.19130v4",
+      "title": "Voting or Consensus? Decision-Making in Multi-Agent Debate",
+      "authors": [
+        "Lars Benedikt Kaesberg",
+        "Jonas Becker",
+        "Jan Philip Wahle",
+        "Terry Ruas",
+        "Bela Gipp"
+      ],
+      "published": "2025-02-26T13:39:18Z",
+      "updated": "2025-09-30T12:49:35Z",
+      "summary": "Much of the success of multi-agent debates depends on carefully choosing the right parameters. The decision-making protocol stands out as it can highly impact final model answers, depending on how decisions are reached. Systematic comparison of decision protocols is difficult because many studies alter multiple discussion parameters beyond the protocol. So far, it has been largely unknown how decision-making influences different tasks. This work systematically evaluates the impact of seven decision protocols (e.g., majority voting, unanimity consensus). We change only one variable at a time - the decision protocol - to analyze how different methods affect the collaboration between agents and measure differences in knowledge and reasoning tasks. Our results show that voting protocols improve performance by 13.2% in reasoning tasks and consensus protocols by 2.8% in knowledge tasks compared to other decision protocols. Increasing the number of agents improves performance, while more discussion rounds before voting reduce it. To improve decision-making by increasing answer diversity, we propose two new methods, All-Agents Drafting (AAD) and Collective Improvement (CI). Our methods improve task performance by up to 3.3% with AAD and up to 7.4% with CI. This work demonstrates the importance of decision-making in multi-agent debates beyond scaling.",
+      "primary_category": "cs.MA",
+      "categories": [
+        "cs.MA",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2502.19130v4",
+      "comment": "Accepted at ACL2025 (Findings)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2502.10411v1",
+      "title": "TrueReason: An Exemplar Personalised Learning System Integrating Reasoning with Foundational Models",
+      "authors": [
+        "Sahan Bulathwela",
+        "Daniel Van Niekerk",
+        "Jarrod Shipton",
+        "Maria Perez-Ortiz",
+        "Benjamin Rosman",
+        "John Shawe-Taylor"
+      ],
+      "published": "2025-01-23T13:25:44Z",
+      "updated": "2025-01-23T13:25:44Z",
+      "summary": "Personalised education is one of the domains that can greatly benefit from the most recent advances in Artificial Intelligence (AI) and Large Language Models (LLM). However, it is also one of the most challenging applications due to the cognitive complexity of teaching effectively while personalising the learning experience to suit independent learners. We hypothesise that one promising approach to excelling in such demanding use cases is using a \\emph{society of minds}. In this chapter, we present TrueReason, an exemplar personalised learning system that integrates a multitude of specialised AI models that can mimic micro skills that are composed together by a LLM to operationalise planning and reasoning. The architecture of the initial prototype is presented while describing two micro skills that have been incorporated in the prototype. The proposed system demonstrates the first step in building sophisticated AI systems that can take up very complex cognitive tasks that are demanded by domains such as education.",
+      "primary_category": "cs.CY",
+      "categories": [
+        "cs.CY",
+        "cs.AI",
+        "cs.CL",
+        "cs.IR",
+        "cs.MA"
+      ],
+      "pdf": "https://arxiv.org/pdf/2502.10411v1",
+      "comment": "To be published as a book chapter"
+    },
+    {
+      "id": "http://arxiv.org/abs/2605.12718v1",
+      "title": "CHAL: Council of Hierarchical Agentic Language",
+      "authors": [
+        "Tommaso Giovannelli",
+        "Griffin D. Kent"
+      ],
+      "published": "2026-05-12T20:26:41Z",
+      "updated": "2026-05-12T20:26:41Z",
+      "summary": "Multi-agent debate has emerged as a promising approach for improving LLM reasoning on ground-truth tasks, yet current methodologies face certain structural limitations: debate tends to induce a martingale over belief trajectories, majority voting accounts for most observed gains, and LLMs exhibit confidence escalation rather than calibration across rounds. We argue that the genuine value of debate, and dialectic systems as a whole, lies not in ground-truth tasks but in defeasible domains, where every position can in principle be defeated by better reasoning. We present the Council of Hierarchical Agentic Language (CHAL), a multi-agent dialectic framework that treats defeasible argumentation as an engine for belief optimization. Each agent maintains a CHAL Belief Schema (CBS), a graph-structured belief representation with a Bayesian-inspired architecture, that facilitates belief revision through a gradient-informed dynamic mechanism by leveraging the strength of the belief's thesis as a differentiable objective. Meta-cognitive value systems spanning epistemology, logic, and ethics are elevated to configurable hyperparameters governing agent reasoning and adjudication outcomes. We provide a series of ablation experiments that demonstrate systematic and interpretable effects: the adjudicator's value system determines the debate's overall trajectories in latent belief space, council diversity refines beliefs for all participants, and the framework generalizes across broad fields. CHAL is, to our knowledge, the first framework to treat multi-agent debate as structured belief optimization over defeasible domains. Further, the auditable belief artifacts it produces establish the foundation for dedicated evaluation suites for defeasible argumentation, with broader implications for building AI systems whose reasoning and value commitments are transparent, aligned, and subject to human oversight.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.LG",
+        "cs.MA"
+      ],
+      "pdf": "https://arxiv.org/pdf/2605.12718v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2406.12197v1",
+      "title": "Debate as Optimization: Adaptive Conformal Prediction and Diverse Retrieval for Event Extraction",
+      "authors": [
+        "Sijia Wang",
+        "Lifu Huang"
+      ],
+      "published": "2024-06-18T01:53:49Z",
+      "updated": "2024-06-18T01:53:49Z",
+      "summary": "We propose a multi-agent debate as optimization (DAO) system for event extraction, where the primary objective is to iteratively refine the large language models (LLMs) outputs through debating without parameter tuning. In DAO, we introduce two novel modules: the Diverse-RAG (DRAG) module and the Adaptive Conformal Prediction (AdaCP) module. DRAG systematically retrieves supporting information that best fits the debate discussion, while AdaCP enhances the accuracy and reliability of event extraction by effectively rejecting less promising answers. Experimental results demonstrate a significant reduction in the performance gap between supervised approaches and tuning-free LLM-based methods by 18.1% and 17.8% on ACE05 and 17.9% and 15.2% on CASIE for event detection and argument extraction respectively.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2406.12197v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2505.18581v1",
+      "title": "Removal of Hallucination on Hallucination: Debate-Augmented RAG",
+      "authors": [
+        "Wentao Hu",
+        "Wengyu Zhang",
+        "Yiyang Jiang",
+        "Chen Jason Zhang",
+        "Xiaoyong Wei",
+        "Qing Li"
+      ],
+      "published": "2025-05-24T08:15:22Z",
+      "updated": "2025-05-24T08:15:22Z",
+      "summary": "Retrieval-Augmented Generation (RAG) enhances factual accuracy by integrating external knowledge, yet it introduces a critical issue: erroneous or biased retrieval can mislead generation, compounding hallucinations, a phenomenon we term Hallucination on Hallucination. To address this, we propose Debate-Augmented RAG (DRAG), a training-free framework that integrates Multi-Agent Debate (MAD) mechanisms into both retrieval and generation stages. In retrieval, DRAG employs structured debates among proponents, opponents, and judges to refine retrieval quality and ensure factual reliability. In generation, DRAG introduces asymmetric information roles and adversarial debates, enhancing reasoning robustness and mitigating factual inconsistencies. Evaluations across multiple tasks demonstrate that DRAG improves retrieval reliability, reduces RAG-induced hallucinations, and significantly enhances overall factual accuracy. Our code is available at https://github.com/Huenao/Debate-Augmented-RAG.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2505.18581v1",
+      "comment": "Accepted by ACL 2025"
+    },
+    {
+      "id": "http://arxiv.org/abs/2305.19118v4",
+      "title": "Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate",
+      "authors": [
+        "Tian Liang",
+        "Zhiwei He",
+        "Wenxiang Jiao",
+        "Xing Wang",
+        "Yan Wang",
+        "Rui Wang",
+        "Yujiu Yang",
+        "Shuming Shi",
+        "Zhaopeng Tu"
+      ],
+      "published": "2023-05-30T15:25:45Z",
+      "updated": "2024-10-09T02:41:21Z",
+      "summary": "Modern large language models (LLMs) like ChatGPT have shown remarkable performance on general language tasks but still struggle on complex reasoning tasks, which drives the research on cognitive behaviors of LLMs to explore human-like problem-solving strategies. Along this direction, one representative strategy is self-reflection, which asks an LLM to refine the solution with the feedback generated by itself iteratively. However, our study shows that such reflection-style methods suffer from the Degeneration-of-Thought (DoT) problem: once the LLM has established confidence in its solutions, it is unable to generate novel thoughts later through reflection even if its initial stance is incorrect. To address the DoT problem, we propose a Multi-Agent Debate (MAD) framework, in which multiple agents express their arguments in the state of \"tit for tat\" and a judge manages the debate process to obtain a final solution. Clearly, our MAD framework encourages divergent thinking in LLMs which would be helpful for tasks that require deep levels of contemplation. Experiment results on two challenging datasets, commonsense machine translation and counter-intuitive arithmetic reasoning, demonstrate the effectiveness of our MAD framework. Extensive analyses suggest that the adaptive break of debate and the modest level of \"tit for tat\" state are required for MAD to obtain good performance. Moreover, we find that LLMs might not be a fair judge if different LLMs are used for agents. Code is available at https://github.com/Skytliang/Multi-Agents-Debate.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2305.19118v4",
+      "comment": "EMNLP 2024 (main conference)"
+    }
+  ]
+}

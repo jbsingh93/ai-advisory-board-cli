@@ -15,6 +15,7 @@ import { spinner } from '../ui/spinner.js';
 import { UserError } from '../core/errors.js';
 import { nowIso } from '../core/utils.js';
 import { coachReply, newDecisionSession } from '../core/coach/decision-coach.js';
+import { ensureDecisionForCoachSession } from '../core/decisions/promote.js';
 import { maybeEnqueueUserInput } from '../core/knowledge/ingest-queue.js';
 import { paths } from '../storage/paths.js';
 import type { AppSettings, DecisionSession } from '../storage/types.js';
@@ -266,8 +267,9 @@ export function registerCoachCommand(program: Command): void {
           updatedAt: nowIso(),
         };
         await ctx.storage.updateDecisionSession(updated);
+        const tracked = await ensureDecisionForCoachSession(ctx.storage, updated, decision);
         if (ctx.json) {
-          process.stdout.write(JSON.stringify({ session: updated }, null, 2) + '\n');
+          process.stdout.write(JSON.stringify({ session: updated, decision: tracked.decision, decisionCreated: tracked.created }, null, 2) + '\n');
           return;
         }
         process.stdout.write(`${c.ok('✓')} Decision recorded for ${updated.id.slice(0, 8)}\n`);

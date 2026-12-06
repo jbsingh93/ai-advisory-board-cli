@@ -94,6 +94,49 @@ export interface RunOptions {
    * call, not just member responses.
    */
   outputFormat?: 'json' | 'stream-json';
+  /**
+   * Reasoning effort for the session, mapped to `claude --effort <level>`
+   * (Phase 9 stakes-gated thinking dial — see
+   * `src/core/discussion/thinking.ts`). Frontier models do adaptive thinking
+   * on their own; this dials the effort spent on the analytic core. Only
+   * emitted when the installed `claude` build advertises the flag (probed once
+   * via `--help` and cached) — older builds silently run without it. Suppressed
+   * entirely when `thinking === 'off'`.
+   */
+  effort?: 'low' | 'medium' | 'high' | 'xhigh' | 'max';
+  /**
+   * Whether extended/adaptive thinking is desired. `'off'` suppresses any
+   * `--effort` flag (no reasoning override); `'adaptive'` lets `effort`
+   * through. Default undefined ⇒ no effort flag emitted.
+   */
+  thinking?: 'adaptive' | 'off';
+}
+
+/**
+ * Whether the installed `claude` build advertises the `--effort` flag. Probed
+ * once via `--help` and cached for the process lifetime (mirrors the
+ * resolveCmdShimToExe "probe once" pattern). When unsupported, callers degrade
+ * silently to no reasoning override.
+ */
+let effortSupportProbe: Promise<boolean> | null = null;
+function effortFlagSupported(): Promise<boolean> {
+  if (!effortSupportProbe) {
+    effortSupportProbe = (async () => {
+      try {
+        const { stdout, exitCode } = await spawnRaw('claude', ['--help'], { timeoutMs: 5_000 });
+        if (exitCode !== 0) return false;
+        return /--effort\b/.test(stdout);
+      } catch {
+        return false;
+      }
+    })();
+  }
+  return effortSupportProbe;
+}
+
+/** Test-only: reset the cached `--effort` support probe. */
+export function __resetEffortProbeForTests(): void {
+  effortSupportProbe = null;
 }
 
 /**
@@ -231,6 +274,17 @@ export async function runClaude(opts: RunOptions): Promise<RunResult> {
 
   // model
   if (opts.model) args.push('--model', opts.model);
+
+  // reasoning effort (Phase 9 stakes-gated thinking dial) → `claude --effort`.
+  // Probed-and-degraded: only emitted when the installed build advertises the
+  // flag, so older builds silently run without a reasoning override.
+  if (opts.effort && opts.thinking !== 'off') {
+    if (await effortFlagSupported()) {
+      args.push('--effort', opts.effort);
+    } else {
+      logger.debug('[claude] --effort unsupported by this build; running without reasoning override');
+    }
+  }
 
   // tools allowlist
   if (opts.allowedTools && opts.allowedTools.length > 0) {

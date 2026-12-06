@@ -63,6 +63,16 @@ export const structuredResponsePayloadSchema = z
     riskMitigations: stringArrayFromUnknown.optional(),
     firstPrinciplesApplied: stringArrayFromUnknown.optional(),
     sources: z.array(sourceSchema).optional(),
+    // ---- Phase 9 Gap 2 — calibrated judgment (DECISION_INTELLIGENCE.md §1.3) ----
+    // All optional + `.passthrough()` ⇒ legacy member files that omit them still
+    // parse. Bounds tolerate the model returning strings ("75") for numbers.
+    recommendation: z.string().optional(),
+    probability: boundedNumber(0, 100).optional(),
+    referenceClass: z.string().optional(),
+    metaPrediction: z.string().optional(),
+    whatWouldChangeMyMind: stringArrayFromUnknown.optional(),
+    pTrue: boundedNumber(0, 1).optional(),
+    abstain: booleanFromUnknown.optional(),
   })
   .passthrough();
 
@@ -120,6 +130,142 @@ export const conversationSummaryPayloadSchema = z
   .passthrough();
 
 export type ConversationSummaryPayload = z.infer<typeof conversationSummaryPayloadSchema>;
+
+// ---------- Decision Intelligence (Phase 9) ----------
+// Spec: docs/development/DECISION_INTELLIGENCE.md §1.3. House style throughout:
+// `.passthrough()`, tolerant preprocessors, all-optional so a flaky model call
+// degrades to a deterministic fallback rather than throwing.
+
+// Frame pass (Gap 1 §3.1) — classification, runs before round 1.
+export const discussionFramePayloadSchema = z
+  .object({
+    decision: z.string().optional(),
+    alternatives: stringArrayFromUnknown.optional(),
+    criteria: stringArrayFromUnknown.optional(),
+    heldFixed: stringArrayFromUnknown.optional(),
+    domainValidity: z.enum(['kind', 'wicked']).optional(),
+    doorType: z.enum(['one-way', 'two-way']).optional(),
+    horizon: z.string().optional(),
+  })
+  .passthrough();
+
+export type DiscussionFramePayload = z.infer<typeof discussionFramePayloadSchema>;
+
+// Stance clustering (Gap 2 §2.3) — semantic grouping across members.
+const stanceClusterSchema = z
+  .object({
+    label: z.string(),
+    memberNames: stringArrayFromUnknown.optional(),
+    representativeStance: z.string().optional(),
+  })
+  .passthrough();
+
+export const stanceClusteringPayloadSchema = z
+  .object({
+    clusters: z.array(stanceClusterSchema).optional(),
+    dissenters: stringArrayFromUnknown.optional(),
+  })
+  .passthrough();
+
+export type StanceClusteringPayload = z.infer<typeof stanceClusteringPayloadSchema>;
+
+// Pre-mortem / red-team (Gap 1 §3.2) — cross-agent, grounded.
+const failureModeSchema = z
+  .object({
+    mode: z.string().optional(),
+    mitigation: z.string().optional(),
+    earlyWarningSignpost: z.string().optional(),
+  })
+  .passthrough();
+
+const keyAssumptionSchema = z
+  .object({
+    assumption: z.string().optional(),
+    status: z.enum(['solid', 'caveated', 'unsupported']).optional(),
+  })
+  .passthrough();
+
+export const preMortemPayloadSchema = z
+  .object({
+    failureModes: z.array(failureModeSchema).optional(),
+    keyAssumptions: z.array(keyAssumptionSchema).optional(),
+    strongestCounterCase: z.string().optional(),
+  })
+  .passthrough();
+
+export type PreMortemPayload = z.infer<typeof preMortemPayloadSchema>;
+
+// Board Verdict (Gap 1 §3.4) — the headline artifact.
+const verdictAlternativeSchema = z
+  .object({ label: z.string().optional(), whatMustBeTrue: z.string().optional() })
+  .passthrough();
+
+const verdictDissentSchema = z
+  .object({
+    memberName: z.string().optional(),
+    position: z.string().optional(),
+    grounds: z.string().optional(),
+    survivedCrossExam: booleanFromUnknown.optional(),
+  })
+  .passthrough();
+
+export const boardVerdictPayloadSchema = z
+  .object({
+    frameEcho: z
+      .object({
+        decision: z.string().optional(),
+        doorType: z.enum(['one-way', 'two-way']).optional(),
+        domainValidity: z.enum(['kind', 'wicked']).optional(),
+      })
+      .passthrough()
+      .optional(),
+    recommendation: z.string().optional(),
+    rationale: z.string().optional(),
+    alternatives: z.array(verdictAlternativeSchema).optional(),
+    evaluation: z
+      .object({
+        criteria: z
+          .array(z.object({ name: z.string().optional(), weight: numberFromUnknown.optional() }).passthrough())
+          .optional(),
+        matrix: z.array(z.array(numberFromUnknown)).optional(),
+        weightedTotals: z.record(z.string(), numberFromUnknown).optional(),
+        weightSensitivityNote: z.string().optional(),
+      })
+      .passthrough()
+      .optional(),
+    confidence: z
+      .object({
+        panelProbability: boundedNumber(0, 100).optional(),
+        verbalBand: z.string().optional(),
+        dispersion: numberFromUnknown.optional(),
+        basis: z.string().optional(),
+      })
+      .passthrough()
+      .optional(),
+    dissent: z.array(verdictDissentSchema).optional(),
+    premortem: z.object({ failureModes: z.array(failureModeSchema).optional() }).passthrough().optional(),
+    scenarios: z
+      .array(z.object({ name: z.string().optional(), robustRecommendation: booleanFromUnknown.optional() }).passthrough())
+      .optional(),
+    whatWouldChangeThis: stringArrayFromUnknown.optional(),
+    verifiedClaims: stringArrayFromUnknown.optional(),
+    unverifiedClaims: stringArrayFromUnknown.optional(),
+    commitment: z
+      .object({ owner: z.string().optional(), triggers: stringArrayFromUnknown.optional() })
+      .passthrough()
+      .optional(),
+    weakestLink: z
+      .object({
+        element: z.enum(['frame', 'alternatives', 'information', 'values', 'reasoning', 'commitment']).optional(),
+        note: z.string().optional(),
+      })
+      .passthrough()
+      .optional(),
+    decisionQualitySelfRating: boundedNumber(0, 100).optional(),
+  })
+  .passthrough();
+
+export type BoardVerdictPayload = z.infer<typeof boardVerdictPayloadSchema>;
 
 // ---------- action item extraction (Phase 4) ----------
 

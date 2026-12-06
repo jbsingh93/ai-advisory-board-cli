@@ -1,0 +1,475 @@
+{
+  "query": "abs:\"scenario planning\" OR abs:\"systems thinking\" OR abs:\"causal loop\"",
+  "count": 25,
+  "results": [
+    {
+      "id": "http://arxiv.org/abs/2503.05857v1",
+      "title": "SYMBIOSIS: Systems Thinking and Machine Intelligence for Better Outcomes in Society",
+      "authors": [
+        "Sameer Sethi",
+        "Donald Martin",
+        "Emmanuel Klu"
+      ],
+      "published": "2025-03-07T17:07:26Z",
+      "updated": "2025-03-07T17:07:26Z",
+      "summary": "This paper presents SYMBIOSIS, an AI-powered framework and platform designed to make Systems Thinking accessible for addressing societal challenges and unlock paths for leveraging systems thinking frameworks to improve AI systems. The platform establishes a centralized, open-source repository of systems thinking/system dynamics models categorized by Sustainable Development Goals (SDGs) and societal topics using topic modeling and classification techniques. Systems Thinking resources, though critical for articulating causal theories in complex problem spaces, are often locked behind specialized tools and intricate notations, creating high barriers to entry. To address this, we developed a generative co-pilot that translates complex systems representations - such as causal loop and stock-flow diagrams - into natural language (and vice-versa), allowing users to explore and build models without extensive technical training. Rooted in community-based system dynamics (CBSD) and informed by community-driven insights on societal context, we aim to bridge the problem understanding chasm. This gap, driven by epistemic uncertainty, often limits ML developers who lack the community-specific knowledge essential for problem understanding and formulation, often leading to ill informed causal assumptions, reduced intervention effectiveness and harmful biases. Recent research identifies causal and abductive reasoning as crucial frontiers for AI, and Systems Thinking provides a naturally compatible framework for both. By making Systems Thinking frameworks more accessible and user-friendly, SYMBIOSIS aims to serve as a foundational step to unlock future research into responsible and society-centered AI. Our work underscores the need for ongoing research into AI's capacity to understand essential characteristics of complex adaptive systems paving the way for more socially attuned, effective AI systems.",
+      "primary_category": "cs.CY",
+      "categories": [
+        "cs.CY",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2503.05857v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/1904.12051v3",
+      "title": "A Multicriteria Decision Making Approach to Study the Barriers to the Adoption of Autonomous Vehicles",
+      "authors": [
+        "Alok Raj",
+        "J Ajith Kumar",
+        "Prateek Bansal"
+      ],
+      "published": "2019-04-26T21:10:50Z",
+      "updated": "2019-12-27T18:36:04Z",
+      "summary": "The automation technology is emerging, but the adoption rate of autonomous vehicles (AV) will largely depend upon how policymakers and the government address various challenges such as public acceptance and infrastructure development. This study proposes a five-step method to understand these barriers to AV adoption. First, based on a literature review followed by discussions with experts, ten barriers are identified. Second, the opinions of eighteen experts from industry and academia regarding inter-relations between these barriers are recorded. Third, a multicriteria decision making (MCDM) technique, the grey-based Decision-making Trial and Evaluation Laboratory (Grey-DEMATEL), is applied to characterize the structure of relationships between the barriers. Fourth, robustness of the results is tested using sensitivity analysis. Fifth, the key results are depicted in a causal loop diagram (CLD), a systems thinking approach, to comprehend cause-and-effect relationships between the barriers. The results indicate that the lack of customer acceptance (LCA) is the most prominent barrier, the one which should be addressed at the highest priority. The CLD suggests that LCA can be rather mitigated by addressing two other prominent, yet more tangible, barriers -- lack of industry standards and the absence of regulations and certifications. The study's overarching contribution thus lies in bringing to fore multiple barriers to AV adoption and their potential influences on each other. Moreover, the insights from this study can help associations related to AVs prioritize their endeavors to expedite AV adoption. From the methodological perspective, this is the first study in transportation literature that integrates Grey-DEMATEL with systems thinking.",
+      "primary_category": "econ.GN",
+      "categories": [
+        "econ.GN"
+      ],
+      "pdf": "https://arxiv.org/pdf/1904.12051v3",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2310.11524v1",
+      "title": "Toward an Ontology for Third Generation Systems Thinking",
+      "authors": [
+        "Anatoly Levenchuk"
+      ],
+      "published": "2023-10-17T18:46:11Z",
+      "updated": "2023-10-17T18:46:11Z",
+      "summary": "Systems thinking is a way of making sense about the world in terms of multilevel, nested, interacting systems, their environment, and the boundaries between the systems and the environment. In this paper we discuss the evolution of systems thinking and discuss what is needed for an ontology of the current generation of systems thinking.",
+      "primary_category": "cs.SE",
+      "categories": [
+        "cs.SE"
+      ],
+      "pdf": "https://arxiv.org/pdf/2310.11524v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2606.20476v1",
+      "title": "Impossibility of superluminal signalling rules out causal loops in conical spacetimes",
+      "authors": [
+        "Maarten Grothus",
+        "V. Vilasini"
+      ],
+      "published": "2026-06-18T16:55:05Z",
+      "updated": "2026-06-18T16:55:05Z",
+      "summary": "In PRL 129, 110401 it was shown that it is theoretically possible to have operationally detectable causal loops without violating the principle of no superluminal signalling (NSS) in (1+1)-Minkowski spacetime. Whether or not such causal loops are also possible in $d > 1$ spatial dimensions, has remained a key open question. We resolve this question by showing that in a wide class of \"conical\" spacetimes, including Minkowski with d > 1, NSS does rule out all operationally detectable causal loops, in classical, quantum and post-quantum theories. This establishes that the relationship between the relativistic principles of NSS and no causal loops depends inherently on the geometry of spacetime.",
+      "primary_category": "gr-qc",
+      "categories": [
+        "gr-qc",
+        "quant-ph"
+      ],
+      "pdf": "https://arxiv.org/pdf/2606.20476v1",
+      "comment": "4+5 pages, 2 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/quant-ph/9810031v1",
+      "title": "Superluminal Signals: Causal Loop Paradoxes Revisited",
+      "authors": [
+        "J. C. Garrison",
+        "M. W. Mitchell",
+        "R. Y. Chiao",
+        "E. L. Bolda"
+      ],
+      "published": "1998-10-12T20:38:41Z",
+      "updated": "1998-10-12T20:38:41Z",
+      "summary": "Recent results demonstrating superluminal group velocities and tachyonic dispersion relations reopen the question of superluminal signals and causal loop paradoxes. The sense in which superluminal signals are permitted is explained in terms of pulse reshaping, and the self-consistent behavior which prevents causal loop paradoxes is illustrated by an explicit example.",
+      "primary_category": "quant-ph",
+      "categories": [
+        "quant-ph"
+      ],
+      "pdf": "https://arxiv.org/pdf/quant-ph/9810031v1",
+      "comment": "6 pages, 3 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2001.05734v1",
+      "title": "A Systems Thinking for Cybersecurity Modeling",
+      "authors": [
+        "Dingyu Yan"
+      ],
+      "published": "2020-01-16T10:44:43Z",
+      "updated": "2020-01-16T10:44:43Z",
+      "summary": "Solving cybersecurity issues requires a holistic understanding of components, factors, structures and their interactions in cyberspace, but conventional modeling approaches view the field of cybersecurity by their boundaries so that we are still not clear to cybersecurity and its changes. In this paper, we attempt to discuss the application of systems thinking approaches to cybersecurity modeling. This paper reviews the systems thinking approaches and provides the systems theories and methods for tackling cybersecurity challenges, regarding relevant fields, associated impact factors and their interactions. Moreover, an illustrative example of systems thinking frameworks for cybersecurity modeling is developed to help broaden the mind in methodology, theory, technology and practice. This article concludes that systems thinking can be considered as one of the powerful tools of cybersecurity modeling to find, characterize, understand, evaluate and predict cybersecurity.",
+      "primary_category": "cs.CR",
+      "categories": [
+        "cs.CR"
+      ],
+      "pdf": "https://arxiv.org/pdf/2001.05734v1",
+      "comment": "10 pages, 7 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2404.16632v1",
+      "title": "Introducing Systems Thinking as a Framework for Teaching and Assessing Threat Modeling Competency",
+      "authors": [
+        "Siddhant S. Joshi",
+        "Preeti Mukherjee",
+        "Kirsten A. Davis",
+        "James C. Davis"
+      ],
+      "published": "2024-04-25T14:21:15Z",
+      "updated": "2024-04-25T14:21:15Z",
+      "summary": "Computing systems face diverse and substantial cybersecurity threats. To mitigate these cybersecurity threats, software engineers need to be competent in the skill of threat modeling. In industry and academia, there are many frameworks for teaching threat modeling, but our analysis of these frameworks suggests that (1) these approaches tend to be focused on component-level analysis rather than educating students to reason holistically about a system's cybersecurity, and (2) there is no rubric for assessing a student's threat modeling competency. To address these concerns, we propose using systems thinking in conjunction with popular and industry-standard threat modeling frameworks like STRIDE for teaching and assessing threat modeling competency. Prior studies suggest a holistic approach, like systems thinking, can help understand and mitigate cybersecurity threats. Thus, we developed and piloted two novel rubrics - one for assessing STRIDE threat modeling performance and the other for assessing systems thinking performance while conducting STRIDE. To conduct this study, we piloted the two rubrics mentioned above to assess threat model artifacts of students enrolled in an upper-level software engineering course at Purdue University in Fall 2021, Spring 2023, and Fall 2023. Students who had both systems thinking and STRIDE instruction identified and attempted to mitigate component-level as well as systems-level threats. Students with only STRIDE instruction tended to focus on identifying and mitigating component-level threats and discounted system-level threats. We contribute to engineering education by: (1) describing a new rubric for assessing threat modeling based on systems thinking; (2) identifying trends and blindspots in students' threat modeling approach; and (3) envisioning the benefits of integrating systems thinking in threat modeling teaching and assessment.",
+      "primary_category": "cs.CR",
+      "categories": [
+        "cs.CR",
+        "cs.SE"
+      ],
+      "pdf": "https://arxiv.org/pdf/2404.16632v1",
+      "comment": "Presented at the Annual Conference of the American Society for Engineering Education (ASEE'24) 2024"
+    },
+    {
+      "id": "http://arxiv.org/abs/0810.5583v1",
+      "title": "Scenario Planning and Nanotechnological Futures",
+      "authors": [
+        "Darryl Farber",
+        "Akhlesh Lakhtakia"
+      ],
+      "published": "2008-10-30T21:53:17Z",
+      "updated": "2008-10-30T21:53:17Z",
+      "summary": "Scenario planning may assist us in harnessing the benefits of nanotechnology and managing the associated risks for the good of the society. Scenario planning is a way to describe the present state of the world and develop several hypotheses about the future of the world, thereby enabling discussions about how the world ought to be. Scenario planning thus is not only a tool for learning and foresight, but also for leadership. Informed decision-making by experts and political leaders becomes possible, while simultaneously allaying public's perception of the risks of new and emerging technologies such as nanotechnology. Two scenarios of the societal impact of nanotechnology are the mixed-signals scenario and the confluence scenario. Technoscientists have major roles to play in both scenarios.",
+      "primary_category": "physics.soc-ph",
+      "categories": [
+        "physics.soc-ph"
+      ],
+      "pdf": "https://arxiv.org/pdf/0810.5583v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2310.18927v13",
+      "title": "The physical basis of teleological evolutions",
+      "authors": [
+        "Giuseppe Castagnoli"
+      ],
+      "published": "2023-10-29T07:38:24Z",
+      "updated": "2025-03-17T07:57:12Z",
+      "summary": "We show that the sheer existence of a quantum computational speedup logically implies the mutually exclusive or of well-defined causal loops. In each of them, it is as if the problem-solver knew in advance one of the possible halves of the information about the solution she will produce and measure in the future and could use this knowledge to produce the solution with fewer computation steps. Involving only the measurements of commuting observables, quantum algorithms are submitted to the same (classical) logic and should therefore host the quantum superposition of the causal loops in question. However, their ordinary quantum description does not and, being causal in character, cannot describe causal loops. It must therefore be incomplete and is in fact completed by time-symmetrizing it. This leaves the unitary part of the ordinary quantum description of the quantum algorithm mathematically unaltered but changes the behavior of causality along it. The single causal process of the ordinary quantum superposition is replaced by the quantum superposition of the causal loops in question. In their completed quantum description, quantum algorithms respond to the pre-scientific notion of teleological evolution, that is, an evolution toward a goal (the solution) with an attractor in the goal it will produce in the future (the solution again). Once applied to the evolutions of the living, this notion was dismissed with the advent of modern science for the alleged absence of a physical basis. We show that, under a quantum cosmological interpretation of the Anthropic Principle, the same quantum superposition of causal loops underlying the teleological character of quantum algorithms becomes the missing physical basis of the teleological character of natural evolutions.",
+      "primary_category": "physics.gen-ph",
+      "categories": [
+        "physics.gen-ph"
+      ],
+      "pdf": "https://arxiv.org/pdf/2310.18927v13",
+      "comment": "Showed that retrocausality is generated by suitable unitary interplays between quantum superositions and interferences, is thus implicit in quantum mechanics. Submitted to Found. Phys"
+    },
+    {
+      "id": "http://arxiv.org/abs/2402.11400v1",
+      "title": "From Text to Map: A System Dynamics Bot for Constructing Causal Loop Diagrams",
+      "authors": [
+        "Niyousha Hosseinichimeh",
+        "Aritra Majumdar",
+        "Ross Williams",
+        "Navid Ghaffarzadegan"
+      ],
+      "published": "2024-02-17T22:54:25Z",
+      "updated": "2024-02-17T22:54:25Z",
+      "summary": "We introduce and test the System Dynamics Bot, a computer program leveraging a large language model to automate the creation of causal loop diagrams from textual data. To evaluate its performance, we ensembled two distinct databases. The first dataset includes 20 causal loop diagrams and associated texts sourced from the system dynamics literature. The second dataset comprises responses from 30 participants to a vignette, along with causal loop diagrams coded by three system dynamics modelers. The bot uses textual data and successfully identifies approximately sixty percent of the links between variables and feedback loops in both datasets. This paper outlines our approach, provides examples, and presents evaluation results. We discuss encountered challenges and implemented solutions in developing the System Dynamics Bot. The bot can facilitate extracting mental models from textual data and improve model building processes. Moreover, the two datasets can serve as a testbed for similar programs.",
+      "primary_category": "cs.HC",
+      "categories": [
+        "cs.HC"
+      ],
+      "pdf": "https://arxiv.org/pdf/2402.11400v1",
+      "comment": "23 pages, 4 figures, 3 tables"
+    },
+    {
+      "id": "http://arxiv.org/abs/1305.7059v2",
+      "title": "QED Representation for the Net of Causal Loops",
+      "authors": [
+        "Fabio Ciolli",
+        "Giuseppe Ruzzi",
+        "Ezio Vasselli"
+      ],
+      "published": "2013-05-30T10:56:36Z",
+      "updated": "2013-07-05T10:51:01Z",
+      "summary": "The present work tackles the existence of local gauge symmetries in the setting of Algebraic Quantum Field Theory (AQFT). The net of causal loops, previously introduced by the authors, is a model independent construction of a covariant net of local C*-algebras on any 4-dimensional globally hyperbolic spacetime, aimed to capture some structural properties of any reasonable quantum gauge theory. In fact, representations of this net can be described by causal and covariant connection systems, and the local gauge transformations arise as maps between equivalent connection systems. The present paper completes these abstract results, realizing QED as a representation of the net of causal loops in Minkowski spacetime. More precisely, we map the quantum electromagnetic field F\u03bc\u03bd, not free in general, into a representation of the net of causal loops and show that the corresponding connection system and local gauge transformations find a counterpart in terms of F\u03bc\u03bd.",
+      "primary_category": "math-ph",
+      "categories": [
+        "math-ph",
+        "hep-th",
+        "math.OA"
+      ],
+      "pdf": "https://arxiv.org/pdf/1305.7059v2",
+      "comment": "Some changes about notation"
+    },
+    {
+      "id": "http://arxiv.org/abs/2206.12887v2",
+      "title": "Impossibility of superluminal signalling in Minkowski space-time does not rule out causal loops",
+      "authors": [
+        "V. Vilasini",
+        "Roger Colbeck"
+      ],
+      "published": "2022-06-26T14:15:56Z",
+      "updated": "2022-09-07T18:16:54Z",
+      "summary": "Causality is fundamental to science, but it appears in several different forms. One is relativistic causality, which is tied to a space-time structure and forbids signalling outside the future. A second is an operational notion of causation that considers the flow of information between physical systems and interventions on them. In [Vilasini and Colbeck, Phys. Rev. A. 106, 032204 (2022)], we propose a framework for characterising when a causal model can coexist with relativistic principles such as no superluminal signalling, while allowing for cyclic and non-classical causal influences and the possibility of causation without signalling. In a theory without superluminal causation, both superluminal signalling and causal loops are not possible in Minkowski space-time. Here we demonstrate that if we only forbid superluminal signalling, superluminal causation remains possible and show the mathematical possibility of causal loops that can be embedded in a Minkowski space-time without leading to superluminal signalling. The existence of such loops in the given space-time could in principle be operationally verified using interventions. This establishes that the physical principle of no superluminal signalling is not by itself sufficient to rule out causal loops between Minkowski space-time events. Interestingly, the conditions required to rule out causal loops in a space-time depend on the dimension. Whether such loops are possible in three spatial dimensions remains an important open question.",
+      "primary_category": "quant-ph",
+      "categories": [
+        "quant-ph",
+        "gr-qc",
+        "math.ST"
+      ],
+      "pdf": "https://arxiv.org/pdf/2206.12887v2",
+      "comment": "4+4 pages. This work is based on the framework of arXiv:2109.12128, which is an update of the relevant parts of VV's PhD thesis arXiv:2102.02393"
+    },
+    {
+      "id": "http://arxiv.org/abs/2412.16641v6",
+      "title": "A Systems Thinking Approach to Algorithmic Fairness",
+      "authors": [
+        "Chris Lam"
+      ],
+      "published": "2024-12-21T14:21:33Z",
+      "updated": "2026-04-23T14:11:26Z",
+      "summary": "Systems thinking provides us with a way to model the algorithmic fairness problem by allowing us to encode prior knowledge and assumptions about where we believe bias might exist in the data generating process. We can then encode these beliefs as a series of causal graphs, enabling us to link AI/ML systems to politics and the law. This allows us to combine techniques from machine learning, causal inference, and system dynamics in order to capture different emergent aspects of the fairness problem. We can use systems thinking to help policymakers on both sides of the political aisle to understand the complex trade-offs that exist from different types of fairness policies, providing a sociotechnical foundation for designing AI policy that is aligned to their political agendas and with society's shared democratic values.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CY"
+      ],
+      "pdf": "https://arxiv.org/pdf/2412.16641v6",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2311.18465v2",
+      "title": "The standard no-signalling constraints in Bell scenarios are neither sufficient nor necessary for preventing superluminal signalling with general interventions",
+      "authors": [
+        "V. Vilasini",
+        "Roger Colbeck"
+      ],
+      "published": "2023-11-30T11:17:49Z",
+      "updated": "2025-01-24T15:56:05Z",
+      "summary": "Non-classical correlations resulting from entangled quantum systems have sparked debates about the compatibility of quantum theory and relativity, and about the right way to think about causation. Key to a causal theory is that superluminal signalling is forbidden, which holds in quantum theory. In Bell scenarios, relativistic causality principles like no superluminal signalling are often assumed to follow from the standard no-signalling constraints on correlations. We explore the connections between a range of relativistic principles, including no superluminal signalling and no causal loops, and constraints on correlations that can arise with arbitrary interventions, within multi-party Bell scenarios. This includes standard no-signalling conditions and proposed relaxations allowing phenomena like jamming, where it was suggested that superluminal signalling and causal loops remain impossible. Using our recent framework combining relativistic principles with causal modelling, we show that any theory (classical or non-classical) allowing jamming must rely on causal fine-tuning and superluminal causal influences. Additionally, we show that jamming theories can lead to superluminal signalling in certain situations, highlighting limitations for their physicality. However, we identify cases where jamming correlations avoid superluminal signalling under general interventions, demonstrating that standard no-signalling constraints are not necessary for this purpose. We also show that these constraints are insufficient to rule out superluminal signalling and are neither necessary nor sufficient for ensuring no causal loops under general interventions. Finally, we derive necessary and sufficient conditions for ruling out superluminal signalling and operationally detectable causal loops, solidifying our understanding of relativistic causality principles in information processing tasks in space-time.",
+      "primary_category": "quant-ph",
+      "categories": [
+        "quant-ph"
+      ],
+      "pdf": "https://arxiv.org/pdf/2311.18465v2",
+      "comment": "25+14 pages. Version 2 includes a new result about space-time configurations for jamming in more than 2 spatial dimensions, an improved introduction and a title update. This paper contains improved versions of some (previously unpublished) results from V. Vilasini's PhD thesis arXiv:2102.02393"
+    },
+    {
+      "id": "http://arxiv.org/abs/2410.21287v1",
+      "title": "A Systematic Assessment of OpenAI o1-Preview for Higher Order Thinking in Education",
+      "authors": [
+        "Ehsan Latif",
+        "Yifan Zhou",
+        "Shuchen Guo",
+        "Yizhu Gao",
+        "Lehong Shi",
+        "Matthew Nayaaba",
+        "Gyeonggeon Lee",
+        "Liang Zhang",
+        "Arne Bewersdorff",
+        "Luyang Fang",
+        "Xiantong Yang",
+        "Huaqin Zhao",
+        "Hanqi Jiang",
+        "Haoran Lu",
+        "Jiaxi Li",
+        "Jichao Yu",
+        "Weihang You",
+        "Zhengliang Liu",
+        "Vincent Shung Liu",
+        "Hui Wang",
+        "Zihao Wu",
+        "Jin Lu",
+        "Fei Dou",
+        "Ping Ma",
+        "Ninghao Liu",
+        "Tianming Liu",
+        "Xiaoming Zhai"
+      ],
+      "published": "2024-10-11T20:30:16Z",
+      "updated": "2024-10-11T20:30:16Z",
+      "summary": "As artificial intelligence (AI) continues to advance, it demonstrates capabilities comparable to human intelligence, with significant potential to transform education and workforce development. This study evaluates OpenAI o1-preview's ability to perform higher-order cognitive tasks across 14 dimensions, including critical thinking, systems thinking, computational thinking, design thinking, metacognition, data literacy, creative thinking, abstract reasoning, quantitative reasoning, logical reasoning, analogical reasoning, and scientific reasoning. We used validated instruments like the Ennis-Weir Critical Thinking Essay Test and the Biological Systems Thinking Test to compare the o1-preview's performance with human performance systematically. Our findings reveal that o1-preview outperforms humans in most categories, achieving 150% better results in systems thinking, computational thinking, data literacy, creative thinking, scientific reasoning, and abstract reasoning. However, compared to humans, it underperforms by around 25% in logical reasoning, critical thinking, and quantitative reasoning. In analogical reasoning, both o1-preview and humans achieved perfect scores. Despite these strengths, the o1-preview shows limitations in abstract reasoning, where human psychology students outperform it, highlighting the continued importance of human oversight in tasks requiring high-level abstraction. These results have significant educational implications, suggesting a shift toward developing human skills that complement AI, such as creativity, abstract reasoning, and critical thinking. This study emphasizes the transformative potential of AI in education and calls for a recalibration of educational goals, teaching methods, and curricula to align with an AI-driven world.",
+      "primary_category": "cs.CY",
+      "categories": [
+        "cs.CY",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2410.21287v1",
+      "comment": "An assessment of OpenAI o1-Preview for Higher Order Thinking in Education"
+    },
+    {
+      "id": "http://arxiv.org/abs/2506.12825v1",
+      "title": "Rethinking Optimization: A Systems-Based Approach to Social Externalities",
+      "authors": [
+        "Pegah Nokhiz",
+        "Aravinda Kanchana Ruwanpathirana",
+        "Helen Nissenbaum"
+      ],
+      "published": "2025-06-15T12:14:10Z",
+      "updated": "2025-06-15T12:14:10Z",
+      "summary": "Optimization is widely used for decision making across various domains, valued for its ability to improve efficiency. However, poor implementation practices can lead to unintended consequences, particularly in socioeconomic contexts where externalities (costs or benefits to third parties outside the optimization process) are significant. To propose solutions, it is crucial to first characterize involved stakeholders, their goals, and the types of subpar practices causing unforeseen outcomes. This task is complex because affected stakeholders often fall outside the direct focus of optimization processes. Also, incorporating these externalities into optimization requires going beyond traditional economic frameworks, which often focus on describing externalities but fail to address their normative implications or interconnected nature, and feedback loops. This paper suggests a framework that combines systems thinking with the economic concept of externalities to tackle these challenges. This approach aims to characterize what went wrong, who was affected, and how (or where) to include them in the optimization process. Economic externalities, along with their established quantification methods, assist in identifying \"who was affected and how\" through stakeholder characterization. Meanwhile, systems thinking (an analytical approach to comprehending relationships in complex systems) provides a holistic, normative perspective. Systems thinking contributes to an understanding of interconnections among externalities, feedback loops, and determining \"when\" to incorporate them in the optimization. Together, these approaches create a comprehensive framework for addressing optimization's unintended consequences, balancing descriptive accuracy with normative objectives. Using this, we examine three common types of subpar practices: ignorance, error, and prioritization of short-term goals.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CY"
+      ],
+      "pdf": "https://arxiv.org/pdf/2506.12825v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2507.19072v2",
+      "title": "Exploring post-neoliberal futures for managing commercial heating and cooling through speculative praxis",
+      "authors": [
+        "Oliver Bates",
+        "Christian Remy",
+        "Kieran Cutting",
+        "Adam Tyler",
+        "Adrian Friday"
+      ],
+      "published": "2025-07-25T08:45:42Z",
+      "updated": "2025-08-06T09:25:15Z",
+      "summary": "What could designing for carbon reduction of heating and cooling in commercial settings look like in the near future? How can we challenge dominant mindsets and paradigms of efficiency and behaviour change? How can we help build worlds through our practice that can become future realities? This paper introduces the fictional consultancy ANCSTRL.LAB to explore opportunities for making space in research projects that can encourage more systems-oriented interventions. We present a design fiction that asks `what if energy management and reduction practice embraced systems thinking?'. Our design fiction explores how future energy consultancies could utilise systems thinking, and (more than) human centred design to re-imagine energy management practice and change systems in ways that are currently unfathomable. We finish by discussing how LIMITS research can utilise design fiction and speculative praxis to help build new material realities where more holistic perspectives, the leveraging of systems change, and the imagining of post-neoliberal futures is the norm.",
+      "primary_category": "cs.HC",
+      "categories": [
+        "cs.HC"
+      ],
+      "pdf": "https://arxiv.org/pdf/2507.19072v2",
+      "comment": "Post-proceedings paper presented at LIMITS 2024: 10th Workshop on Computing within Limits, 2024-06-19/20, Online"
+    },
+    {
+      "id": "http://arxiv.org/abs/1604.06548v1",
+      "title": "Quantum Systems Engineering: A structured approach to accelerating the development of a quantum technology industry",
+      "authors": [
+        "M. J. Everitt",
+        "Michael J de C Henshaw",
+        "Vincent M Dwyer"
+      ],
+      "published": "2016-04-22T06:40:46Z",
+      "updated": "2016-04-22T06:40:46Z",
+      "summary": "The exciting possibilities in the field of new quantum technologies extend far beyond the well-reported application of quantum computing. Precision timing, gravity sensors and imagers, cryptography, navigation, metrology, energy harvesting and recovery, biomedical sensors and imagers, and real-time optimisers all indicate the potential for quantum technologies to provide the basis of a technological revolution. From the field of Systems Engineering emerges a focused strategy for the development cycle, enabling the existence of hugely complex products. It is through the adoption of systems thinking that the semiconductor industry has achieved massive industrial and economic impact. Quantum technologies rely on delicate, non-local and/or entangled degrees of freedom - leading to great potential, but also posing new challenges to the development of products and industries. We discuss some of the challenges and opportunities regarding the implementation of Systems Engineering and systems thinking into the quantum technologies space.",
+      "primary_category": "quant-ph",
+      "categories": [
+        "quant-ph"
+      ],
+      "pdf": "https://arxiv.org/pdf/1604.06548v1",
+      "comment": "Invited contribution to 18th International Conference on Transparent Optical Networks ICTON 2016 (topic: quantum photonics). Discussion paper (four pages, no figures, perspectives/opinion piece - does not contain new scientific findings)"
+    },
+    {
+      "id": "http://arxiv.org/abs/quant-ph/9906005v2",
+      "title": "Quantum measurement breaks Lorentz symmetry",
+      "authors": [
+        "Ian C. Percival"
+      ],
+      "published": "1999-06-01T14:23:09Z",
+      "updated": "1999-06-02T13:15:47Z",
+      "summary": "Traditionally causes come before effects, but according to modern physics things aren't that simple. Special relativity shows that `before' and `after' are relative, and quantum measurement is even more subtle. Since the nonlocality of Bell's theorem, it has been known that quantum measurement has an uneasy relation with special relativity, described by Shimony as `peaceful coexistence'. Hardy's theorem says that quantum measurement requires a preferred Lorentz frame. The original proofs of the theorem depended on there being no backward causality, even at the quantum level. In quant-ph/9803044 this condition was removed. It was only required that systems with classical inputs and outputs had no causal loops. Here the conditions are weakened further: there should be no forbidden causal loops as defined in the text. The theory depends on a transfer function analysis, which is introduced in detail before application to specific systems.",
+      "primary_category": "quant-ph",
+      "categories": [
+        "quant-ph",
+        "gr-qc"
+      ],
+      "pdf": "https://arxiv.org/pdf/quant-ph/9906005v2",
+      "comment": "48 pages, 18 figures, mostly at the end. LaTeX"
+    },
+    {
+      "id": "http://arxiv.org/abs/1701.08641v3",
+      "title": "Dark Energy and Consciousness",
+      "authors": [
+        "Daegene Song"
+      ],
+      "published": "2017-01-22T03:08:49Z",
+      "updated": "2018-07-16T13:57:28Z",
+      "summary": "One of the most important concepts in logic and the foundations of mathematics may be useful in providing an explanation for the cosmological constant problem. A connection between self-reference and consciousness has been previously discussed due to their similar nature of making a reference to itself. Vacuum observation has the property of self-reference and consciousness in the sense that the observer is observing one's own reference frame of energy. In this paper, the cyclical loop model of self-reference is applied to the vacuum observation, such that the discrepancy between the energy density resulting from the first part of the causal loop (i.e., the classical irreversible computation of the observer's reference frame) and the other part of the causal loop (i.e., nondeterministic quantum evolution) corresponds to 10^(123). This effectively provides a consistent explanation of the difference between the observed and the theoretical values of the vacuum energy, namely, the cosmological constant problem.",
+      "primary_category": "physics.gen-ph",
+      "categories": [
+        "physics.gen-ph"
+      ],
+      "pdf": "https://arxiv.org/pdf/1701.08641v3",
+      "comment": "5 pages, 5 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/quant-ph/9906113v2",
+      "title": "Quantum superluminal communication does not result in the causal loop",
+      "authors": [
+        "Gao Shan"
+      ],
+      "published": "1999-06-29T07:41:58Z",
+      "updated": "1999-07-08T00:50:37Z",
+      "summary": "We show that the quantum superluminal communication based on the quantum nonlocal influence, if exists, will not result in the causal loop, this conclusion is essentially determined by the peculiarity of the quantum nonlocal influence itself, according to which there must exist a preferred Lorentz frame for consistently describing the quantum nonlocal process.",
+      "primary_category": "quant-ph",
+      "categories": [
+        "quant-ph"
+      ],
+      "pdf": "https://arxiv.org/pdf/quant-ph/9906113v2",
+      "comment": "2 pages, no figures, please refer to physics/9907001, physics/9907002 and physics/9907005"
+    },
+    {
+      "id": "http://arxiv.org/abs/2005.14545v1",
+      "title": "Seamlessly Integrating Loops That Matter into Model Development and Analysis",
+      "authors": [
+        "William Schoenberg",
+        "Robert Eberlein"
+      ],
+      "published": "2020-05-27T22:25:50Z",
+      "updated": "2020-05-27T22:25:50Z",
+      "summary": "Understanding why models behave the way they do is critical to learning from them, and to conveying the insights they offer to a broad audience. The Loops that Matter methodology automatically shows which loops are dominating behavior at each point in time and generates simplified causal loop diagrams from a user adjustable set of important loops. This paper describes the challenges of implementing these tools into a fully functioning model development environment along with the solutions developed. The promise of the tools has, if anything, been amplified by the results of this implementation, and we give several examples of using the tools. For pedagogical models Loops that Matter can ease communication while speeding and deepening learning. For complex models the tools allow the extraction of realistic explanations of behavior in the form of animated simplified causal loop diagrams. For models with discrete and discontinuous elements, the bigger feedback picture is still easily discoverable. While there will doubtless be refinements and enhancement to the delivered tools, they represent a large step forward in our ability to understand models from conceptualization through delivery.",
+      "primary_category": "cs.SE",
+      "categories": [
+        "cs.SE",
+        "math.DS"
+      ],
+      "pdf": "https://arxiv.org/pdf/2005.14545v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/1212.5233v3",
+      "title": "Causal loop in the theory of relative locality",
+      "authors": [
+        "Lin-Qing Chen"
+      ],
+      "published": "2012-12-20T20:35:56Z",
+      "updated": "2013-12-03T19:55:26Z",
+      "summary": "We find that relative locality, a recently proposed Planck-scale deformation of special relativity, suffers from the existence of causal loops. A simple and general construction of such on-shell loop processes is studied. We then show that even in one of the weakest deformations of the Poincar\u00e9 group in relative locality, causality can be violated.",
+      "primary_category": "gr-qc",
+      "categories": [
+        "gr-qc",
+        "hep-th"
+      ],
+      "pdf": "https://arxiv.org/pdf/1212.5233v3",
+      "comment": "5 pages, 3 figures; v3 matches the published version"
+    },
+    {
+      "id": "http://arxiv.org/abs/2111.13357v4",
+      "title": "The Quantum Eraser Non-Paradox: a comment on arXiv:2111.09347v1",
+      "authors": [
+        "Aur\u00e9lien Drezet"
+      ],
+      "published": "2021-11-26T08:38:24Z",
+      "updated": "2021-12-06T20:33:33Z",
+      "summary": "This is a short reply to arXiv:2112.00436v1 and arXiv:2111.09347v1 by C. Bracken, J.R. Hance, and S. Hossenfelder. I precise some elements concerning i) the methodology of my previous version of the comment [arXiv:2111.13357v3] to arXiv:2111.09347v1, and ii) why the grand father-paradox (causal loop) presented in their article comes from a prejudice concerning retrocausality not from retrocausality or locality themselves.",
+      "primary_category": "quant-ph",
+      "categories": [
+        "quant-ph",
+        "physics.hist-ph"
+      ],
+      "pdf": "https://arxiv.org/pdf/2111.13357v4",
+      "comment": "This is an analysis of the reply arXiv:2112.00436v1 to my comment arXiv:2111.13357v3 on arXiv:2111.09347v1"
+    },
+    {
+      "id": "http://arxiv.org/abs/1305.7289v2",
+      "title": "Twisting loops and global momentum non-conservation in Relative Locality",
+      "authors": [
+        "Andrzej Banburski"
+      ],
+      "published": "2013-05-31T02:52:49Z",
+      "updated": "2013-10-19T18:11:46Z",
+      "summary": "Recent work in Relative Locality has shown that the theory allows for a solution of an on-shell causal loop. We show that the theory contains a different type of a loop in which locally momenta are conserved, but there is no global momentum conservation. Thus a freely propagating particle can decay into two particles, which later recombine to give a particle with momentum and mass different than the original one.",
+      "primary_category": "gr-qc",
+      "categories": [
+        "gr-qc",
+        "hep-th"
+      ],
+      "pdf": "https://arxiv.org/pdf/1305.7289v2",
+      "comment": "6 pages, 2 figures, updated reference, matches version published in PRD"
+    }
+  ]
+}

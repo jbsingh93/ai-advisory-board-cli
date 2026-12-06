@@ -14,7 +14,7 @@
  *   [SPARRING]
  */
 
-import type { AdvisoryBoardMember, BusinessContext, Response } from '../../storage/types.js';
+import type { AdvisoryBoardMember, BusinessContext, DiscussionFrame, Response } from '../../storage/types.js';
 import type { RetrievedWikiPage } from '../knowledge/retrieve.js';
 
 export interface BuildMessageOptions {
@@ -23,6 +23,21 @@ export interface BuildMessageOptions {
   roundNumber: number;
   /** Responses produced earlier in this same round (siblings — same round). */
   previousResponsesInRound?: Response[];
+  /**
+   * Phase 9 Gap 2 — when true, suppress the "Other members in this round so far"
+   * section so this member answers BLIND to peers (anti-anchoring; independent
+   * Round 1). Order/turn numbering still derives from the array length, so the
+   * execution order and turn math are unchanged — only the prompt context is
+   * blinded. See DECISION_INTELLIGENCE.md §2.1.
+   */
+  hidePeersInRound?: boolean;
+  /**
+   * Phase 9 Gap 1 — the decision frame computed before round 1. When present, a
+   * compact "## Decision frame" block (alternatives + criteria, capped) is
+   * injected so members optimize for the real decision, not the surface wording.
+   * See DECISION_INTELLIGENCE.md §3.1.
+   */
+  frame?: DiscussionFrame;
   /** Full prior-round responses across the whole discussion. */
   conversationHistory?: Response[];
   /** Business context from storage to inject. */
@@ -63,6 +78,7 @@ export interface BuildMessageOptions {
 const MAX_BUSINESS_CONTEXT_CHARS = 3500;
 const MAX_BUSINESS_CONTEXT_ITEMS = 12;
 const MAX_HISTORY_RESPONSE_CHARS = 1200;
+const MAX_FRAME_CHARS = 600;
 
 export function buildMemberUserMessage(opts: BuildMessageOptions): string {
   const lines: string[] = [];
@@ -86,6 +102,15 @@ export function buildMemberUserMessage(opts: BuildMessageOptions): string {
   if (opts.followUpQuestion) {
     lines.push('## User follow-up question');
     lines.push(opts.followUpQuestion.trim());
+    lines.push('');
+  }
+
+  // Decision frame (Phase 9 Gap 1) — keeps members anchored to the real
+  // decision + criteria, not the surface phrasing. Compact by design.
+  const frameBlock = renderFrame(opts.frame);
+  if (frameBlock) {
+    lines.push('## Decision frame');
+    lines.push(frameBlock);
     lines.push('');
   }
 
@@ -176,8 +201,9 @@ export function buildMemberUserMessage(opts: BuildMessageOptions): string {
     }
   }
 
-  // Previous responses in this round (siblings)
-  if (opts.previousResponsesInRound && opts.previousResponsesInRound.length > 0) {
+  // Previous responses in this round (siblings). Suppressed when hidePeersInRound
+  // is set (independent Round 1 — the member answers blind to its peers).
+  if (!opts.hidePeersInRound && opts.previousResponsesInRound && opts.previousResponsesInRound.length > 0) {
     lines.push('## Other members in this round so far');
     for (const r of opts.previousResponsesInRound) {
       const truncated = truncate(r.content, MAX_HISTORY_RESPONSE_CHARS);
@@ -194,6 +220,18 @@ export function buildMemberUserMessage(opts: BuildMessageOptions): string {
   );
 
   return lines.join('\n');
+}
+
+function renderFrame(frame?: DiscussionFrame): string {
+  if (!frame) return '';
+  const parts: string[] = [];
+  if (frame.decision && frame.decision.trim()) parts.push(`Decision: ${frame.decision.trim()}`);
+  if (frame.alternatives.length > 0) parts.push(`Options: ${frame.alternatives.join('; ')}`);
+  if (frame.criteria.length > 0) parts.push(`Optimize for: ${frame.criteria.join('; ')}`);
+  // doorType is the load-bearing classifier downstream — always surface it.
+  parts.push(`Reversibility: ${frame.doorType === 'one-way' ? 'one-way door (hard to reverse)' : 'two-way door (reversible)'}`);
+  const full = parts.join('\n');
+  return full.length > MAX_FRAME_CHARS ? `${full.slice(0, MAX_FRAME_CHARS)}…` : full;
 }
 
 function renderBusinessContext(contexts: BusinessContext[]): string {

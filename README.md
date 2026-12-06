@@ -216,6 +216,8 @@ Everything supports `--workspace <id>`, `--json`, `--debug`, `--log-level <lvl>`
   prompts.json                                 user prompt overrides
   discussions/<discussion-id>.json             one file per discussion
   decision-sessions/<id>.json                  decision-coach sessions
+  decisions/<decision-id>.json                 tracked decisions + outcomes (Decision Intelligence)
+  calibration/YYYY-MM-DD.jsonl                 per-day Brier/log calibration ledger
   sparring/<discussion-id>/<session-id>.json   1:1 deep dives
   skill-runs/<action-item-id>/<run-id>.json    skill-generation runs
   token-usage/YYYY-MM-DD.jsonl                 per-day token + cost log

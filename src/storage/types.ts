@@ -61,6 +61,21 @@ export interface ResponseStructuredData {
   questionsForOthers?: string[];
   actionSteps?: string[];
   confidence?: number;
+  // ---- Phase 9 Gap 2 — calibrated judgment signals ----
+  /** The member's single clearest call/stance. */
+  recommendation?: string;
+  /** Calibrated, base-rate-anchored probability 0-100 (50 discouraged as a dodge). */
+  probability?: number;
+  /** The outside-view base rate the member anchored to. */
+  referenceClass?: string;
+  /** What the member predicts the OTHER members will recommend (Surprisingly-Popular). */
+  metaPrediction?: string;
+  /** 1-3 falsifiers the member would update on. */
+  whatWouldChangeMyMind?: string[];
+  /** Member self-eval P(my recommendation is right), 0-1. */
+  pTrue?: number;
+  /** True when the member lacks the info to judge (respected, not penalized). */
+  abstain?: boolean;
 }
 
 export interface OrchestratorState {
@@ -198,6 +213,10 @@ export interface Discussion {
   rounds: ConversationRound[];
   orchestratorState: OrchestratorState;
   summary?: ConversationSummary;
+  /** Phase 9 Gap 1 — the decision frame computed before round 1. */
+  frame?: DiscussionFrame;
+  /** Phase 9 Gap 1 — the Board Verdict synthesized on conclude. */
+  verdict?: BoardVerdict;
   totalTurns: number;
   maxTurns: number;
   pendingUserRequest?: UserInteractionRequest;
@@ -205,6 +224,176 @@ export interface Discussion {
   createdAt: string;
   completedAt?: string;
   archivedAt?: string;
+}
+
+// ============================================================
+// Decision Intelligence (Phase 9 — Gaps 1·2·3)
+// ============================================================
+// Spec: docs/development/DECISION_INTELLIGENCE.md
+// Research basis: docs/research/99-SYNTHESIS.md + 99b-REASONING-MODELS-UPDATE.md
+
+/**
+ * The decision frame computed once before round 1 (Gap 1 §3.1). Catches the #1
+ * Decision-Quality failure (solving the wrong problem) and feeds the stakes-gated
+ * thinking dial (`doorType`) + the wicked-domain confidence discount.
+ */
+export interface DiscussionFrame {
+  /** The decision restated crisply. */
+  decision: string;
+  /** 3-7 real options; false dichotomies flagged. */
+  alternatives: string[];
+  /** What a good answer optimizes for. */
+  criteria: string[];
+  /** Constraints taken as given. */
+  heldFixed: string[];
+  /** Fast-feedback domain? Discount confidence when wicked (Kahneman & Klein). */
+  domainValidity: 'kind' | 'wicked';
+  /** Reversibility (Bezos) — drives stakes + review cadence. */
+  doorType: 'one-way' | 'two-way';
+  horizon?: string;
+  generatedAt: string;
+}
+
+/**
+ * A semantic grouping of members who landed on the same stance (Gap 2 §2.3).
+ * Output of `clusterStances` — semantic entropy across members, not the word
+ * "agree".
+ */
+export interface StanceCluster {
+  label: string;
+  memberNames: string[];
+  representativeStance: string;
+}
+
+/**
+ * The honest, dispersion-based aggregation of a round's member judgments
+ * (Gap 2 §2.3). Replaces the word-counting heuristics. Confidence comes from
+ * consistency/dispersion, never self-report.
+ */
+export interface AggregationResult {
+  /** Pooled, down-shrunk, mildly-extremized panel probability 0-100. */
+  panelProbability: number;
+  /** WEP/ICD-203 verbal band (e.g. "likely", "toss-up"). */
+  verbalBand: string;
+  /** The winning stance label. */
+  winningStance: string;
+  /** Stdev of member probabilities — the spread. */
+  dispersion: number;
+  /** True on the dangerous "confident but split" case (high mean + high dispersion). */
+  lowConfidenceFlag: boolean;
+  clusters: StanceCluster[];
+  /** Members outside the winning cluster. */
+  dissenters: string[];
+  /** Stance elevated by the Surprisingly-Popular algorithm, when computable. */
+  surprisinglyPopularStance?: string;
+  method: 'surprisingly-popular' | 'confidence-weighted';
+  /** How many members contributed a usable probability. */
+  sampleSize: number;
+  generatedAt: string;
+}
+
+/**
+ * Red-team / pre-mortem output (Gap 1 §3.2). Produced by a separate ephemeral
+ * agent (cross-agent, never self-critique).
+ */
+export interface PreMortem {
+  failureModes: Array<{ mode: string; mitigation: string; earlyWarningSignpost: string }>;
+  keyAssumptions: Array<{ assumption: string; status: 'solid' | 'caveated' | 'unsupported' }>;
+  strongestCounterCase: string;
+  generatedAt: string;
+}
+
+/**
+ * The headline artifact (Gap 1 §3.4). Decision-Quality-structured synthesis
+ * with a forced recommendation + dispersion-based confidence.
+ */
+export interface BoardVerdict {
+  frameEcho: { decision: string; doorType: 'one-way' | 'two-way'; domainValidity: 'kind' | 'wicked' };
+  /** The call, one sentence (Rumelt: diagnosis → policy → action). */
+  recommendation: string;
+  rationale: string;
+  /** DQ alternatives with their "what must be true". */
+  alternatives: Array<{ label: string; whatMustBeTrue: string }>;
+  /** Optional SAW table (progressive-disclosure UI). */
+  evaluation?: {
+    criteria: Array<{ name: string; weight: number }>;
+    matrix: number[][];
+    weightedTotals: Record<string, number>;
+    weightSensitivityNote: string;
+  };
+  /** From Gap 2 aggregation, NOT self-report. */
+  confidence: { panelProbability: number; verbalBand: string; dispersion: number; basis: string };
+  /** Preserved verbatim even if outvoted. */
+  dissent: Array<{ memberName: string; position: string; grounds: string; survivedCrossExam: boolean }>;
+  premortem: { failureModes: Array<{ mode: string; mitigation: string; earlyWarningSignpost: string }> };
+  scenarios?: Array<{ name: string; robustRecommendation: boolean }>;
+  /** Falsification signals to watch (feeds Gap 3 signalsToWatch). */
+  whatWouldChangeThis: string[];
+  verifiedClaims?: string[];
+  unverifiedClaims?: string[];
+  commitment: { owner?: string; triggers: string[] };
+  weakestLink: {
+    element: 'frame' | 'alternatives' | 'information' | 'values' | 'reasoning' | 'commitment';
+    note: string;
+  };
+  /** 0-100 PROCESS quality (separate from outcome — anti-resulting). */
+  decisionQualitySelfRating: number;
+  generatedAt: string;
+}
+
+/**
+ * A first-class decision record (Gap 3 §4.1). Closes the loop: advice → an
+ * actual call → a tracked outcome → a calibration score.
+ */
+export interface Decision {
+  id: string;
+  source: { discussionId?: string; decisionSessionId?: string };
+  title: string;
+  /** The actual call the user committed to. */
+  decisionText: string;
+  doorType: 'one-way' | 'two-way';
+  domainValidity: 'kind' | 'wicked';
+  /** Snapshot of the verdict's call. */
+  verdictRecommendation?: string;
+  confidenceAtDecision?: { panelProbability: number; verbalBand: string };
+  /** From verdict.whatWouldChangeThis. */
+  signalsToWatch: string[];
+  status: 'open' | 'acted' | 'resolved';
+  outcome?: 'succeeded' | 'partial' | 'failed' | 'learning';
+  outcomeNotes?: string;
+  /**
+   * 0-100 PROCESS quality, captured at decision time; NEVER overwritten by the
+   * outcome (anti-"resulting", Annie Duke).
+   */
+  decisionQualityRating?: number;
+  /** Computed at resolve. */
+  brierScore?: number;
+  perMemberBrier?: Record<string, number>;
+  /** Door-type drives cadence: one-way → soon; two-way → later. */
+  reviewDueAt?: string;
+  decidedAt?: string;
+  resolvedAt?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/**
+ * One calibration ledger row, appended JSONL on resolve (Gap 3 §4.1 — mirrors
+ * TokenUsageLog plumbing).
+ */
+export interface CalibrationRecord {
+  id: string;
+  decisionId: string;
+  discussionId?: string;
+  panelProbability: number;
+  doorType: 'one-way' | 'two-way';
+  decidedAt: string;
+  resolvedAt: string;
+  outcome: 'succeeded' | 'partial' | 'failed' | 'learning';
+  brier: number;
+  logScore: number;
+  perMember?: Record<string, { probability: number; brier: number }>;
+  createdAt: string;
 }
 
 // ============================================================
@@ -512,6 +701,57 @@ export const DEFAULT_KNOWLEDGE_WIKI_SETTINGS: KnowledgeWikiSettings = {
   indexSizeWarnBytes: 200 * 1024,
 };
 
+/**
+ * Decision Intelligence (Phase 9) — Gaps 1·2·3. Each layer is independently
+ * flag-gated so a partial ship is always safe. Defaults ON per the
+ * "quality > cost" standing priority; `enabled: false` reverts to pre-Phase-9
+ * behavior. Spec: docs/development/DECISION_INTELLIGENCE.md §1.1.
+ */
+export interface DecisionIntelligenceSettings {
+  /** Master flag. */
+  enabled: boolean;
+  // ---- Gap 2 (honest confidence & consensus) ----
+  /** Round-1 members blind to peers (anti-anchoring, C1). */
+  independentRound1: boolean;
+  /** Run the Frame pass before round 1 (Gap 1, but gated here for cohesion). */
+  framePass: boolean;
+  aggregation: 'surprisingly-popular' | 'confidence-weighted';
+  /** Resample members k× for self-consistency (cost — default off). */
+  calibratedMode: boolean;
+  /** k (only used when calibratedMode). */
+  calibratedSamples: number;
+  // ---- Gap 1 (Board Verdict) ----
+  /** Pre-mortem / red-team pass before verdict. */
+  redTeam: boolean;
+  /** Verify load-bearing claims (Tier 2 — default off). */
+  chainOfVerification: boolean;
+  /** Generate the Board Verdict on conclude. */
+  verdict: boolean;
+  verdictModel: ClaudeModelAlias | ClaudeModel;
+  verdictThinkingEffort: 'low' | 'medium' | 'high';
+  // ---- Gap 3 (close the loop) ----
+  /** Promote verdict → open Decision on conclude. */
+  autoCreateDecision: boolean;
+  /** Ingest resolved outcomes back into the wiki as pastLessons. */
+  feedOutcomesToWiki: boolean;
+}
+
+export const DEFAULT_DECISION_INTELLIGENCE_SETTINGS: DecisionIntelligenceSettings = {
+  enabled: true,
+  independentRound1: true,
+  framePass: true,
+  aggregation: 'surprisingly-popular',
+  calibratedMode: false,
+  calibratedSamples: 3,
+  redTeam: true,
+  chainOfVerification: false,
+  verdict: true,
+  verdictModel: 'opus',
+  verdictThinkingEffort: 'high',
+  autoCreateDecision: true,
+  feedOutcomesToWiki: true,
+};
+
 export interface AppSettings {
   boardTitle: string;
   maxMembersPerDiscussion: number;
@@ -535,6 +775,8 @@ export interface AppSettings {
   locale?: string;
   /** Knowledge Wiki (Phase 1.5) — replaces BusinessContext. */
   knowledgeWiki?: KnowledgeWikiSettings;
+  /** Decision Intelligence (Phase 9) — Gaps 1·2·3. */
+  decisionIntelligence?: DecisionIntelligenceSettings;
   /**
    * Active board id (Phase 7). When set, `aab discuss start` convenes this
    * board's roster by default. `undefined` ⇒ "All active members" (the
@@ -560,6 +802,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   budgetSettings: { warningThresholdPercent: 80 },
   locale: 'en',
   knowledgeWiki: { ...DEFAULT_KNOWLEDGE_WIKI_SETTINGS },
+  decisionIntelligence: { ...DEFAULT_DECISION_INTELLIGENCE_SETTINGS },
 };
 
 // ============================================================
@@ -741,6 +984,17 @@ export interface StorageService {
   saveActionItem(item: ActionItem): Promise<void>;
   updateActionItem(item: ActionItem): Promise<void>;
   deleteActionItem(id: string): Promise<void>;
+
+  // Decisions (Phase 9 — one JSON file per decision under decisions/)
+  loadDecisions(): Promise<Decision[]>;
+  loadDecisionById(id: string): Promise<Decision | null>;
+  saveDecision(d: Decision): Promise<void>;
+  updateDecision(d: Decision): Promise<void>;
+  deleteDecision(id: string): Promise<void>;
+
+  // Calibration ledger (Phase 9 — append-only JSONL, per-day file)
+  appendCalibrationRecord(rec: CalibrationRecord): Promise<void>;
+  loadCalibrationRecords(opts?: { since?: string }): Promise<CalibrationRecord[]>;
 
   // Skill runs
   loadSkillRuns(actionItemId: string): Promise<SkillGenerationRun[]>;

@@ -1,0 +1,573 @@
+{
+  "query": "abs:\"role-play\" AND abs:\"multi-agent\" AND abs:\"language model\"",
+  "count": 25,
+  "results": [
+    {
+      "id": "http://arxiv.org/abs/2406.11776v1",
+      "title": "Improving Multi-Agent Debate with Sparse Communication Topology",
+      "authors": [
+        "Yunxuan Li",
+        "Yibing Du",
+        "Jiageng Zhang",
+        "Le Hou",
+        "Peter Grabowski",
+        "Yeqing Li",
+        "Eugene Ie"
+      ],
+      "published": "2024-06-17T17:33:09Z",
+      "updated": "2024-06-17T17:33:09Z",
+      "summary": "Multi-agent debate has proven effective in improving large language models quality for reasoning and factuality tasks. While various role-playing strategies in multi-agent debates have been explored, in terms of the communication among agents, existing approaches adopt a brute force algorithm -- each agent can communicate with all other agents. In this paper, we systematically investigate the effect of communication connectivity in multi-agent systems. Our experiments on GPT and Mistral models reveal that multi-agent debates leveraging sparse communication topology can achieve comparable or superior performance while significantly reducing computational costs. Furthermore, we extend the multi-agent debate framework to multimodal reasoning and alignment labeling tasks, showcasing its broad applicability and effectiveness. Our findings underscore the importance of communication connectivity on enhancing the efficiency and effectiveness of the \"society of minds\" approach.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2406.11776v1",
+      "comment": "13 pages, 9 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2303.17760v2",
+      "title": "CAMEL: Communicative Agents for \"Mind\" Exploration of Large Language Model Society",
+      "authors": [
+        "Guohao Li",
+        "Hasan Abed Al Kader Hammoud",
+        "Hani Itani",
+        "Dmitrii Khizbullin",
+        "Bernard Ghanem"
+      ],
+      "published": "2023-03-31T01:09:00Z",
+      "updated": "2023-11-02T17:34:57Z",
+      "summary": "The rapid advancement of chat-based language models has led to remarkable progress in complex task-solving. However, their success heavily relies on human input to guide the conversation, which can be challenging and time-consuming. This paper explores the potential of building scalable techniques to facilitate autonomous cooperation among communicative agents, and provides insight into their \"cognitive\" processes. To address the challenges of achieving autonomous cooperation, we propose a novel communicative agent framework named role-playing. Our approach involves using inception prompting to guide chat agents toward task completion while maintaining consistency with human intentions. We showcase how role-playing can be used to generate conversational data for studying the behaviors and capabilities of a society of agents, providing a valuable resource for investigating conversational language models. In particular, we conduct comprehensive studies on instruction-following cooperation in multi-agent settings. Our contributions include introducing a novel communicative agent framework, offering a scalable approach for studying the cooperative behaviors and capabilities of multi-agent systems, and open-sourcing our library to support research on communicative agents and beyond: https://github.com/camel-ai/camel.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CY",
+        "cs.LG",
+        "cs.MA"
+      ],
+      "pdf": "https://arxiv.org/pdf/2303.17760v2",
+      "comment": "Accepted at NeurIPS'2023, 77 pages, project website: https://www.camel-ai.org, github repository: https://github.com/camel-ai/camel"
+    },
+    {
+      "id": "http://arxiv.org/abs/2605.17044v1",
+      "title": "PersonaArena: Dynamic Simulation for Evaluating and Enhancing Persona-Level Role-Playing in Large Language Models",
+      "authors": [
+        "Wenlong Shi",
+        "Jianxun Lian",
+        "Mingqi Wu",
+        "Haiming Qin",
+        "Mingyang Zhou",
+        "Xing Xie",
+        "Naipeng Chao",
+        "Hao Liao"
+      ],
+      "published": "2026-05-16T15:23:28Z",
+      "updated": "2026-05-16T15:23:28Z",
+      "summary": "Large language models (LLMs) increasingly serve as interactive social agents, yet their ability to maintain coherent and authentic persona-level role-playing remains limited, particularly in realistic social scenarios. Existing research predominantly focuses on character-level settings and relies on static evaluation formats, failing to capture the complexity of everyday social interactions. In this work, we present PersonaArena, a dynamic simulation framework for evaluating and improving persona-level role-playing in LLMs. PersonaArena leverages a large, filtered corpus of user-generated social content to construct a nuanced persona bank, and elicits multi-turn, context-rich interactions within simulated social environments. Our framework features a multi-agent debating judge for holistic and unbiased assessment. Through extensive experiments, we demonstrate that PersonaArena enables rigorous evaluation and enhancement of LLMs' role-playing capabilities, advancing the development of more authentic and socially adept AI agents.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2605.17044v1",
+      "comment": "ACL 2026 Findings"
+    },
+    {
+      "id": "http://arxiv.org/abs/2410.22662v2",
+      "title": "EMOS: Embodiment-aware Heterogeneous Multi-robot Operating System with LLM Agents",
+      "authors": [
+        "Junting Chen",
+        "Checheng Yu",
+        "Xunzhe Zhou",
+        "Tianqi Xu",
+        "Yao Mu",
+        "Mengkang Hu",
+        "Wenqi Shao",
+        "Yikai Wang",
+        "Guohao Li",
+        "Lin Shao"
+      ],
+      "published": "2024-10-30T03:20:01Z",
+      "updated": "2025-02-17T08:33:11Z",
+      "summary": "Heterogeneous multi-robot systems (HMRS) have emerged as a powerful approach for tackling complex tasks that single robots cannot manage alone. Current large-language-model-based multi-agent systems (LLM-based MAS) have shown success in areas like software development and operating systems, but applying these systems to robot control presents unique challenges. In particular, the capabilities of each agent in a multi-robot system are inherently tied to the physical composition of the robots, rather than predefined roles. To address this issue, we introduce a novel multi-agent framework designed to enable effective collaboration among heterogeneous robots with varying embodiments and capabilities, along with a new benchmark named Habitat-MAS. One of our key designs is $\\textit{Robot Resume}$: Instead of adopting human-designed role play, we propose a self-prompted approach, where agents comprehend robot URDF files and call robot kinematics tools to generate descriptions of their physics capabilities to guide their behavior in task planning and action execution. The Habitat-MAS benchmark is designed to assess how a multi-agent framework handles tasks that require embodiment-aware reasoning, which includes 1) manipulation, 2) perception, 3) navigation, and 4) comprehensive multi-floor object rearrangement. The experimental results indicate that the robot's resume and the hierarchical design of our multi-agent system are essential for the effective operation of the heterogeneous multi-robot system within this intricate problem context.",
+      "primary_category": "cs.RO",
+      "categories": [
+        "cs.RO",
+        "cs.AI",
+        "cs.MA"
+      ],
+      "pdf": "https://arxiv.org/pdf/2410.22662v2",
+      "comment": "10 pages of main content, 3 pages of references, 5 pages of appendix, 7 figures in total"
+    },
+    {
+      "id": "http://arxiv.org/abs/2404.17729v1",
+      "title": "CoMM: Collaborative Multi-Agent, Multi-Reasoning-Path Prompting for Complex Problem Solving",
+      "authors": [
+        "Pei Chen",
+        "Boran Han",
+        "Shuai Zhang"
+      ],
+      "published": "2024-04-26T23:29:12Z",
+      "updated": "2024-04-26T23:29:12Z",
+      "summary": "Large Language Models (LLMs) have shown great ability in solving traditional natural language tasks and elementary reasoning tasks with appropriate prompting techniques. However, their ability is still limited in solving complicated science problems. In this work, we aim to push the upper bound of the reasoning capability of LLMs by proposing a collaborative multi-agent, multi-reasoning-path (CoMM) prompting framework. Specifically, we prompt LLMs to play different roles in a problem-solving team, and encourage different role-play agents to collaboratively solve the target task. In particular, we discover that applying different reasoning paths for different roles is an effective strategy to implement few-shot prompting approaches in the multi-agent scenarios. Empirical results demonstrate the effectiveness of the proposed methods on two college-level science problems over competitive baselines. Our further analysis shows the necessity of prompting LLMs to play different roles or experts independently. We release the code at: https://github.com/amazon-science/comm-prompt",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2404.17729v1",
+      "comment": "Accepted to NAACL 2024"
+    },
+    {
+      "id": "http://arxiv.org/abs/2403.07769v3",
+      "title": "Transforming Competition into Collaboration: The Revolutionary Role of Multi-Agent Systems and Language Models in Modern Organizations",
+      "authors": [
+        "Carlos Jose Xavier Cruz"
+      ],
+      "published": "2024-03-12T15:56:10Z",
+      "updated": "2024-03-15T11:44:51Z",
+      "summary": "This article explores the dynamic influence of computational entities based on multi-agent systems theory (SMA) combined with large language models (LLM), which are characterized by their ability to simulate complex human interactions, as a possibility to revolutionize human user interaction from the use of specialized artificial agents to support everything from operational organizational processes to strategic decision making based on applied knowledge and human orchestration. Previous investigations reveal that there are limitations, particularly in the autonomous approach of artificial agents, especially when dealing with new challenges and pragmatic tasks such as inducing logical reasoning and problem solving. It is also considered that traditional techniques, such as the stimulation of chains of thoughts, require explicit human guidance. In our approach we employ agents developed from large language models (LLM), each with distinct prototyping that considers behavioral elements, driven by strategies that stimulate the generation of knowledge based on the use case proposed in the scenario (role-play) business, using a discussion approach between agents (guided conversation). We demonstrate the potential of developing agents useful for organizational strategies, based on multi-agent system theories (SMA) and innovative uses based on large language models (LLM based), offering a differentiated and adaptable experiment to different applications, complexities, domains, and capabilities from LLM.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CY",
+        "cs.MA"
+      ],
+      "pdf": "https://arxiv.org/pdf/2403.07769v3",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2506.19209v2",
+      "title": "Augmenting Multi-Agent Communication with State Delta Trajectory",
+      "authors": [
+        "Yichen Tang",
+        "Weihang Su",
+        "Yujia Zhou",
+        "Yiqun Liu",
+        "Min Zhang",
+        "Shaoping Ma",
+        "Qingyao Ai"
+      ],
+      "published": "2025-06-24T00:38:25Z",
+      "updated": "2025-09-24T02:27:14Z",
+      "summary": "Multi-agent techniques such as role playing or multi-turn debates have been shown to be effective in improving the performance of large language models (LLMs) in downstream tasks. Despite their differences in workflows, existing multi-agent systems constructed from a single base LLM mostly use natural language for agent communication. While this is appealing for its simplicity and interpretability, it also introduces inevitable information loss as one model must down sample its continuous state vectors to discrete tokens before transferring them to the other model. Such losses are particularly significant when the information to transfer is not simple facts, but reasoning logics or abstractive thoughts. To tackle this problem, we propose a new communication protocol that transfers both natural language tokens and token-wise state transition trajectory from one agent to another. Particularly, compared to the actual state value, we find that the sequence of state changes in LLMs after generating each token can better reflect the information hidden behind the inference process. We propose a State Delta Encoding (SDE) method to represent state transition trajectories. The experimental results show that multi-agent systems with SDE achieve SOTA performance compared to other communication protocols, particularly in tasks that involve complex reasoning.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2506.19209v2",
+      "comment": "22 pages, 5 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2310.15959v3",
+      "title": "NoteChat: A Dataset of Synthetic Doctor-Patient Conversations Conditioned on Clinical Notes",
+      "authors": [
+        "Junda Wang",
+        "Zonghai Yao",
+        "Zhichao Yang",
+        "Huixue Zhou",
+        "Rumeng Li",
+        "Xun Wang",
+        "Yucheng Xu",
+        "Hong Yu"
+      ],
+      "published": "2023-10-24T15:59:43Z",
+      "updated": "2024-06-28T13:28:08Z",
+      "summary": "We introduce NoteChat, a novel cooperative multi-agent framework leveraging Large Language Models (LLMs) to generate patient-physician dialogues. NoteChat embodies the principle that an ensemble of role-specific LLMs, through structured role-play and strategic prompting, can perform their assigned roles more effectively. The synergy among these role-playing LLMs results in a cohesive and efficient dialogue generation. Evaluation on MTS-dialogue, a benchmark dataset for patient-physician dialogues-note pairs, shows that models trained with the augmented synthetic patient-physician dialogues by NoteChat outperforms other state-of-the-art models for generating clinical notes. Our comprehensive automatic and human evaluation demonstrates that NoteChat substantially surpasses state-of-the-art models like ChatGPT and GPT-4 up to 22.78% by domain experts in generating superior synthetic patient-physician dialogues based on clinical notes. NoteChat has the potential to engage patients directly and help clinical documentation, a leading cause of physician burnout.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2310.15959v3",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2508.13167v1",
+      "title": "Chain-of-Agents: End-to-End Agent Foundation Models via Multi-Agent Distillation and Agentic RL",
+      "authors": [
+        "Weizhen Li",
+        "Jianbo Lin",
+        "Zhuosong Jiang",
+        "Jingyi Cao",
+        "Xinpeng Liu",
+        "Jiayu Zhang",
+        "Zhenqiang Huang",
+        "Qianben Chen",
+        "Weichen Sun",
+        "Qiexiang Wang",
+        "Hongxuan Lu",
+        "Tianrui Qin",
+        "Chenghao Zhu",
+        "Yi Yao",
+        "Shuying Fan",
+        "Xiaowan Li",
+        "Tiannan Wang",
+        "Pai Liu",
+        "King Zhu",
+        "He Zhu",
+        "Dingfeng Shi",
+        "Piaohong Wang",
+        "Yeyi Guan",
+        "Xiangru Tang",
+        "Minghao Liu",
+        "Yuchen Eleanor Jiang",
+        "Jian Yang",
+        "Jiaheng Liu",
+        "Ge Zhang",
+        "Wangchunshu Zhou"
+      ],
+      "published": "2025-08-06T17:01:02Z",
+      "updated": "2025-08-06T17:01:02Z",
+      "summary": "Recent advances in large language models (LLMs) and multi-agent systems have demonstrated remarkable capabilities in complex problem-solving tasks such as deep research, vibe coding, and mathematical reasoning. However, most existing multi-agent systems are built upon manual prompt/workflow engineering with sophisticated agent frameworks, making them computationally inefficient, less capable, and can not benefit from data-centric learning. In this work, we introduce Chain-of-Agents (CoA), a novel paradigm of LLM reasoning that enables native end-to-end complex problem-solving in the same way as a multi-agent system (i.e., multi-turn problem solving with multiple tools and multiple agents) within one model. In chain-of-agents problem-solving, the model dynamically activates different tool agents and role-playing agents to simulate multi-agent collaboration in an end-to-end fashion. To elicit end-to-end chain-of-agents problem-solving abilities in LLMs, we introduce a multi-agent distillation framework to distill state-of-the-art multi-agent systems into chain-of-agents trajectories for agentic supervised fine-tuning. We then use agentic reinforcement learning on verifiable agentic tasks to further improve the models' capabilities on chain-of-agents problem solving. We call the resulting models Agent Foundation Models (AFMs). Our empirical studies demonstrate that AFM establishes new state-of-the-art performance across diverse benchmarks in both web agent and code agent settings. We make the entire research, including the model weights, code for training and evaluation, and the training data, fully open-sourced, which offers a solid starting point for future research on agent models and agentic RL.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2508.13167v1",
+      "comment": "51 pages"
+    },
+    {
+      "id": "http://arxiv.org/abs/2401.01312v1",
+      "title": "LLM Harmony: Multi-Agent Communication for Problem Solving",
+      "authors": [
+        "Sumedh Rasal"
+      ],
+      "published": "2024-01-02T17:54:02Z",
+      "updated": "2024-01-02T17:54:02Z",
+      "summary": "Large Language Models (LLMs) have revolutionized Natural Language Processing but exhibit limitations, particularly in autonomously addressing novel challenges such as reasoning and problem-solving. Traditional techniques like chain-of-thought prompting necessitate explicit human guidance. This paper introduces a novel multi-agent communication framework, inspired by the CAMEL model, to enhance LLMs' autonomous problem-solving capabilities. The framework employs multiple LLM agents, each with a distinct persona, engaged in role-playing communication, offering a nuanced and adaptable approach to diverse problem scenarios. Extensive experimentation demonstrates the framework's superior performance and adaptability, providing valuable insights into the collaborative potential of multiple agents in overcoming the limitations of individual models.",
+      "primary_category": "cs.MA",
+      "categories": [
+        "cs.MA"
+      ],
+      "pdf": "https://arxiv.org/pdf/2401.01312v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2601.10122v1",
+      "title": "Role-Playing Agents Driven by Large Language Models: Current Status, Challenges, and Future Trends",
+      "authors": [
+        "Ye Wang",
+        "Jiaxing Chen",
+        "Hongjiang Xiao"
+      ],
+      "published": "2026-01-15T07:08:20Z",
+      "updated": "2026-01-15T07:08:20Z",
+      "summary": "In recent years, with the rapid advancement of large language models (LLMs), role-playing language agents (RPLAs) have emerged as a prominent research focus at the intersection of natural language processing (NLP) and human-computer interaction. This paper systematically reviews the current development and key technologies of RPLAs, delineating the technological evolution from early rule-based template paradigms, through the language style imitation stage, to the cognitive simulation stage centered on personality modeling and memory mechanisms. It summarizes the critical technical pathways supporting high-quality role-playing, including psychological scale-driven character modeling, memory-augmented prompting mechanisms, and motivation-situation-based behavioral decision control. At the data level, the paper further analyzes the methods and challenges of constructing role-specific corpora, focusing on data sources, copyright constraints, and structured annotation processes. In terms of evaluation, it collates multi-dimensional assessment frameworks and benchmark datasets covering role knowledge, personality fidelity, value alignment, and interactive hallucination, while commenting on the advantages and disadvantages of methods such as human evaluation, reward models, and LLM-based scoring. Finally, the paper outlines future development directions of role-playing agents, including personality evolution modeling, multi-agent collaborative narrative, multimodal immersive interaction, and integration with cognitive neuroscience, aiming to provide a systematic perspective and methodological insights for subsequent research.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.HC"
+      ],
+      "pdf": "https://arxiv.org/pdf/2601.10122v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2312.00746v2",
+      "title": "Deciphering Digital Detectives: Understanding LLM Behaviors and Capabilities in Multi-Agent Mystery Games",
+      "authors": [
+        "Dekun Wu",
+        "Haochen Shi",
+        "Zhiyuan Sun",
+        "Bang Liu"
+      ],
+      "published": "2023-12-01T17:33:57Z",
+      "updated": "2024-02-29T06:24:28Z",
+      "summary": "In this study, we explore the application of Large Language Models (LLMs) in \\textit{Jubensha}, a Chinese detective role-playing game and a novel area in Artificial Intelligence (AI) driven gaming. We introduce the first dataset specifically for Jubensha, including character scripts and game rules, to foster AI agent development in this complex narrative environment. Our work also presents a unique multi-agent interaction framework using LLMs, allowing AI agents to autonomously engage in this game. To evaluate the gaming performance of these AI agents, we developed novel methods measuring their mastery of case information and reasoning skills. Furthermore, we incorporated the latest advancements in in-context learning to improve the agents' performance in information gathering, murderer identification, and logical reasoning. The experimental results validate the effectiveness of our proposed methods. This work aims to offer a novel perspective on understanding LLM capabilities and establish a new benchmark for evaluating large language model-based agents.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2312.00746v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2512.03466v1",
+      "title": "AsymPuzl: An Asymmetric Puzzle for multi-agent cooperation",
+      "authors": [
+        "Xavier Cadet",
+        "Edward Koh",
+        "Peter Chin"
+      ],
+      "published": "2025-12-03T05:42:01Z",
+      "updated": "2025-12-03T05:42:01Z",
+      "summary": "Large Language Model (LLM) agents are increasingly studied in multi-turn, multi-agent scenarios, yet most existing setups emphasize open-ended role-play rather than controlled evaluation. We introduce AsymPuzl, a minimal but expressive two-agent puzzle environment designed to isolate communication under information asymmetry. Each agent observes complementary but incomplete views of a symbolic puzzle and must exchange messages to solve it cooperatively. Using a diverse set of current-generation and open-source LLMs, we show that (i) strong models such as GPT-5 and Claude-4.0 reliably converge across puzzle sizes on the solution by sharing complete information in two turns, (ii) weaker models often ignore partner messages or over-correct their hypotheses, and (iii) feedback design is non-trivial: simple self-feedback improves success rates, while detailed joint feedback can hurt performance. These findings show that even in simple cooperative tasks, LLM communication strategies diverge and depend on the granularity of feedback signals. AsymPuzl thus provides a testbed for probing the limits of multi-turn cooperation and opens avenues for studying coordination mechanisms.",
+      "primary_category": "cs.MA",
+      "categories": [
+        "cs.MA",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2512.03466v1",
+      "comment": "Accepted at NeurIPS MTI-LLM 2025"
+    },
+    {
+      "id": "http://arxiv.org/abs/2601.21469v1",
+      "title": "Adaptive Confidence Gating in Multi-Agent Collaboration for Efficient and Optimized Code Generation",
+      "authors": [
+        "Haoji Zhang",
+        "Yuzhe Li",
+        "Zhenqiang Liu",
+        "Chenyang Liu",
+        "Shenyang Zhang",
+        "Yi Zhou"
+      ],
+      "published": "2026-01-29T09:48:15Z",
+      "updated": "2026-01-29T09:48:15Z",
+      "summary": "While Large Language Models (LLMs) have catalyzed breakthroughs in automated code generation, Small Language Models (SLMs) often encounter reasoning bottlenecks and failure loops when addressing complex logical requirements. To overcome these challenges, we propose DebateCoder, a multi-agent collaborative framework designed to improve the reasoning ability of SLMs (e.g., Pangu-1B) in resource-constrained environments. DebateCoder uses a structured role-playing protocol with three agents: User Agent (A_UA), Technical Agent (A_TA), and Quality Assurance Agent (A_QA). It also includes an Adaptive Confidence Gating mechanism with a 95% threshold to balance accuracy and inference efficiency. In addition, we introduce a multi-turn deliberation module and a reviewer-guided analytical debugging loop for orthogonal pre-generation debate and post-generation refinement. Experiments on HumanEval and MBPP show that DebateCoder achieves 70.12% Pass@1 on HumanEval, outperforming MapCoder while reducing API overhead by about 35%. These results indicate that collaborative protocols can mitigate limitations of small-parameter models and provide a scalable, efficient approach to high-quality automated software engineering.",
+      "primary_category": "cs.SE",
+      "categories": [
+        "cs.SE",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2601.21469v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2601.01993v2",
+      "title": "Towards Privacy-Preserving Mental Health Support with Large Language Models",
+      "authors": [
+        "Dong Xue",
+        "Jicheng Tu",
+        "Ming Wang",
+        "Xin Yan",
+        "Fangzhou Liu",
+        "Jie Hu"
+      ],
+      "published": "2026-01-05T10:54:18Z",
+      "updated": "2026-01-24T03:02:58Z",
+      "summary": "Large language models (LLMs) have shown promise for mental health support, yet training such models is constrained by the scarcity and sensitivity of real counseling dialogues. In this article, we present MindChat, a privacy-preserving LLM for mental health support, together with MindCorpus, a synthetic multi-turn counseling dataset constructed via a multi-agent role-playing framework. To synthesize high-quality counseling data, the developed dialogue-construction framework employs a dual closed-loop feedback design to integrate psychological expertise and counseling techniques through role-playing: (i) turn-level critique-and-revision to improve coherence and counseling appropriateness within a session, and (ii) session-level strategy refinement to progressively enrich counselor behaviors across sessions. To mitigate privacy risks under decentralized data ownership, we fine-tune the base model using federated learning with parameter-efficient LoRA adapters and incorporate differentially private optimization to reduce membership and memorization risks. Experiments on synthetic-data quality assessment and counseling capability evaluation show that MindCorpus improves training effectiveness and that MindChat is competitive with existing general and counseling-oriented LLM baselines under both automatic LLM-judge and human evaluation protocols, while exhibiting reduced privacy leakage under membership inference attacks.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2601.01993v2",
+      "comment": "15 pages, 16 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2506.12482v2",
+      "title": "Tiered Agentic Oversight: A Hierarchical Multi-Agent System for Healthcare Safety",
+      "authors": [
+        "Yubin Kim",
+        "Hyewon Jeong",
+        "Chanwoo Park",
+        "Eugene Park",
+        "Haipeng Zhang",
+        "Xin Liu",
+        "Hyeonhoon Lee",
+        "Daniel McDuff",
+        "Marzyeh Ghassemi",
+        "Cynthia Breazeal",
+        "Samir Tulebaev",
+        "Hae Won Park"
+      ],
+      "published": "2025-06-14T12:46:10Z",
+      "updated": "2025-09-28T22:10:16Z",
+      "summary": "Large language models (LLMs) deployed as agents introduce significant safety risks in clinical settings due to their potential for error and single points of failure. We introduce Tiered Agentic Oversight (TAO), a hierarchical multi-agent system that enhances AI safety through layered, automated supervision. Inspired by clinical hierarchies (e.g., nurse-physician-specialist) in hospital, TAO routes tasks to specialized agents based on complexity, creating a robust safety framework through automated inter- and intra-tier communication and role-playing. Crucially, this hierarchical structure functions as an effective error-correction mechanism, absorbing up to 24% of individual agent errors before they can compound. Our experiments reveal TAO outperforms single-agent and other multi-agent systems on 4 out of 5 healthcare safety benchmarks, with up to an 8.2% improvement. Ablation studies confirm key design principles of the system: (i) its adaptive architecture is over 3% safer than static, single-tier configurations, and (ii) its lower tiers are indispensable, as their removal causes the most significant degradation in overall safety. Finally, we validated the system's synergy with human doctors in a user study where a physician, acting as the highest tier agent, provided corrective feedback that improved medical triage accuracy from 40% to 60%. Project Page: https://tiered-agentic-oversight.github.io/",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2506.12482v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2603.00113v2",
+      "title": "AI Agents Alone Are Not (Yet) Sufficient for Social Simulation",
+      "authors": [
+        "Yiming Li",
+        "Dacheng Tao"
+      ],
+      "published": "2026-02-19T06:35:07Z",
+      "updated": "2026-05-07T12:04:34Z",
+      "summary": "Recent advances in large language models (LLMs) have spurred growing interest in using LLM-integrated agents for social simulation, often under the implicit assumption that realistic population dynamics will emerge once role-specified agents are placed in a networked multi-agent setting. This position paper argues that LLM-based agents alone are not (yet) sufficient for social simulation. We attribute this over-optimism to a systematic mismatch between what current agent pipelines are typically optimized and validated to produce and what simulation-as-science requires. Concretely, role-playing plausibility does not imply faithful human behavioral validity; collective outcomes are frequently mediated by agent-environment co-dynamics rather than agent-agent messaging alone; and results can be dominated by interaction protocols, scheduling, and initial information priors. To make these underlying mechanisms explicit and auditable, we propose a unified formulation of AI agent-based social simulation as an environment-involved Markov game with explicit exposure and scheduling mechanisms, from which we derive concrete actions for design, evaluation, and interpretation.",
+      "primary_category": "cs.MA",
+      "categories": [
+        "cs.MA",
+        "cs.AI",
+        "cs.CE",
+        "cs.CY",
+        "cs.SI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2603.00113v2",
+      "comment": "16 pages"
+    },
+    {
+      "id": "http://arxiv.org/abs/2504.16489v1",
+      "title": "Amplified Vulnerabilities: Structured Jailbreak Attacks on LLM-based Multi-Agent Debate",
+      "authors": [
+        "Senmao Qi",
+        "Yifei Zou",
+        "Peng Li",
+        "Ziyi Lin",
+        "Xiuzhen Cheng",
+        "Dongxiao Yu"
+      ],
+      "published": "2025-04-23T08:01:50Z",
+      "updated": "2025-04-23T08:01:50Z",
+      "summary": "Multi-Agent Debate (MAD), leveraging collaborative interactions among Large Language Models (LLMs), aim to enhance reasoning capabilities in complex tasks. However, the security implications of their iterative dialogues and role-playing characteristics, particularly susceptibility to jailbreak attacks eliciting harmful content, remain critically underexplored. This paper systematically investigates the jailbreak vulnerabilities of four prominent MAD frameworks built upon leading commercial LLMs (GPT-4o, GPT-4, GPT-3.5-turbo, and DeepSeek) without compromising internal agents. We introduce a novel structured prompt-rewriting framework specifically designed to exploit MAD dynamics via narrative encapsulation, role-driven escalation, iterative refinement, and rhetorical obfuscation. Our extensive experiments demonstrate that MAD systems are inherently more vulnerable than single-agent setups. Crucially, our proposed attack methodology significantly amplifies this fragility, increasing average harmfulness from 28.14% to 80.34% and achieving attack success rates as high as 80% in certain scenarios. These findings reveal intrinsic vulnerabilities in MAD architectures and underscore the urgent need for robust, specialized defenses prior to real-world deployment.",
+      "primary_category": "cs.CR",
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2504.16489v1",
+      "comment": "33 pages, 5 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2502.19860v2",
+      "title": "MIND: Towards Immersive Psychological Healing with Multi-agent Inner Dialogue",
+      "authors": [
+        "Yujia Chen",
+        "Changsong Li",
+        "Yiming Wang",
+        "Tianjie Ju",
+        "Qingqing Xiao",
+        "Nan Zhang",
+        "Zifan Kong",
+        "Peng Wang",
+        "Binyu Yan"
+      ],
+      "published": "2025-02-27T08:04:27Z",
+      "updated": "2025-09-11T05:37:42Z",
+      "summary": "Mental health issues are worsening in today's competitive society, such as depression and anxiety. Traditional healings like counseling and chatbots fail to engage effectively, they often provide generic responses lacking emotional depth. Although large language models (LLMs) have the potential to create more human-like interactions, they still struggle to capture subtle emotions. This requires LLMs to be equipped with human-like adaptability and warmth. To fill this gap, we propose the MIND (Multi-agent INner Dialogue), a novel paradigm that provides more immersive psychological healing environments. Considering the strong generative and role-playing ability of LLM agents, we predefine an interactive healing framework and assign LLM agents different roles within the framework to engage in interactive inner dialogues with users, thereby providing an immersive healing experience. We conduct extensive human experiments in various real-world healing dimensions, and find that MIND provides a more user-friendly experience than traditional paradigms. This demonstrates that MIND effectively leverages the significant potential of LLMs in psychological healing.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2502.19860v2",
+      "comment": "Accepted by EMNLP 2025 Findings"
+    },
+    {
+      "id": "http://arxiv.org/abs/2502.01506v5",
+      "title": "TwinMarket: A Scalable Behavioral and Social Simulation for Financial Markets",
+      "authors": [
+        "Yuzhe Yang",
+        "Yifei Zhang",
+        "Minghao Wu",
+        "Kaidi Zhang",
+        "Yunmiao Zhang",
+        "Honghai Yu",
+        "Yan Hu",
+        "Benyou Wang"
+      ],
+      "published": "2025-02-03T16:39:48Z",
+      "updated": "2025-10-18T03:02:16Z",
+      "summary": "The study of social emergence has long been a central focus in social science. Traditional modeling approaches, such as rule-based Agent-Based Models (ABMs), struggle to capture the diversity and complexity of human behavior, particularly the irrational factors emphasized in behavioral economics. Recently, large language model (LLM) agents have gained traction as simulation tools for modeling human behavior in social science and role-playing applications. Studies suggest that LLMs can account for cognitive biases, emotional fluctuations, and other non-rational influences, enabling more realistic simulations of socio-economic dynamics. In this work, we introduce TwinMarket, a novel multi-agent framework that leverages LLMs to simulate socio-economic systems. Specifically, we examine how individual behaviors, through interactions and feedback mechanisms, give rise to collective dynamics and emergent phenomena. Through experiments in a simulated stock market environment, we demonstrate how individual actions can trigger group behaviors, leading to emergent outcomes such as financial bubbles and recessions. Our approach provides valuable insights into the complex interplay between individual decision-making and collective socio-economic patterns.",
+      "primary_category": "cs.CE",
+      "categories": [
+        "cs.CE",
+        "cs.CY"
+      ],
+      "pdf": "https://arxiv.org/pdf/2502.01506v5",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2412.04937v2",
+      "title": "Who Speaks Next? Multi-party AI Discussion Leveraging the Systematics of Turn-taking in Murder Mystery Games",
+      "authors": [
+        "Ryota Nonomura",
+        "Hiroki Mori"
+      ],
+      "published": "2024-12-06T10:45:54Z",
+      "updated": "2025-02-21T04:08:06Z",
+      "summary": "Multi-agent systems utilizing large language models (LLMs) have shown great promise in achieving natural dialogue. However, smooth dialogue control and autonomous decision making among agents still remain challenges. In this study, we focus on conversational norms such as adjacency pairs and turn-taking found in conversation analysis and propose a new framework called \"Murder Mystery Agents\" that applies these norms to AI agents' dialogue control. As an evaluation target, we employed the \"Murder Mystery\" game, a reasoning-type table-top role-playing game that requires complex social reasoning and information manipulation. In this game, players need to unravel the truth of the case based on fragmentary information through cooperation and bargaining. The proposed framework integrates next speaker selection based on adjacency pairs and a self-selection mechanism that takes agents' internal states into account to achieve more natural and strategic dialogue. To verify the effectiveness of this new approach, we analyzed utterances that led to dialogue breakdowns and conducted automatic evaluation using LLMs, as well as human evaluation using evaluation criteria developed for the Murder Mystery game. Experimental results showed that the implementation of the next speaker selection mechanism significantly reduced dialogue breakdowns and improved the ability of agents to share information and perform logical reasoning. The results of this study demonstrate that the systematics of turn-taking in human conversation are also effective in controlling dialogue among AI agents, and provide design guidelines for more advanced multi-agent dialogue systems.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2412.04937v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2604.19548v1",
+      "title": "Taming Actor-Observer Asymmetry in Agents via Dialectical Alignment",
+      "authors": [
+        "Bobo Li",
+        "Rui Wu",
+        "Zibo Ji",
+        "Meishan Zhang",
+        "Hao Fei",
+        "Min Zhang",
+        "Mong-Li Lee",
+        "Wynne Hsu"
+      ],
+      "published": "2026-04-21T15:05:58Z",
+      "updated": "2026-04-21T15:05:58Z",
+      "summary": "Large Language Model agents have rapidly evolved from static text generators into dynamic systems capable of executing complex autonomous workflows. To enhance reliability, multi-agent frameworks assigning specialized roles are increasingly adopted to enable self-reflection and mutual auditing. While such role-playing effectively leverages domain expert knowledge, we find it simultaneously induces a human-like cognitive bias known as Actor-Observer Asymmetry (AOA). Specifically, an agent acting as an actor (during self-reflection) tends to attribute failures to external factors, whereas an observer (during mutual auditing) attributes the same errors to internal faults. We quantify this using our new Ambiguous Failure Benchmark, which reveals that simply swapping perspectives triggers the AOA effect in over 20% of cases for most models. To tame this bias, we introduce ReTAS (Reasoning via Thesis-Antithesis-Synthesis), a model trained through dialectical alignment to enforce perspective-invariant reasoning. By integrating dialectical chain-of-thought with Group Relative Policy Optimization, ReTAS guides agents to synthesize conflicting viewpoints into an objective consensus. Experiments demonstrate that ReTAS effectively mitigates attribution inconsistency and significantly improves fault resolution rates in ambiguous scenarios.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.CY"
+      ],
+      "pdf": "https://arxiv.org/pdf/2604.19548v1",
+      "comment": "ACL 2026 Main Conference. Project page: https://unikcc.github.io/ReTAS/"
+    },
+    {
+      "id": "http://arxiv.org/abs/2409.00826v2",
+      "title": "Digital Homunculi and Institutional Design: Breaking Through the Experimentation Bottleneck",
+      "authors": [
+        "Petr Specian"
+      ],
+      "published": "2024-09-01T19:57:32Z",
+      "updated": "2026-01-08T11:30:12Z",
+      "summary": "Democracy research faces a longstanding experimentation bottleneck. Potential institutional innovations remain untested because human-subject studies are slow, expensive, and ethically fraught. This paper argues that digital homunculi, that is, GenAI-powered agents role-playing humans in diverse institutional settings, could offer a way to break through the bottleneck. In contrast to the legacy agent-based modeling, building complexity from transparent simple rules, the digital homunculi methodology aims to extract latent human behavioral knowledge from opaque large language models. To this ends, it designs multi-agent interactions as elicitation devices to trigger in LLMs human-like behavior that can be recorded as synthetic data. However, the validity of synthetic data remains an open question. Success requires that accurate, coherent, transferable models of humans ('little humans' - homunculi) already lurk within GenAI's inscrutable matrices and can be lured out via the social simulation role-play exercise. At the same time, to the extent these attempts are successful, they promise to completely transform the political economy of institutional research from scarcity to abundance. To help mitigate the number of challenges along the way to such success, I propose concrete validation strategies including behavioral back-testing via knowledge cutoffs, and outline infrastructure requirements for rigorous evaluation. The stakes are high: legacy democratic institutions develop at much slower pace than the surrounding technological landscape. If they falter, we lack a repository of tested backup alternatives. Breaking through the experimentation bottleneck must be a priority and digital homunculi may be quickly maturing into a methodology capable of achieving this feat.",
+      "primary_category": "cs.CY",
+      "categories": [
+        "cs.CY"
+      ],
+      "pdf": "https://arxiv.org/pdf/2409.00826v2",
+      "comment": "28 pages"
+    },
+    {
+      "id": "http://arxiv.org/abs/2510.06800v3",
+      "title": "FURINA: A Fully Customizable Role-Playing Benchmark via Scalable Multi-Agent Collaboration Pipeline",
+      "authors": [
+        "Haotian Wu",
+        "Shufan Jiang",
+        "Chios Chen",
+        "Yiyang Feng",
+        "Hehai Lin",
+        "Heqing Zou",
+        "Yao Shu",
+        "Chengwei Qin"
+      ],
+      "published": "2025-10-08T09:30:36Z",
+      "updated": "2026-04-06T11:46:53Z",
+      "summary": "As large language models (LLMs) advance in role-playing (RP) tasks, existing benchmarks quickly become obsolete due to their narrow scope, outdated interaction paradigms, and limited adaptability across diverse application scenarios. To address this gap, we introduce FURINA-Builder, a novel multi-agent collaboration pipeline that automatically constructs fully customizable RP benchmarks at any scale. It enables evaluation of arbitrary characters across diverse scenarios and prompt formats, as the first benchmark builder in RP area for adaptable assessment. FURINA-Builder simulates dialogues between a test character and other characters drawn from a well-constructed character-scene pool, while an LLM judge selects fine-grained evaluation dimensions and adjusts the test character's responses into final test utterances. Using this pipeline, we build FURINA-Bench, a new comprehensive role-playing benchmark featuring both established and synthesized test characters, each assessed with dimension-specific evaluation criteria. Human evaluation and preliminary separability analysis justify our pipeline and benchmark design. We conduct extensive evaluations of cutting-edge LLMs and find that o3 and DeepSeek-R1 achieve the best performance on English and Chinese RP tasks, respectively. Across all models, established characters consistently outperform synthesized ones, with reasoning capabilities further amplifying this disparity. Interestingly, we observe that model scale does not monotonically reduce hallucinations. More critically, for reasoning LLMs, we uncover a novel trade-off: reasoning improves RP performance but simultaneously increases RP hallucinations. This trade-off extends to a broader Pareto frontier between RP performance and reliability for all LLMs. These findings demonstrate the effectiveness of FURINA-Builder and the challenge posed by FURINA-Bench.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.HC",
+        "cs.MA"
+      ],
+      "pdf": "https://arxiv.org/pdf/2510.06800v3",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2601.12392v1",
+      "title": "Psych\u0113Chat: An Empathic Framework Focused on Emotion Shift Tracking and Safety Risk Analysis in Psychological Counseling",
+      "authors": [
+        "Zhentao Xia",
+        "Yongqi Fan",
+        "Yuxiang Chu",
+        "Yichao Yin",
+        "Liangliang Chen",
+        "Tong Ruan",
+        "Weiyan Zhang"
+      ],
+      "published": "2026-01-18T13:06:13Z",
+      "updated": "2026-01-18T13:06:13Z",
+      "summary": "Large language models (LLMs) have demonstrated notable advancements in psychological counseling. However, existing models generally do not explicitly model seekers' emotion shifts across counseling sessions, a core focus in classical psychological schools. Moreover, how to align counselor models' responses with these emotion shifts while proactively mitigating safety risks remains underexplored. To bridge these gaps, we propose Psych\u0113Chat, which explicitly integrates emotion shift tracking and safety risk analysis for psychological counseling. Specifically, we employ interactive role-playing to synthesize counselor--seeker dialogues, incorporating two modules: Emotion Management Module, to capture seekers' current emotions and emotion shifts; and Risk Control Module, to anticipate seekers' subsequent reactions and identify potential risks. Furthermore, we introduce two modeling paradigms. The Agent Mode structures emotion management, risk control, and counselor responses into a collaborative multi-agent pipeline. The LLM Mode integrates these stages into a unified chain-of-thought for end-to-end inference, balancing efficiency and performance. Extensive experiments, including interactive scoring, dialogue-level evaluation, and human assessment, demonstrate that Psych\u0113Chat outperforms existing methods for emotional insight and safety control.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2601.12392v1",
+      "comment": ""
+    }
+  ]
+}

@@ -41,6 +41,7 @@ import {
   startDiscussion,
   type FollowUpTargetType,
 } from '../core/discussion/conversation-flow.js';
+import { generateAndPersistVerdict } from '../core/discussion/finalize.js';
 import { unlinkSync } from 'node:fs';
 import {
   emitMemberAgentFile,
@@ -67,6 +68,7 @@ import type {
   AdvisoryBoardMember,
   AppSettings,
   Board,
+  Decision,
   DecisionMessage,
   DecisionSession,
   Discussion,
@@ -87,6 +89,9 @@ import { buildSourceContext } from '../core/actions/source-context.js';
 import { enhancePersona, researchExpertise, type EnhancementType } from '../core/members/ai-enhancer.js';
 import { generateVoiceGuide } from '../core/members/voice-guide.js';
 import { coachReply, newDecisionSession } from '../core/coach/decision-coach.js';
+import { ensureDecisionForCoachSession } from '../core/decisions/promote.js';
+import { recordDecision, resolveDecisionOutcome } from '../core/decisions/lifecycle.js';
+import { summarizeCalibration } from '../core/decisions/scoring.js';
 import { maybeEnqueueUserInput } from '../core/knowledge/ingest-queue.js';
 import {
   EXPLORER_STEPS,
@@ -224,13 +229,14 @@ export async function startUiServer(opts: UiServerOptions): Promise<UiServerHand
   // ---------- API: read ----------
   app.get('/api/state', async (_req, res) => {
     try {
-      const [settings, members, principles, actionItems, discussionPage, boards] = await Promise.all([
+      const [settings, members, principles, actionItems, discussionPage, boards, decisions] = await Promise.all([
         opts.storage.loadSettings(),
         opts.storage.loadBoardMembers(),
         opts.storage.loadPrinciples(),
         opts.storage.loadActionItems(),
         opts.storage.loadDiscussionPage({ limit: 50 }),
         opts.storage.loadBoards(),
+        opts.storage.loadDecisions(),
       ]);
       const enrichedBoards = await Promise.all(boards.filter((b) => !b.archivedAt).map((b) => enrichBoard(b)));
       res.json({
@@ -244,6 +250,7 @@ export async function startUiServer(opts: UiServerOptions): Promise<UiServerHand
         members: enrichMembers(members, projectRoot),
         principles,
         actionItems,
+        decisions,
         discussions: discussionPage.discussions,
         discussionTotal: discussionPage.totalCount,
         boards: enrichedBoards,
@@ -367,6 +374,144 @@ export async function startUiServer(opts: UiServerOptions): Promise<UiServerHand
   app.get('/api/actions', async (_req, res) => {
     try {
       res.json(await opts.storage.loadActionItems());
+    } catch (error) {
+      sendError(res, 500, error);
+    }
+  });
+
+  app.get('/api/decisions', async (req, res) => {
+    try {
+      const status = typeof req.query.status === 'string' ? req.query.status : undefined;
+      const decisions = await opts.storage.loadDecisions();
+      res.json({ decisions: status ? decisions.filter((d) => d.status === status) : decisions });
+    } catch (error) {
+      sendError(res, 500, error);
+    }
+  });
+
+  app.post('/api/decisions', async (req, res) => {
+    try {
+      const body = (req.body ?? {}) as Partial<Decision>;
+      if (!body.decisionText || typeof body.decisionText !== 'string') {
+        res.status(400).json({ error: 'Body must include `decisionText`.' });
+        return;
+      }
+      const now = nowIso();
+      const decision: Decision = {
+        id: generateUUID(),
+        source: body.source ?? {},
+        title: typeof body.title === 'string' && body.title.trim() ? body.title.trim() : body.decisionText.slice(0, 160),
+        decisionText: body.decisionText.trim(),
+        doorType: body.doorType === 'one-way' ? 'one-way' : 'two-way',
+        domainValidity: body.domainValidity === 'kind' ? 'kind' : 'wicked',
+        verdictRecommendation: body.verdictRecommendation,
+        confidenceAtDecision: body.confidenceAtDecision,
+        signalsToWatch: Array.isArray(body.signalsToWatch) ? body.signalsToWatch : [],
+        status: body.status ?? 'open',
+        decisionQualityRating: body.decisionQualityRating,
+        reviewDueAt: body.reviewDueAt,
+        decidedAt: body.decidedAt,
+        createdAt: now,
+        updatedAt: now,
+      };
+      await opts.storage.saveDecision(decision);
+      broadcast({ type: 'decision_created', decision });
+      res.status(201).json(decision);
+    } catch (error) {
+      sendError(res, 500, error);
+    }
+  });
+
+  app.get('/api/decisions/calibration', async (req, res) => {
+    try {
+      const since = typeof req.query.since === 'string' ? req.query.since : undefined;
+      const records = await opts.storage.loadCalibrationRecords({ since });
+      res.json({ summary: summarizeCalibration(records), records });
+    } catch (error) {
+      sendError(res, 500, error);
+    }
+  });
+
+  app.get('/api/decisions/:id', async (req, res) => {
+    try {
+      const decision = await resolveDecisionByIdOrPrefix(opts.storage, req.params.id, res);
+      if (!decision) return;
+      res.json(decision);
+    } catch (error) {
+      sendError(res, 500, error);
+    }
+  });
+
+  app.patch('/api/decisions/:id', async (req, res) => {
+    try {
+      const decision = await resolveDecisionByIdOrPrefix(opts.storage, req.params.id, res);
+      if (!decision) return;
+      const body = (req.body ?? {}) as Partial<Decision>;
+      const updated: Decision = {
+        ...decision,
+        ...body,
+        id: decision.id,
+        source: body.source ?? decision.source,
+        decisionQualityRating: decision.decisionQualityRating,
+        updatedAt: nowIso(),
+      };
+      await opts.storage.updateDecision(updated);
+      broadcast({ type: 'decision_updated', decision: updated });
+      res.json(updated);
+    } catch (error) {
+      sendError(res, 500, error);
+    }
+  });
+
+  app.delete('/api/decisions/:id', async (req, res) => {
+    try {
+      const decision = await resolveDecisionByIdOrPrefix(opts.storage, req.params.id, res);
+      if (!decision) return;
+      await opts.storage.deleteDecision(decision.id);
+      broadcast({ type: 'decision_deleted', decisionId: decision.id });
+      res.status(204).end();
+    } catch (error) {
+      sendError(res, 500, error);
+    }
+  });
+
+  app.post('/api/decisions/:id/record', async (req, res) => {
+    try {
+      const decision = await resolveDecisionByIdOrPrefix(opts.storage, req.params.id, res);
+      if (!decision) return;
+      const body = (req.body ?? {}) as { decisionText?: unknown };
+      if (typeof body.decisionText !== 'string' || !body.decisionText.trim()) {
+        res.status(400).json({ error: 'Body must include `decisionText`.' });
+        return;
+      }
+      const updated = await recordDecision({ storage: opts.storage, decision, decisionText: body.decisionText });
+      broadcast({ type: 'decision_updated', decision: updated });
+      res.json(updated);
+    } catch (error) {
+      sendError(res, 500, error);
+    }
+  });
+
+  app.post('/api/decisions/:id/outcome', async (req, res) => {
+    try {
+      const decision = await resolveDecisionByIdOrPrefix(opts.storage, req.params.id, res);
+      if (!decision) return;
+      const body = (req.body ?? {}) as { outcome?: unknown; notes?: unknown };
+      const outcome = typeof body.outcome === 'string' ? body.outcome : '';
+      if (!['succeeded', 'partial', 'failed', 'learning'].includes(outcome)) {
+        res.status(400).json({ error: 'Outcome must be succeeded, partial, failed, or learning.' });
+        return;
+      }
+      const settings = await opts.storage.loadSettings();
+      const result = await resolveDecisionOutcome({
+        storage: opts.storage,
+        settings,
+        decision,
+        outcome: outcome as NonNullable<Decision['outcome']>,
+        notes: typeof body.notes === 'string' ? body.notes : undefined,
+      });
+      broadcast({ type: 'decision_resolved', decision: result.decision, calibrationRecord: result.calibrationRecord });
+      res.json(result);
     } catch (error) {
       sendError(res, 500, error);
     }
@@ -1523,8 +1668,13 @@ export async function startUiServer(opts: UiServerOptions): Promise<UiServerHand
         updatedAt: nowIso(),
       };
       await opts.storage.updateDecisionSession(updated);
+      const tracked = updated.decision
+        ? await ensureDecisionForCoachSession(opts.storage, updated, updated.decision)
+        : undefined;
       broadcast({ type: 'coach_session_updated', session: updated });
-      res.json(updated);
+      if (tracked?.created) broadcast({ type: 'decision_created', decision: tracked.decision });
+      else if (tracked) broadcast({ type: 'decision_updated', decision: tracked.decision });
+      res.json({ ...updated, trackedDecision: tracked?.decision });
     } catch (error) {
       sendError(res, 500, error);
     }
@@ -1604,6 +1754,14 @@ export async function startUiServer(opts: UiServerOptions): Promise<UiServerHand
           decision: e.decision,
           roundNumber: e.roundNumber,
         });
+      } else if (e.stage === 'verdict_started') {
+        broadcast({ type: 'verdict_started', discussionId });
+      } else if (e.stage === 'verdict_done') {
+        broadcast({ type: 'verdict_done', discussionId, verdict: e.verdict });
+      } else if (e.stage === 'verdict_failed') {
+        broadcast({ type: 'verdict_failed', discussionId, error: e.error });
+      } else if (e.stage === 'decision_created') {
+        broadcast({ type: 'decision_created', decision: e.decision, discussionId });
       }
     };
 
@@ -1794,6 +1952,64 @@ export async function startUiServer(opts: UiServerOptions): Promise<UiServerHand
             type: 'error',
             discussionId: discussion.id,
             message: error instanceof Error ? error.message : String(error),
+          });
+        })
+        .finally(() => runningDiscussions.delete(discussion.id));
+    } catch (error) {
+      sendError(res, 500, error);
+    }
+  });
+
+  // Generate (or regenerate) the Board Verdict for a discussion (Phase 9 Gap 1).
+  // Works on concluded AND legacy discussions; streams verdict_started/done/failed.
+  app.post('/api/discussions/:id/verdict', async (req, res) => {
+    try {
+      const discussion = await resolveDiscussionByIdOrShort(req.params.id);
+      if (!discussion) {
+        res.status(404).json({ error: `No discussion matching "${req.params.id}"` });
+        return;
+      }
+      if (discussion.rounds.length === 0) {
+        res.status(400).json({ error: 'Discussion has no rounds to synthesize a verdict from.' });
+        return;
+      }
+
+      const settings = await opts.storage.loadSettings();
+      const allMembers = await opts.storage.loadBoardMembers();
+      const selectedIds = new Set(
+        discussion.selectedMemberIds ?? discussion.responses.map((r) => r.memberId),
+      );
+      const members = allMembers.filter((m) => selectedIds.has(m.id));
+
+      if (runningDiscussions.has(discussion.id)) {
+        res.status(409).json({ error: 'A round or verdict is already running for this discussion.' });
+        return;
+      }
+      runningDiscussions.add(discussion.id);
+
+      res.status(202).json({ accepted: true });
+
+      logger.info(`[ui] generating verdict for discussion ${discussion.id.slice(0, 8)}`);
+      generateAndPersistVerdict({
+        discussion,
+        members,
+        settings,
+        storage: opts.storage,
+        projectRoot,
+        forceVerdict: true,
+        onProgress: broadcastRoundProgress(discussion.id, members),
+      })
+        .then((verdict) => {
+          if (!verdict) {
+            broadcast({ type: 'verdict_failed', discussionId: discussion.id, error: 'verdict generation returned nothing' });
+          }
+        })
+        .catch((error: unknown) => {
+          logger.warn('[ui] verdict failed:', error);
+          broadcast({
+            type: 'verdict_failed',
+            discussionId: discussion.id,
+            error: error instanceof Error ? error.message : String(error),
           });
         })
         .finally(() => runningDiscussions.delete(discussion.id));
@@ -2979,6 +3195,26 @@ async function resolveDiscussionByIdOrPrefix(
   }
   if (matches.length > 1) {
     res.status(409).json({ error: `Multiple discussions match "${id}"` });
+    return null;
+  }
+  return matches[0]!;
+}
+
+async function resolveDecisionByIdOrPrefix(
+  storage: FsStorageService,
+  id: string,
+  res: Response,
+): Promise<Decision | null> {
+  const direct = await storage.loadDecisionById(id);
+  if (direct) return direct;
+  const all = await storage.loadDecisions();
+  const matches = all.filter((d) => d.id.startsWith(id));
+  if (matches.length === 0) {
+    res.status(404).json({ error: `No decision matching "${id}"` });
+    return null;
+  }
+  if (matches.length > 1) {
+    res.status(409).json({ error: `Multiple decisions match "${id}"` });
     return null;
   }
   return matches[0]!;

@@ -134,6 +134,15 @@ export async function runMember(opts: RunMemberOptions): Promise<RunMemberResult
       questionsForOthers: structured.questionsForOthers,
       actionSteps: structured.actionSteps,
       confidence: structured.confidence,
+      // Phase 9 Gap 2 — calibrated judgment signals (undefined for legacy
+      // member files that don't emit them; the schema tolerates their absence).
+      recommendation: structured.recommendation,
+      probability: structured.probability,
+      referenceClass: structured.referenceClass,
+      metaPrediction: structured.metaPrediction,
+      whatWouldChangeMyMind: structured.whatWouldChangeMyMind,
+      pTrue: structured.pTrue,
+      abstain: structured.abstain,
     },
   };
 

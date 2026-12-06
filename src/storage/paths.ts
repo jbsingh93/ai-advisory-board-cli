@@ -113,6 +113,8 @@ export function paths(root: string): {
   boards: string;
   principles: string;
   decisionSessions: string;
+  decisions: string;
+  calibration: string;
   discussions: string;
   actionItems: string;
   prompts: string;
@@ -155,6 +157,8 @@ export function paths(root: string): {
     boards: join(root, 'boards.json'),
     principles: join(root, 'principles.json'),
     decisionSessions: join(root, 'decision-sessions'),
+    decisions: join(root, 'decisions'),
+    calibration: join(root, 'calibration'),
     discussions: join(root, 'discussions'),
     actionItems: join(root, 'action-items.json'),
     prompts: join(root, 'prompts.json'),
@@ -199,6 +203,8 @@ export function ensureWorkspaceDirs(root: string): void {
   for (const dir of [
     root,
     p.decisionSessions,
+    p.decisions,
+    p.calibration,
     p.discussions,
     p.skillRuns,
     p.sparring,

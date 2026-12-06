@@ -1,7 +1,7 @@
 /**
  * Render a Discussion to the terminal.
  */
-import type { Discussion, Response } from '../storage/types.js';
+import type { BoardVerdict, Discussion, Response } from '../storage/types.js';
 import { c, memberColor } from './colors.js';
 
 const HR = c.dim('─'.repeat(72));
@@ -31,6 +31,13 @@ export function renderDiscussion(d: Discussion, opts: { round?: number } = {}): 
   ];
   lines.push(c.hint(meta.join(' · ')));
   lines.push('');
+
+  // Board Verdict (Phase 9 Gap 1) — pinned at the top of a concluded discussion.
+  // Only shown on the full view (not when filtering to a single round).
+  if (d.verdict && !opts.round) {
+    lines.push(renderVerdictBlock(d.verdict));
+    lines.push('');
+  }
 
   const roundsToShow = opts.round
     ? d.rounds.filter((r) => r.roundNumber === opts.round)
@@ -88,6 +95,29 @@ export function renderDiscussion(d: Discussion, opts: { round?: number } = {}): 
   }
 
   return lines.join('\n');
+}
+
+function renderVerdictBlock(v: BoardVerdict): string {
+  const out: string[] = [];
+  out.push(c.brand('● Board Verdict'));
+  out.push(`  ${c.bold(v.recommendation)}`);
+  const split = v.confidence.dispersion >= 20 && v.confidence.panelProbability >= 70 ? c.warn(' · confident but split') : '';
+  out.push(
+    c.hint(`  confidence: `) +
+      c.cyan(`${v.confidence.verbalBand} (${v.confidence.panelProbability}%)`) +
+      c.hint(` · dispersion ${v.confidence.dispersion}`) +
+      split,
+  );
+  if (v.dissent.length > 0) {
+    const names = v.dissent.map((d) => d.memberName).filter(Boolean);
+    out.push(c.hint(`  dissent: ${names.length > 0 ? names.join(', ') : v.dissent.length + ' position(s)'}`));
+  }
+  if (v.premortem.failureModes.length > 0) {
+    out.push(c.hint(`  top risk: ${v.premortem.failureModes[0]!.mode}`));
+  }
+  out.push(c.hint(`  weakest link: ${v.weakestLink.element}`));
+  out.push(c.hint(`  (full brief: aab discuss verdict <id>)`));
+  return out.join('\n');
 }
 
 function renderResponse(r: Response): string {

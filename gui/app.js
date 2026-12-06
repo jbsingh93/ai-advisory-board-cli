@@ -23,6 +23,7 @@ const state = {
   activeBoardId: null,
   principles: [],
   actionItems: [],
+  decisions: [],
   discussions: [],
   currentDiscussion: null,
   /** Track in-flight typing bubbles per discussion-pending scope. */
@@ -71,6 +72,7 @@ async function refreshState(opts = {}) {
       activeBoardId: data.activeBoardId ?? null,
       principles: data.principles || [],
       actionItems: data.actionItems || [],
+      decisions: data.decisions || [],
       discussions: data.discussions || [],
     });
     if (data.workspace?.id) $('#workspace-label').textContent = data.workspace.id;
@@ -155,6 +157,27 @@ function handleWsMessage(msg) {
     state.currentDiscussion = msg.discussion;
     updateDiscussionList(msg.discussion);
     finalizeChat(msg);
+  } else if (msg.type === 'verdict_started') {
+    const slot = $('#verdict-slot');
+    if (slot && state.currentDiscussion && state.currentDiscussion.id === msg.discussionId) {
+      slot.innerHTML = '';
+      slot.appendChild(
+        h('div', { class: 'verdict-card verdict-card-loading', 'data-testid': 'verdict-card' }, 'Synthesizing board verdict…'),
+      );
+    }
+  } else if (msg.type === 'verdict_done') {
+    if (state.currentDiscussion && state.currentDiscussion.id === msg.discussionId) {
+      state.currentDiscussion.verdict = msg.verdict;
+      const slot = $('#verdict-slot');
+      if (slot) renderVerdictSlot(slot, state.currentDiscussion);
+    }
+    updateDiscussionVerdict(msg.discussionId, msg.verdict);
+  } else if (msg.type === 'verdict_failed') {
+    toast(`Verdict failed: ${msg.error || 'unknown error'}`, 'err');
+    const slot = $('#verdict-slot');
+    if (slot && state.currentDiscussion && state.currentDiscussion.id === msg.discussionId) {
+      renderVerdictSlot(slot, state.currentDiscussion);
+    }
   } else if (msg.type === 'error') {
     toast(msg.message, 'err');
     // Re-enable any disabled action buttons so the user can retry
@@ -203,6 +226,15 @@ function handleWsMessage(msg) {
       if (state.route === 'actions') navigate('actions');
     });
   } else if (
+    msg.type === 'decision_created' ||
+    msg.type === 'decision_updated' ||
+    msg.type === 'decision_resolved' ||
+    msg.type === 'decision_deleted'
+  ) {
+    refreshState({ silent: true }).then(() => {
+      if (state.route === 'decisions') navigate('decisions');
+    });
+  } else if (
     typeof msg.type === 'string' &&
     (msg.type.startsWith('planner_') || msg.type.startsWith('skill_run_'))
   ) {
@@ -229,6 +261,7 @@ function navigate(route) {
   if (route === 'discussions') renderDiscussionsView(main);
   else if (route === 'members') renderMembersView(main);
   else if (route === 'actions') renderActionsView(main);
+  else if (route === 'decisions') renderDecisionsView(main);
   else if (route === 'principles') renderPrinciplesView(main);
   else if (route === 'knowledge') renderKnowledgeView(main);
   else if (route === 'coach') renderCoachView(main);
@@ -424,6 +457,12 @@ function openChatView(discussion) {
   header.appendChild(headerActions);
   view.appendChild(header);
 
+  // Board Verdict slot (Phase 9 Gap 1) — a pinned card above the round stream.
+  // Sits OUTSIDE #chat-stream so finalizeChat's stream rebuild never wipes it.
+  const verdictSlot = h('div', { id: 'verdict-slot' });
+  renderVerdictSlot(verdictSlot, discussion);
+  view.appendChild(verdictSlot);
+
   // Stream
   const stream = h('div', { class: 'chat-stream', id: 'chat-stream', 'data-testid': 'chat-stream', role: 'log', 'aria-live': 'polite', 'aria-relevant': 'additions' });
   for (const node of discussionTimeline(discussion)) stream.appendChild(node);
@@ -492,6 +531,207 @@ function discussionTimeline(discussion) {
     }
   }
   return nodes;
+}
+
+// ------------------------------------------------------------------
+// Board Verdict card (Phase 9 Gap 1)
+// ------------------------------------------------------------------
+
+// (Re)fill the verdict slot from the discussion's current state. Renders the
+// pinned card when a verdict exists, a "generate" affordance on a concluded
+// discussion without one, and nothing on an open discussion.
+function renderVerdictSlot(slot, discussion) {
+  slot.innerHTML = '';
+  if (!discussion) return;
+  if (discussion.verdict) {
+    slot.appendChild(buildVerdictCard(discussion));
+  } else if (discussion.completedAt) {
+    const gen = h('div', { class: 'verdict-card verdict-card-empty', 'data-testid': 'verdict-card' });
+    const btn = h(
+      'button',
+      { class: 'btn-secondary', type: 'button', 'data-testid': 'verdict-regenerate' },
+      '● Generate Board Verdict',
+    );
+    btn.addEventListener('click', () => requestVerdict(discussion.id));
+    gen.appendChild(h('div', { class: 'verdict-empty-note' }, 'No verdict yet for this concluded discussion.'));
+    gen.appendChild(btn);
+    slot.appendChild(gen);
+  }
+}
+
+function buildVerdictCard(discussion) {
+  const v = discussion.verdict;
+  const card = h('div', { class: 'verdict-card', 'data-testid': 'verdict-card' });
+
+  const head = h('div', { class: 'verdict-head' });
+  head.appendChild(h('div', { class: 'verdict-title' }, '● Board Verdict'));
+  const regen = h(
+    'button',
+    { class: 'icon-btn', type: 'button', 'data-testid': 'verdict-regenerate', title: 'Regenerate the verdict' },
+    '↻',
+  );
+  regen.addEventListener('click', () => requestVerdict(discussion.id));
+  head.appendChild(regen);
+  card.appendChild(head);
+
+  card.appendChild(
+    h('div', { class: 'verdict-recommendation', 'data-testid': 'verdict-recommendation' }, v.recommendation || '—'),
+  );
+
+  // Confidence + dispersion.
+  const conf = v.confidence || {};
+  const split = (conf.dispersion ?? 0) >= 20 && (conf.panelProbability ?? 0) >= 70;
+  const confRow = h('div', { class: 'verdict-confidence-row' });
+  confRow.appendChild(
+    h(
+      'span',
+      { class: 'verdict-confidence', 'data-testid': 'verdict-confidence' },
+      `${conf.verbalBand || 'unknown'} (${conf.panelProbability ?? '—'}%)`,
+    ),
+  );
+  confRow.appendChild(
+    h(
+      'span',
+      { class: 'verdict-dispersion', 'data-testid': 'verdict-dispersion' },
+      `dispersion ${conf.dispersion ?? '—'}`,
+    ),
+  );
+  if (split) confRow.appendChild(h('span', { class: 'verdict-split-flag' }, 'confident but split'));
+  card.appendChild(confRow);
+  if (conf.basis) card.appendChild(h('div', { class: 'verdict-basis' }, conf.basis));
+
+  if (v.rationale) card.appendChild(h('div', { class: 'verdict-rationale' }, v.rationale));
+
+  // Dissent.
+  const dissent = h('div', { class: 'verdict-section', 'data-testid': 'verdict-dissent' });
+  dissent.appendChild(h('div', { class: 'verdict-section-title' }, 'Dissent'));
+  if ((v.dissent || []).length > 0) {
+    const ul = h('ul', { class: 'verdict-list' });
+    for (const d of v.dissent) {
+      const who = d.memberName ? `${d.memberName}: ` : '';
+      const survived = d.survivedCrossExam ? ' (survived cross-exam)' : '';
+      ul.appendChild(h('li', {}, `${who}${d.position || d.grounds || '—'}${survived}`));
+    }
+    dissent.appendChild(ul);
+  } else {
+    dissent.appendChild(h('div', { class: 'verdict-muted' }, 'No material dissent.'));
+  }
+  card.appendChild(dissent);
+
+  // Pre-mortem.
+  const pm = h('div', { class: 'verdict-section', 'data-testid': 'verdict-premortem' });
+  pm.appendChild(h('div', { class: 'verdict-section-title' }, 'Pre-mortem'));
+  const fms = (v.premortem && v.premortem.failureModes) || [];
+  if (fms.length > 0) {
+    const ul = h('ul', { class: 'verdict-list' });
+    for (const f of fms) {
+      const li = h('li', {}, f.mode || '—');
+      if (f.earlyWarningSignpost) li.appendChild(h('div', { class: 'verdict-muted' }, `signpost: ${f.earlyWarningSignpost}`));
+      ul.appendChild(li);
+    }
+    pm.appendChild(ul);
+  } else {
+    pm.appendChild(h('div', { class: 'verdict-muted' }, 'No pre-mortem failure modes recorded.'));
+  }
+  card.appendChild(pm);
+
+  // What would change this.
+  if ((v.whatWouldChangeThis || []).length > 0) {
+    const wwc = h('div', { class: 'verdict-section' });
+    wwc.appendChild(h('div', { class: 'verdict-section-title' }, 'What would change this'));
+    const ul = h('ul', { class: 'verdict-list' });
+    for (const s of v.whatWouldChangeThis) ul.appendChild(h('li', {}, s));
+    wwc.appendChild(ul);
+    card.appendChild(wwc);
+  }
+
+  // Weakest link chip.
+  const wl = v.weakestLink || {};
+  card.appendChild(
+    h(
+      'div',
+      { class: 'verdict-weakest-link', 'data-testid': 'verdict-weakest-link' },
+      `Weakest link: ${wl.element || 'unknown'}${wl.note ? ` — ${wl.note}` : ''}`,
+    ),
+  );
+
+  // Progressive disclosure: the options×criteria SAW table behind a toggle.
+  if (v.evaluation && (v.evaluation.criteria || []).length > 0) {
+    const toggle = h(
+      'button',
+      { class: 'btn-link verdict-analysis-toggle', type: 'button', 'data-testid': 'verdict-analysis-toggle', 'aria-expanded': 'false' },
+      'Show analysis',
+    );
+    const table = buildSawTable(v.evaluation);
+    table.style.display = 'none';
+    toggle.addEventListener('click', () => {
+      const show = table.style.display === 'none';
+      table.style.display = show ? '' : 'none';
+      toggle.setAttribute('aria-expanded', show ? 'true' : 'false');
+      toggle.textContent = show ? 'Hide analysis' : 'Show analysis';
+    });
+    card.appendChild(toggle);
+    card.appendChild(table);
+  }
+
+  card.appendChild(
+    h('div', { class: 'verdict-footer-note' }, `Decision-quality (process, not outcome): ${v.decisionQualitySelfRating ?? '—'}/100`),
+  );
+
+  return card;
+}
+
+function buildSawTable(evaluation) {
+  const wrap = h('div', { class: 'verdict-saw-wrap', 'data-testid': 'verdict-saw-table' });
+  const table = h('table', { class: 'verdict-saw-table' });
+  const criteria = evaluation.criteria || [];
+  const totals = evaluation.weightedTotals || {};
+  const optionNames = Object.keys(totals);
+
+  const thead = h('tr', {}, [
+    h('th', {}, 'Option'),
+    ...criteria.map((cr) => h('th', {}, `${cr.name} (${cr.weight})`)),
+    h('th', {}, 'Total'),
+  ]);
+  table.appendChild(thead);
+
+  (evaluation.matrix || []).forEach((row, i) => {
+    const name = optionNames[i] || `Option ${i + 1}`;
+    table.appendChild(
+      h('tr', {}, [
+        h('td', {}, name),
+        ...row.map((n) => h('td', {}, String(n))),
+        h('td', {}, totals[name] != null ? String(totals[name]) : '—'),
+      ]),
+    );
+  });
+  wrap.appendChild(table);
+  if (evaluation.weightSensitivityNote) {
+    wrap.appendChild(h('div', { class: 'verdict-muted' }, evaluation.weightSensitivityNote));
+  }
+  return wrap;
+}
+
+// POST to regenerate the verdict; progress streams back over WS.
+async function requestVerdict(discussionId) {
+  const slot = $('#verdict-slot');
+  if (slot) {
+    slot.innerHTML = '';
+    slot.appendChild(
+      h('div', { class: 'verdict-card verdict-card-loading', 'data-testid': 'verdict-card' }, 'Synthesizing board verdict…'),
+    );
+  }
+  try {
+    const res = await fetch(`/api/discussions/${discussionId}/verdict`, { method: 'POST' });
+    if (!res.ok && res.status !== 202) {
+      const body = await res.json().catch(() => ({}));
+      toast(body.error || 'Verdict request failed', 'err');
+      // Restore the prior state on rejection.
+      if (slot && state.currentDiscussion) renderVerdictSlot(slot, state.currentDiscussion);
+    }
+  } catch (err) {
+    toast(String(err), 'err');
+  }
 }
 
 function renderChatFooter(discussion) {
@@ -967,12 +1207,16 @@ function messageBubble(r) {
   // renderer the Knowledge view uses, so [[wikilinks]] resolve too). The
   // `bubble-md` modifier swaps `white-space: pre-wrap` for normal flow so the
   // injected block elements don't pick up the source newlines as blank space.
+  // Older responses can be stored as raw JSON text when the model wrote
+  // literal line breaks inside the JSON (the parser then fell back to raw
+  // text). Recover the `response` + structured fields for display.
+  const recovered = recoverRawJsonResponse(r);
   const bubble = h('div', { class: 'bubble bubble-md' });
-  bubble.innerHTML = renderWikiBody(r.content || '');
+  bubble.innerHTML = renderWikiBody(recovered.content || '');
   body.appendChild(bubble);
 
   // Structured details
-  const sd = r.structuredData;
+  const sd = recovered.structuredData;
   if (sd && (sd.keyPoints?.length || sd.questionsForOthers?.length || sd.actionSteps?.length || sd.confidence != null)) {
     const struct = h('div', { class: 'struct' });
     if (sd.keyPoints?.length) struct.appendChild(structSection('Key points', sd.keyPoints, '•'));
@@ -991,6 +1235,57 @@ function messageBubble(r) {
 
   wrap.appendChild(body);
   return wrap;
+}
+
+function escapeControlCharsInJsonStrings(text) {
+  let out = '';
+  let inString = false;
+  let escape = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inString) {
+      if (escape) { escape = false; out += ch; continue; }
+      if (ch === '\\') { escape = true; out += ch; continue; }
+      if (ch === '"') { inString = false; out += ch; continue; }
+      if (ch === '\n') { out += '\\n'; continue; }
+      if (ch === '\r') { out += '\\r'; continue; }
+      if (ch === '\t') { out += '\\t'; continue; }
+      out += ch;
+      continue;
+    }
+    if (ch === '"') inString = true;
+    out += ch;
+  }
+  return out;
+}
+
+function recoverRawJsonResponse(r) {
+  const content = r.content || '';
+  const sd = r.structuredData;
+  const hasSd = sd && (sd.keyPoints?.length || sd.questionsForOthers?.length || sd.actionSteps?.length || sd.confidence != null);
+  const trimmed = content.trim();
+  if (hasSd || !trimmed.startsWith('{')) return { content, structuredData: sd };
+  const start = trimmed.indexOf('{');
+  const end = trimmed.lastIndexOf('}');
+  if (end <= start) return { content, structuredData: sd };
+  const candidate = trimmed.slice(start, end + 1);
+  let parsed = null;
+  try { parsed = JSON.parse(candidate); } catch {
+    try { parsed = JSON.parse(escapeControlCharsInJsonStrings(candidate)); } catch { parsed = null; }
+  }
+  if (!parsed || typeof parsed.response !== 'string' || !parsed.response.trim()) {
+    return { content, structuredData: sd };
+  }
+  return {
+    content: parsed.response.trim(),
+    structuredData: {
+      ...(sd || {}),
+      keyPoints: Array.isArray(parsed.keyPoints) ? parsed.keyPoints : sd?.keyPoints,
+      questionsForOthers: Array.isArray(parsed.questionsForOthers) ? parsed.questionsForOthers : sd?.questionsForOthers,
+      actionSteps: Array.isArray(parsed.actionSteps) ? parsed.actionSteps : sd?.actionSteps,
+      confidence: typeof parsed.confidence === 'number' ? parsed.confidence : sd?.confidence,
+    },
+  };
 }
 
 function structSection(title, items, marker) {
@@ -1299,6 +1594,10 @@ function finalizeChat(msg, opts = {}) {
   // the current discussion — the engine may have just changed any of them.
   if (msg.discussion) {
     refreshChatFooter(msg.discussion);
+    // Refresh the pinned verdict card (it may have just been synthesized on
+    // conclude, or this discussion may now be concluded without one yet).
+    const slot = $('#verdict-slot');
+    if (slot) renderVerdictSlot(slot, msg.discussion);
   }
   scrollChat();
   setActionButtonsBusy(false);
@@ -1321,6 +1620,11 @@ function updateDiscussionList(discussion) {
   const idx = state.discussions.findIndex((d) => d.id === discussion.id);
   if (idx >= 0) state.discussions[idx] = discussion;
   else state.discussions.unshift(discussion);
+}
+
+function updateDiscussionVerdict(discussionId, verdict) {
+  const d = state.discussions.find((x) => x.id === discussionId);
+  if (d) d.verdict = verdict;
 }
 
 // ------------------------------------------------------------------
@@ -1839,6 +2143,143 @@ function memberCard(m) {
   card.appendChild(actions);
 
   return card;
+}
+
+// ------------------------------------------------------------------
+// Decisions view
+// ------------------------------------------------------------------
+
+function renderDecisionsView(main) {
+  const view = h('div', { class: 'view decisions-view', 'data-testid': 'decisions-view' });
+  const header = h('div', { class: 'view-header' });
+  header.appendChild(h('div', {}, [
+    h('div', { class: 'view-title' }, 'Decisions'),
+    h('div', { class: 'view-subtitle' }, `${state.decisions.length} tracked`),
+  ]));
+  view.appendChild(header);
+
+  const body = h('div', { class: 'view-body decisions-layout' });
+  const portfolio = h('section', { class: 'decisions-portfolio', 'data-testid': 'decisions-portfolio' });
+  if (state.decisions.length === 0) {
+    portfolio.appendChild(emptyState('DI', 'No decisions tracked yet', 'Conclude a discussion with a Board Verdict to create one.'));
+  } else {
+    for (const status of ['open', 'acted', 'resolved']) {
+      const group = state.decisions.filter((d) => d.status === status);
+      const section = h('div', { class: 'decision-status-section', 'data-testid': `decision-status-${status}` });
+      section.appendChild(h('div', { class: 'decision-section-title' }, `${status} (${group.length})`));
+      for (const d of group) section.appendChild(renderDecisionRow(d));
+      portfolio.appendChild(section);
+    }
+  }
+  body.appendChild(portfolio);
+
+  const calibration = h('aside', { class: 'decision-calibration' });
+  calibration.appendChild(h('div', { class: 'decision-metric', 'data-testid': 'calibration-brier' }, 'Brier: loading'));
+  calibration.appendChild(h('div', { class: 'decision-metric', 'data-testid': 'decision-velocity' }, 'Velocity: loading'));
+  calibration.appendChild(h('div', { class: 'calibration-curve', 'data-testid': 'calibration-curve' }, 'Loading calibration'));
+  calibration.appendChild(h('div', { class: 'member-leaderboard', 'data-testid': 'member-calibration-leaderboard' }, 'Loading leaderboard'));
+  body.appendChild(calibration);
+  view.appendChild(body);
+  main.appendChild(view);
+  loadDecisionCalibration(calibration);
+}
+
+function renderDecisionRow(d) {
+  const row = h('div', { class: 'decision-row', 'data-testid': `decision-row-${shortIdOf(d.id)}` });
+  const title = h('div', { class: 'decision-row-title' }, d.title || d.decisionText);
+  const meta = h('div', { class: 'decision-row-meta' });
+  meta.appendChild(h('span', { class: `status-pill ${d.status}`, 'data-testid': `decision-status-${d.status}` }, d.status));
+  meta.appendChild(h('span', { class: 'decision-badge' }, d.doorType));
+  if (d.confidenceAtDecision) meta.appendChild(h('span', { class: 'decision-badge' }, `${d.confidenceAtDecision.verbalBand} ${d.confidenceAtDecision.panelProbability}%`));
+  if (d.reviewDueAt && d.status !== 'resolved' && d.reviewDueAt <= new Date().toISOString()) meta.appendChild(h('span', { class: 'decision-badge due' }, 'review due'));
+  row.appendChild(h('div', { class: 'decision-row-main' }, [title, meta]));
+  const actions = h('div', { class: 'decision-row-actions' });
+  if (d.source?.discussionId) {
+    const source = h('button', { class: 'btn-secondary', type: 'button', 'data-testid': 'decision-source-link' }, 'Source');
+    source.addEventListener('click', () => openDecisionSource(d));
+    actions.appendChild(source);
+  }
+  if (d.status !== 'resolved') {
+    const outcome = h('button', { class: 'btn-primary', type: 'button', 'data-testid': 'decision-outcome-btn' }, 'Outcome');
+    outcome.addEventListener('click', () => openDecisionOutcomeModal(d));
+    actions.appendChild(outcome);
+  }
+  row.appendChild(actions);
+  return row;
+}
+
+async function openDecisionSource(d) {
+  try {
+    const discussion = state.discussions.find((x) => x.id === d.source.discussionId) || await fetchJSON(`/api/discussions/${encodeURIComponent(d.source.discussionId)}`);
+    openChatView(discussion);
+  } catch (e) {
+    toast('Could not open source discussion: ' + e.message, 'err');
+  }
+}
+
+async function loadDecisionCalibration(root) {
+  try {
+    const data = await fetchJSON('/api/decisions/calibration');
+    const s = data.summary || {};
+    $('[data-testid="calibration-brier"]', root).textContent = `Brier: ${s.brier ?? 'n/a'}`;
+    $('[data-testid="decision-velocity"]', root).textContent = `Velocity: ${s.velocity ?? 0}/30d`;
+    const curve = $('[data-testid="calibration-curve"]', root);
+    curve.innerHTML = '';
+    for (const b of s.buckets || []) {
+      curve.appendChild(h('div', { class: 'calibration-bucket' }, [
+        h('span', {}, b.label),
+        h('span', {}, `${b.count} decisions`),
+        h('span', {}, `actual ${Math.round((b.actualRate || 0) * 100)}%`),
+      ]));
+    }
+    const board = $('[data-testid="member-calibration-leaderboard"]', root);
+    board.innerHTML = '';
+    board.appendChild(h('div', { class: 'decision-section-title' }, 'Member calibration'));
+    if (!s.perMember || s.perMember.length === 0) board.appendChild(h('div', { class: 'view-empty compact' }, 'No member scores yet.'));
+    for (const m of s.perMember || []) board.appendChild(h('div', { class: 'member-score' }, `${m.memberName}: ${m.brier} (${m.count})`));
+  } catch (e) {
+    $('[data-testid="calibration-curve"]', root).textContent = 'Calibration failed: ' + e.message;
+  }
+}
+
+function openDecisionOutcomeModal(d) {
+  const existing = $('#decision-outcome-modal');
+  if (existing) existing.remove();
+  const backdrop = h('div', { class: 'modal-backdrop decision-outcome-backdrop', id: 'decision-outcome-modal', 'data-testid': 'decision-outcome-modal' });
+  const modal = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'decision-outcome-title' });
+  const close = h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Close' }, '×');
+  modal.appendChild(h('div', { class: 'modal-header' }, [h('h2', { id: 'decision-outcome-title' }, 'Record outcome'), close]));
+  const body = h('div', { class: 'modal-body' });
+  body.appendChild(h('div', { class: 'decision-quality-note', 'data-testid': 'decision-quality-rating' }, `Process quality: ${d.decisionQualityRating ?? 'n/a'} / 100. Separate from outcome.`));
+  const notes = h('textarea', { class: 'input', rows: '4', placeholder: 'Outcome notes' });
+  const choices = h('div', { class: 'decision-outcome-choices' });
+  for (const value of ['succeeded', 'partial', 'failed', 'learning']) {
+    const btn = h('button', { class: 'btn-secondary', type: 'button', 'data-testid': `decision-outcome-${value}` }, value);
+    btn.addEventListener('click', () => submitDecisionOutcome(d, value, notes.value, backdrop));
+    choices.appendChild(btn);
+  }
+  body.appendChild(choices);
+  body.appendChild(notes);
+  modal.appendChild(body);
+  backdrop.appendChild(modal);
+  document.body.appendChild(backdrop);
+  close.addEventListener('click', () => backdrop.remove());
+}
+
+async function submitDecisionOutcome(d, outcome, notes, modal) {
+  try {
+    await fetchJSON(`/api/decisions/${encodeURIComponent(d.id)}/outcome`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ outcome, notes }),
+    });
+    modal.remove();
+    await refreshState({ silent: true });
+    navigate('decisions');
+    toast('Outcome recorded.', 'ok');
+  } catch (e) {
+    toast('Could not record outcome: ' + e.message, 'err');
+  }
 }
 
 // ------------------------------------------------------------------
@@ -2384,13 +2825,15 @@ async function openExtractActionsModal(discussion) {
 function renderPrinciplesView(main) {
   const view = h('div', { class: 'view' });
   const activeCount = state.principles.filter((p) => p.isActive).length;
+  const incompleteActive = state.principles.filter((p) => p.isActive && missingPrincipleSteps(p).length > 0).length;
   const header = h('div', { class: 'view-header' }, [
     h('div', {}, [
       h('div', { class: 'view-title' }, 'Principles'),
       h(
         'div',
         { class: 'view-subtitle' },
-        `${activeCount} active · ${state.principles.length} total`,
+        `${activeCount} active · ${state.principles.length} total` +
+          (incompleteActive > 0 ? ` · ${incompleteActive} active with empty fields` : ''),
       ),
     ]),
   ]);
@@ -2425,10 +2868,21 @@ function renderPrinciplesView(main) {
       seedBtn.textContent = prev;
     }
   });
-  const addBtn = h('button', { class: 'btn-primary', 'data-testid': 'principles-add-btn' }, '+ Add principle');
+  const addBtn = h('button', { class: 'btn-secondary', 'data-testid': 'principles-add-btn' }, '+ Add manually');
   addBtn.addEventListener('click', () => openPrincipleEditModal(null));
+  const aiBtn = h(
+    'button',
+    {
+      class: 'btn-primary',
+      'data-testid': 'principles-create-ai-btn',
+      title: 'Name a principle; the coach then helps you write behavior, anti-pattern, triggers and examples',
+    },
+    '✨ Create with AI',
+  );
+  aiBtn.addEventListener('click', () => openExplorerWizard(null));
   headerActions.appendChild(seedBtn);
   headerActions.appendChild(addBtn);
+  headerActions.appendChild(aiBtn);
   header.appendChild(headerActions);
   view.appendChild(header);
 
@@ -2445,7 +2899,10 @@ function renderPrinciplesView(main) {
     body.appendChild(empty);
   } else {
     const grid = h('div', { class: 'principles-grid' });
-    for (const p of state.principles) grid.appendChild(principleCard(p));
+    const sorted = state.principles
+      .slice()
+      .sort((a, b) => Number(b.isActive) - Number(a.isActive) || b.priority - a.priority);
+    for (const p of sorted) grid.appendChild(principleCard(p));
     body.appendChild(grid);
   }
   view.appendChild(body);
@@ -2484,6 +2941,51 @@ function principleCard(p) {
   card.appendChild(head);
 
   card.appendChild(h('div', { class: 'principle-desc' }, p.description));
+  if (p.behavior) {
+    card.appendChild(
+      h('div', { class: 'principle-field' }, [h('span', { class: 'principle-field-label' }, 'Behavior'), p.behavior]),
+    );
+  }
+  const hasMore =
+    !!p.antiPattern ||
+    (Array.isArray(p.triggerQuestions) && p.triggerQuestions.length > 0) ||
+    (Array.isArray(p.examples) && p.examples.length > 0);
+  if (hasMore) {
+    const more = h('div', { class: 'principle-more', hidden: '' });
+    if (p.antiPattern) {
+      more.appendChild(
+        h('div', { class: 'principle-field' }, [h('span', { class: 'principle-field-label' }, 'Anti-pattern'), p.antiPattern]),
+      );
+    }
+    if (Array.isArray(p.triggerQuestions) && p.triggerQuestions.length > 0) {
+      const ul = h('ul', { class: 'principle-list' });
+      for (const q of p.triggerQuestions) ul.appendChild(h('li', {}, q));
+      more.appendChild(h('div', { class: 'principle-field' }, [h('span', { class: 'principle-field-label' }, 'Trigger questions'), ul]));
+    }
+    if (Array.isArray(p.examples) && p.examples.length > 0) {
+      const ul = h('ul', { class: 'principle-list' });
+      for (const e of p.examples) ul.appendChild(h('li', {}, e));
+      more.appendChild(h('div', { class: 'principle-field' }, [h('span', { class: 'principle-field-label' }, 'Examples'), ul]));
+    }
+    const toggleMore = h('button', { class: 'btn-link', 'data-testid': 'principle-show-more' }, 'Show more');
+    toggleMore.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      more.hidden = !more.hidden;
+      toggleMore.textContent = more.hidden ? 'Show more' : 'Show less';
+    });
+    card.appendChild(toggleMore);
+    card.appendChild(more);
+  }
+  const gaps = missingPrincipleSteps(p);
+  if (gaps.length > 0) {
+    card.appendChild(
+      h(
+        'div',
+        { class: 'principle-gaps', 'data-testid': 'principle-gaps' },
+        'Empty: ' + gaps.map((g) => STEP_LABELS[g].toLowerCase()).join(', '),
+      ),
+    );
+  }
   const row = h('div', { class: 'priority-row' });
   row.appendChild(h('span', {}, `priority ${p.priority}/10`));
   const bar = h('div', { class: 'priority-bar' });
@@ -2505,6 +3007,22 @@ function principleCard(p) {
     ev.stopPropagation();
     openExplorerWizard(p);
   });
+  if (gaps.length > 0) {
+    const fillBtn = h(
+      'button',
+      {
+        class: 'btn-primary',
+        'data-testid': 'principle-fill-gaps-btn',
+        title: 'Let the coach help you fill only the empty fields',
+      },
+      '✨ Fill gaps',
+    );
+    fillBtn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      openExplorerWizard(p, { steps: gaps });
+    });
+    actions.appendChild(fillBtn);
+  }
   actions.appendChild(exploreBtn);
   card.appendChild(actions);
 
@@ -3165,6 +3683,24 @@ function openPrincipleEditModal(principle) {
       'What it looks like in action.',
       3,
     ),
+    antiPattern: textarea(
+      'Anti-pattern (what breaking it looks like)',
+      principle?.antiPattern || '',
+      'The warning signs and the self-deception that come with it.',
+      3,
+    ),
+    triggerQuestions: textarea(
+      'Trigger questions (one per line)',
+      (principle?.triggerQuestions || []).join('\n'),
+      'Am I avoiding the hard data?\nWould I bet my own money on this?',
+      3,
+    ),
+    examples: textarea(
+      'Examples (one per line)',
+      (principle?.examples || []).join('\n'),
+      'A real situation where it applied, or should have.',
+      3,
+    ),
     category: select(
       'Category',
       ['life', 'work', 'relationships', 'health', 'finance', 'meta'],
@@ -3222,8 +3758,11 @@ function openPrincipleEditModal(principle) {
       title,
       description: fields.description.input.value.trim(),
       behavior: fields.behavior.input.value.trim(),
+      antiPattern: fields.antiPattern.input.value.trim(),
+      triggerQuestions: linesToList(fields.triggerQuestions.input.value),
+      examples: linesToList(fields.examples.input.value),
       category: fields.category.input.value,
-      priority: Number(fields.priority.input.value) || 5,
+      priority: Math.max(1, Math.min(10, Math.round(Number(fields.priority.input.value) || 5))),
     };
     if (!isNew) payload.isActive = fields.isActive.input.checked;
 
@@ -3924,16 +4463,27 @@ const STEP_LABELS = {
 const explorerState = {
   /** Working principle draft (mutated as we apply step values). */
   principle: null,
-  /** Cross-step ExplorerTurn[] log. */
+  /** Turns of the steps already finished (cross-step context). */
   history: [],
-  /** Same-step turns (re-set when stepping). */
+  /** Turns of the step in progress. */
   currentStepTurns: [],
-  step: 'behavior',
-  isFirstMessage: true,
+  /** The steps this run walks (all five, or only the empty ones). */
+  steps: EXPLORER_STEPS.slice(),
+  stepIdx: 0,
+  /** 'initial' (name a new principle) → 'step' → 'review'. */
+  phase: 'step',
   pendingSuggested: null,
   /** id of the existing principle (when refining one) or null for new draft. */
   existingId: null,
+  busy: false,
+  autoTimer: null,
+  /** True once the user typed or clicked "Stay" in this step: no auto-advance. */
+  autoHold: false,
 };
+
+/** Steps where the coach usually has enough from earlier steps to move on by itself. */
+const AUTO_ADVANCE_STEPS = ['triggers', 'examples', 'priority'];
+const AUTO_ADVANCE_MS = 3000;
 
 function setupExplorerModal() {
   $('#explorer-modal-close').addEventListener('click', closeExplorerModal);
@@ -3941,12 +4491,38 @@ function setupExplorerModal() {
   $('#explorer-modal-next').addEventListener('click', () => advanceExplorerStep({}));
 }
 
-function openExplorerWizard(principle) {
+/** Client mirror of missingSteps() in src/core/coach/principle-explorer.ts. */
+function missingPrincipleSteps(p) {
+  const out = [];
+  if (!p.behavior || !String(p.behavior).trim()) out.push('behavior');
+  if (!p.antiPattern || !String(p.antiPattern).trim()) out.push('antipattern');
+  if (!Array.isArray(p.triggerQuestions) || p.triggerQuestions.length === 0) out.push('triggers');
+  if (!Array.isArray(p.examples) || p.examples.length === 0) out.push('examples');
+  return out;
+}
+
+function linesToList(text) {
+  return String(text || '')
+    .split(/\r?\n/)
+    .map((l) => l.replace(/^\s*(?:\d+[.)]|[-*•])\s*/, '').trim())
+    .filter(Boolean);
+}
+
+function currentExplorerStep() {
+  return explorerState.steps[explorerState.stepIdx];
+}
+
+/**
+ * Open the explorer. `principle` null = "Create with AI" (starts by naming
+ * the principle). `opts.steps` limits the run, e.g. to the empty fields.
+ */
+function openExplorerWizard(principle, opts = {}) {
+  clearAutoAdvance();
   explorerState.principle = {
     id: principle?.id,
     title: principle?.title || '',
     description: principle?.description || '',
-    category: principle?.category || 'meta',
+    category: principle?.category || 'work',
     priority: principle?.priority ?? 5,
     behavior: principle?.behavior || '',
     antiPattern: principle?.antiPattern,
@@ -3956,35 +4532,111 @@ function openExplorerWizard(principle) {
   };
   explorerState.history = [];
   explorerState.currentStepTurns = [];
-  explorerState.step = 'behavior';
-  explorerState.isFirstMessage = true;
+  explorerState.steps = Array.isArray(opts.steps) && opts.steps.length > 0 ? opts.steps.slice() : EXPLORER_STEPS.slice();
+  explorerState.stepIdx = 0;
   explorerState.pendingSuggested = null;
   explorerState.existingId = principle?.id || null;
-
-  $('#explorer-modal-title').textContent =
-    `Explore: ${explorerState.principle.title || '(new draft)'} — ${STEP_LABELS[explorerState.step]}`;
+  explorerState.busy = false;
+  explorerState.phase = principle ? 'step' : 'initial';
   $('#explorer-modal').hidden = false;
-  $('#explorer-modal-next').hidden = true;
-  renderExplorerStep();
-  // Auto-fire the opener turn.
-  fireExplorerStep('');
+  if (explorerState.phase === 'initial') {
+    renderExplorerInitial();
+  } else {
+    startExplorerStep();
+  }
 }
 
 function closeExplorerModal() {
+  clearAutoAdvance();
   $('#explorer-modal').hidden = true;
   $('#explorer-modal-body').innerHTML = '';
 }
 
-function renderExplorerStep() {
+function setExplorerChrome() {
+  const p = explorerState.principle;
+  const name = p.title || '(new principle)';
+  const step = currentExplorerStep();
+  let suffix = 'Create with AI';
+  if (explorerState.phase === 'step' && step) {
+    suffix = `${STEP_LABELS[step]} (${explorerState.stepIdx + 1}/${explorerState.steps.length})`;
+  } else if (explorerState.phase === 'review') {
+    suffix = 'Review';
+  }
+  $('#explorer-modal-title').textContent = `Explore: ${name} — ${suffix}`;
+  const inStep = explorerState.phase === 'step';
+  $('#explorer-modal-skip').hidden = !inStep;
+  const next = $('#explorer-modal-next');
+  next.hidden = !(inStep && explorerState.pendingSuggested);
+  next.textContent =
+    explorerState.stepIdx === explorerState.steps.length - 1 ? 'Accept & review' : 'Accept & next step';
+  next.disabled = explorerState.busy;
+  $('#explorer-modal-skip').disabled = explorerState.busy;
+}
+
+// ---------- Initial: name the principle ("Create with AI") ----------
+
+function renderExplorerInitial() {
+  setExplorerChrome();
   const body = $('#explorer-modal-body');
   body.innerHTML = '';
-  const wrap = h('div', { class: 'explorer-wrap', 'data-testid': `explorer-step-${explorerState.step}` });
-  // Step indicator
+  const wrap = h('div', { class: 'explorer-wrap', 'data-testid': 'explorer-initial' });
+  wrap.appendChild(
+    h(
+      'p',
+      { class: 'explorer-intro' },
+      'Name the principle in a few words. The coach then asks you, one step at a time, when it applies, what breaking it looks like, which questions should trigger it, and real examples. You review everything before it is saved.',
+    ),
+  );
+  const fields = {
+    title: input('Title', '', 'e.g. Pain + Reflection = Progress'),
+    description: textarea('What it means (one or two sentences)', '', 'In plain language.', 3),
+    category: select('Category', ['life', 'work', 'relationships', 'health', 'finance', 'meta'], 'work'),
+  };
+  for (const f of Object.values(fields)) wrap.appendChild(f.wrap);
+  const start = h('button', { class: 'btn-primary', 'data-testid': 'explorer-start' }, 'Start exploring');
+  start.addEventListener('click', () => {
+    const title = fields.title.input.value.trim();
+    if (!title) {
+      toast('Give the principle a title first.', 'err');
+      fields.title.input.focus();
+      return;
+    }
+    explorerState.principle.title = title;
+    explorerState.principle.description = fields.description.input.value.trim();
+    explorerState.principle.category = fields.category.input.value;
+    explorerState.phase = 'step';
+    startExplorerStep();
+  });
+  wrap.appendChild(start);
+  body.appendChild(wrap);
+  fields.title.input.focus();
+}
+
+// ---------- Steps ----------
+
+function startExplorerStep() {
+  clearAutoAdvance();
+  explorerState.currentStepTurns = [];
+  explorerState.pendingSuggested = null;
+  explorerState.autoHold = false;
+  renderExplorerStep();
+  fireExplorerStep('');
+}
+
+function renderExplorerStep() {
+  setExplorerChrome();
+  const step = currentExplorerStep();
+  const body = $('#explorer-modal-body');
+  body.innerHTML = '';
+  const wrap = h('div', { class: 'explorer-wrap', 'data-testid': `explorer-step-${step}` });
+  // Step indicator: only the steps this run walks.
   const steps = h('div', { class: 'explorer-steps' });
-  for (const s of EXPLORER_STEPS) {
-    const dot = h('span', { class: 'explorer-step-dot' + (s === explorerState.step ? ' active' : '') }, STEP_LABELS[s]);
-    steps.appendChild(dot);
-  }
+  explorerState.steps.forEach((s, i) => {
+    const cls =
+      'explorer-step-dot' + (i === explorerState.stepIdx ? ' active' : i < explorerState.stepIdx ? ' done' : '');
+    steps.appendChild(h('span', { class: cls }, STEP_LABELS[s]));
+  });
+  steps.appendChild(h('span', { class: 'explorer-step-dot' }, 'Review'));
   wrap.appendChild(steps);
   // Transcript
   const transcript = h('div', { class: 'explorer-transcript' });
@@ -3996,25 +4648,67 @@ function renderExplorerStep() {
     div.appendChild(content);
     transcript.appendChild(div);
   }
+  if (explorerState.busy) transcript.appendChild(h('div', { class: 'explorer-thinking' }, 'Coach thinking…'));
   wrap.appendChild(transcript);
+
+  // The suggestion, editable before it is accepted.
+  if (explorerState.pendingSuggested) {
+    const box = h('div', { class: 'explorer-suggestion', 'data-testid': 'explorer-suggestion' });
+    box.appendChild(
+      h('div', { class: 'explorer-suggestion-label' }, `Suggested ${STEP_LABELS[step].toLowerCase()} — edit it if it is not quite right`),
+    );
+    const ta = h('textarea', {
+      id: 'explorer-suggestion-input',
+      rows: step === 'priority' ? '2' : '4',
+      'data-testid': 'explorer-suggestion-input',
+    });
+    ta.value = explorerState.pendingSuggested;
+    ta.addEventListener('input', holdAutoAdvance);
+    ta.addEventListener('focus', holdAutoAdvance);
+    box.appendChild(ta);
+    box.appendChild(h('div', { class: 'explorer-countdown', id: 'explorer-countdown' }));
+    wrap.appendChild(box);
+  }
+
   // Composer
   const composer = h('div', { class: 'explorer-composer' });
-  const input = h('textarea', { rows: '3', placeholder: 'Type your answer…', 'data-testid': 'explorer-input' });
-  const sendBtn = h('button', { class: 'btn-primary', 'data-testid': 'explorer-send' }, 'Send');
-  sendBtn.addEventListener('click', () => {
-    const text = input.value.trim();
-    if (!text) return;
-    explorerState.currentStepTurns.push({ step: explorerState.step, role: 'user', content: text });
-    explorerState.isFirstMessage = false;
-    input.value = '';
-    renderExplorerStep();
-    fireExplorerStep(text);
+  const inputEl = h('textarea', {
+    rows: '3',
+    placeholder: explorerState.pendingSuggested
+      ? 'Not right yet? Tell the coach what is off… (Enter sends, Shift+Enter = new line)'
+      : 'Type your answer… (Enter sends, Shift+Enter = new line)',
+    'data-testid': 'explorer-input',
   });
-  composer.appendChild(input);
+  const sendBtn = h('button', { class: 'btn-primary', 'data-testid': 'explorer-send' }, 'Send');
+  const send = () => {
+    if (explorerState.busy) return;
+    const text = inputEl.value.trim();
+    if (!text) return;
+    clearAutoAdvance();
+    explorerState.autoHold = true;
+    explorerState.currentStepTurns.push({ step, role: 'user', content: text });
+    inputEl.value = '';
+    fireExplorerStep(text);
+  };
+  sendBtn.addEventListener('click', send);
+  inputEl.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) {
+      ev.preventDefault();
+      send();
+    }
+  });
+  inputEl.addEventListener('input', holdAutoAdvance);
+  sendBtn.disabled = explorerState.busy;
+  composer.appendChild(inputEl);
   composer.appendChild(sendBtn);
   wrap.appendChild(composer);
   body.appendChild(wrap);
-  // Working draft summary
+  body.appendChild(renderExplorerDraft());
+  transcript.scrollTop = transcript.scrollHeight;
+  if (!explorerState.busy && !explorerState.pendingSuggested) inputEl.focus();
+}
+
+function renderExplorerDraft() {
   const draft = h('div', { class: 'explorer-draft' });
   const p = explorerState.principle;
   const lines = [
@@ -4023,11 +4717,11 @@ function renderExplorerStep() {
     `Priority: ${p.priority}/10`,
     p.behavior ? `Behavior: ${truncateForExplorer(p.behavior, 100)}` : '',
     p.antiPattern ? `Anti-pattern: ${truncateForExplorer(p.antiPattern, 100)}` : '',
-    Array.isArray(p.triggerQuestions) && p.triggerQuestions.length > 0 ? `Triggers: ${p.triggerQuestions.length} q` : '',
+    Array.isArray(p.triggerQuestions) && p.triggerQuestions.length > 0 ? `Trigger questions: ${p.triggerQuestions.length}` : '',
     Array.isArray(p.examples) && p.examples.length > 0 ? `Examples: ${p.examples.length}` : '',
   ].filter(Boolean);
   draft.innerHTML = `<strong>Working draft</strong><br>` + lines.map((l) => `<span>${escHtml(l)}</span>`).join('<br>');
-  body.appendChild(draft);
+  return draft;
 }
 
 function truncateForExplorer(s, max) {
@@ -4036,46 +4730,88 @@ function truncateForExplorer(s, max) {
 }
 
 async function fireExplorerStep(userMessage) {
-  const body = $('#explorer-modal-body');
-  const thinking = h('div', { class: 'explorer-thinking' }, 'Coach thinking…');
-  body.appendChild(thinking);
+  const step = currentExplorerStep();
+  // Everything said in this step so far goes with the call, so the coach
+  // remembers its own question. The user's new message travels separately
+  // (the server appends it), so it is left out of the turns here.
+  const stepTurns = userMessage
+    ? explorerState.currentStepTurns.slice(0, -1)
+    : explorerState.currentStepTurns.slice();
+  explorerState.busy = true;
+  renderExplorerStep();
   try {
     const result = await fetchJSON('/api/principles/explore-step', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
         principle: explorerState.principle,
-        history: explorerState.history,
-        step: explorerState.step,
+        history: [...explorerState.history, ...stepTurns],
+        step,
         userMessage,
-        isFirstMessage: explorerState.isFirstMessage,
+        isFirstMessage: stepTurns.length === 0,
       }),
     });
-    explorerState.currentStepTurns.push({ step: explorerState.step, role: 'assistant', content: result.reply });
-    explorerState.isFirstMessage = false;
-    if (result.synthesised && result.suggested) {
-      explorerState.pendingSuggested = result.suggested;
-      $('#explorer-modal-next').hidden = false;
-    }
+    if ($('#explorer-modal').hidden || currentExplorerStep() !== step || explorerState.phase !== 'step') return;
+    explorerState.currentStepTurns.push({ step, role: 'assistant', content: result.reply });
+    explorerState.pendingSuggested = result.synthesised && result.suggested ? result.suggested : null;
+    explorerState.busy = false;
     renderExplorerStep();
+    if (explorerState.pendingSuggested && AUTO_ADVANCE_STEPS.includes(step) && !explorerState.autoHold) {
+      scheduleAutoAdvance();
+    }
   } catch (e) {
-    thinking.remove();
+    explorerState.busy = false;
+    renderExplorerStep();
     toast('Coach failed: ' + e.message, 'err');
   }
 }
 
+function scheduleAutoAdvance() {
+  clearAutoAdvance();
+  const el = $('#explorer-countdown');
+  if (el) {
+    el.innerHTML = '';
+    el.appendChild(document.createTextNode(`Accepting and moving on in ${AUTO_ADVANCE_MS / 1000} s… `));
+    const stay = h('button', { class: 'btn-link', 'data-testid': 'explorer-stay' }, 'Stay here');
+    stay.addEventListener('click', holdAutoAdvance);
+    el.appendChild(stay);
+  }
+  explorerState.autoTimer = setTimeout(() => {
+    explorerState.autoTimer = null;
+    advanceExplorerStep({});
+  }, AUTO_ADVANCE_MS);
+}
+
+function holdAutoAdvance() {
+  explorerState.autoHold = true;
+  clearAutoAdvance();
+}
+
+function clearAutoAdvance() {
+  if (explorerState.autoTimer) {
+    clearTimeout(explorerState.autoTimer);
+    explorerState.autoTimer = null;
+  }
+  const el = $('#explorer-countdown');
+  if (el) el.innerHTML = '';
+}
+
 async function advanceExplorerStep(opts) {
-  // Apply the pending suggestion (if any and not skipped).
-  if (!opts.skip && explorerState.pendingSuggested) {
+  if (explorerState.busy || explorerState.phase !== 'step') return;
+  clearAutoAdvance();
+  const step = currentExplorerStep();
+  if (!opts.skip) {
+    const edited = $('#explorer-suggestion-input');
+    const value = (edited ? edited.value : explorerState.pendingSuggested || '').trim();
+    if (!value) {
+      toast('No suggestion to accept yet — answer the coach, or skip the step.', 'err');
+      return;
+    }
     try {
       const r = await fetchJSON('/api/principles/apply-step', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          principle: explorerState.principle,
-          step: explorerState.step,
-          value: explorerState.pendingSuggested,
-        }),
+        body: JSON.stringify({ principle: explorerState.principle, step, value }),
       });
       explorerState.principle = { ...explorerState.principle, ...r.principle };
     } catch (e) {
@@ -4083,63 +4819,108 @@ async function advanceExplorerStep(opts) {
       return;
     }
   }
-  // Move the same-step turns into the global history so the next step has them.
+  // Move the same-step turns into the cross-step history so later steps build on them.
   explorerState.history = [...explorerState.history, ...explorerState.currentStepTurns];
   explorerState.currentStepTurns = [];
   explorerState.pendingSuggested = null;
-  $('#explorer-modal-next').hidden = true;
-  const idx = EXPLORER_STEPS.indexOf(explorerState.step);
-  if (idx === EXPLORER_STEPS.length - 1) {
-    // All steps done — save the principle.
-    await saveExploredPrinciple();
+  explorerState.stepIdx += 1;
+  if (explorerState.stepIdx >= explorerState.steps.length) {
+    explorerState.phase = 'review';
+    renderExplorerReview();
     return;
   }
-  explorerState.step = EXPLORER_STEPS[idx + 1];
-  explorerState.isFirstMessage = true;
-  $('#explorer-modal-title').textContent =
-    `Explore: ${explorerState.principle.title || '(new draft)'} — ${STEP_LABELS[explorerState.step]}`;
-  renderExplorerStep();
-  fireExplorerStep('');
+  startExplorerStep();
+}
+
+// ---------- Review: every field editable before saving ----------
+
+function renderExplorerReview() {
+  setExplorerChrome();
+  const p = explorerState.principle;
+  const body = $('#explorer-modal-body');
+  body.innerHTML = '';
+  const wrap = h('div', { class: 'explorer-wrap explorer-review', 'data-testid': 'explorer-review' });
+  wrap.appendChild(
+    h('p', { class: 'explorer-intro' }, 'Read it through and fix anything before it is saved. One trigger question or example per line.'),
+  );
+  const fields = {
+    title: input('Title', p.title, ''),
+    description: textarea('Description', p.description, '', 2),
+    category: select('Category', ['life', 'work', 'relationships', 'health', 'finance', 'meta'], p.category),
+    behavior: textarea('Behavior (when and how to apply it)', p.behavior, '', 3),
+    antiPattern: textarea('Anti-pattern (what breaking it looks like)', p.antiPattern || '', '', 3),
+    triggerQuestions: textarea('Trigger questions (one per line)', (p.triggerQuestions || []).join('\n'), '', 4),
+    examples: textarea('Examples (one per line)', (p.examples || []).join('\n'), '', 4),
+    priority: input('Priority (1-10)', String(p.priority ?? 5), '5', 'number'),
+  };
+  for (const f of Object.values(fields)) wrap.appendChild(f.wrap);
+  const actions = h('div', { class: 'explorer-review-actions' });
+  const discard = h('button', { class: 'btn-secondary' }, 'Discard');
+  discard.addEventListener('click', closeExplorerModal);
+  const save = h('button', { class: 'btn-primary', 'data-testid': 'explorer-save' }, explorerState.existingId ? 'Save changes' : 'Save principle');
+  save.addEventListener('click', async () => {
+    const title = fields.title.input.value.trim();
+    if (!title) {
+      toast('Title is required.', 'err');
+      return;
+    }
+    const pr = Math.max(1, Math.min(10, Math.round(Number(fields.priority.input.value) || 5)));
+    explorerState.principle = {
+      ...explorerState.principle,
+      title,
+      description: fields.description.input.value.trim(),
+      category: fields.category.input.value,
+      behavior: fields.behavior.input.value.trim(),
+      antiPattern: fields.antiPattern.input.value.trim(),
+      triggerQuestions: linesToList(fields.triggerQuestions.input.value),
+      examples: linesToList(fields.examples.input.value),
+      priority: pr,
+    };
+    save.disabled = true;
+    const ok = await saveExploredPrinciple();
+    if (!ok) save.disabled = false;
+  });
+  actions.appendChild(discard);
+  actions.appendChild(save);
+  wrap.appendChild(actions);
+  body.appendChild(wrap);
 }
 
 async function saveExploredPrinciple() {
   const p = explorerState.principle;
+  const payload = {
+    title: p.title,
+    description: p.description,
+    category: p.category,
+    behavior: p.behavior,
+    antiPattern: p.antiPattern || '',
+    triggerQuestions: p.triggerQuestions || [],
+    examples: p.examples || [],
+    priority: p.priority,
+  };
   try {
     if (explorerState.existingId) {
       await fetchJSON(`/api/principles/${explorerState.existingId}`, {
         method: 'PATCH',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          behavior: p.behavior,
-          antiPattern: p.antiPattern,
-          triggerQuestions: p.triggerQuestions,
-          examples: p.examples,
-          priority: p.priority,
-        }),
+        body: JSON.stringify(payload),
       });
-      toast(`Saved refined principle "${p.title}".`, 'ok');
+      toast(`Saved "${p.title}".`, 'ok');
     } else {
       await fetchJSON('/api/principles', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          title: p.title,
-          description: p.description,
-          category: p.category,
-          behavior: p.behavior,
-          antiPattern: p.antiPattern,
-          triggerQuestions: p.triggerQuestions,
-          examples: p.examples,
-          priority: p.priority,
-        }),
+        body: JSON.stringify(payload),
       });
-      toast(`Created new principle "${p.title}".`, 'ok');
+      toast(`Created "${p.title}".`, 'ok');
     }
     closeExplorerModal();
     await refreshState({ silent: true });
     if (state.route === 'principles') navigate('principles');
+    return true;
   } catch (e) {
     toast('Save failed: ' + e.message, 'err');
+    return false;
   }
 }
 

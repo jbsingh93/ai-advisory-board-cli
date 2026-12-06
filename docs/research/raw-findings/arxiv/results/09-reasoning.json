@@ -1,0 +1,1038 @@
+{
+  "query": "(abs:\"chain of thought\" OR abs:\"tree of thoughts\" OR abs:\"self-consistency\") AND cat:cs.CL",
+  "count": 50,
+  "results": [
+    {
+      "id": "http://arxiv.org/abs/2412.01690v1",
+      "title": "Can We Afford The Perfect Prompt? Balancing Cost and Accuracy with the Economical Prompting Index",
+      "authors": [
+        "Tyler McDonald",
+        "Anthony Colosimo",
+        "Yifeng Li",
+        "Ali Emami"
+      ],
+      "published": "2024-12-02T16:34:18Z",
+      "updated": "2024-12-02T16:34:18Z",
+      "summary": "As prompt engineering research rapidly evolves, evaluations beyond accuracy are crucial for developing cost-effective techniques. We present the Economical Prompting Index (EPI), a novel metric that combines accuracy scores with token consumption, adjusted by a user-specified cost concern level to reflect different resource constraints. Our study examines 6 advanced prompting techniques, including Chain-of-Thought, Self-Consistency, and Tree of Thoughts, across 10 widely-used language models and 4 diverse datasets. We demonstrate that approaches such as Self-Consistency often provide statistically insignificant gains while becoming cost-prohibitive. For example, on high-performing models like Claude 3.5 Sonnet, the EPI of simpler techniques like Chain-of-Thought (0.72) surpasses more complex methods like Self-Consistency (0.64) at slight cost concern levels. Our findings suggest a reevaluation of complex prompting strategies in resource-constrained scenarios, potentially reshaping future research priorities and improving cost-effectiveness for end-users.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2412.01690v1",
+      "comment": "5 pages (excluding references), accepted to Coling 2025"
+    },
+    {
+      "id": "http://arxiv.org/abs/2311.08097v4",
+      "title": "Empowering Multi-step Reasoning across Languages via Tree-of-Thoughts",
+      "authors": [
+        "Leonardo Ranaldi",
+        "Giulia Pucci",
+        "Federico Ranaldi",
+        "Elena Sofia Ruzzetti",
+        "Fabio Massimo Zanzotto"
+      ],
+      "published": "2023-11-14T11:49:43Z",
+      "updated": "2024-06-21T06:06:51Z",
+      "summary": "Reasoning methods, best exemplified by the well-known Chain-of-Thought (CoT), empower the reasoning abilities of Large Language Models (LLMs) by eliciting them to solve complex tasks in a step-by-step manner. Although they are achieving significant success, the ability to deliver multi-step reasoning remains limited to English because of the imbalance in the distribution of pre-training data, which makes other languages a barrier. In this paper, we propose Cross-lingual Tree-of-Thoughts (Cross-ToT), a method for aligning Cross-lingual CoT reasoning across languages. The proposed method, through a self-consistent cross-lingual prompting mechanism inspired by the Tree-of-Thoughts approach, provides multi-step reasoning paths in different languages that, during the steps, lead to the final solution. Experimental evaluations show that our method significantly outperforms existing prompting methods by reducing the number of interactions and achieving state-of-the-art performance.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2311.08097v4",
+      "comment": "Findings of the Association for Computational Linguistics: NAACL 2024"
+    },
+    {
+      "id": "http://arxiv.org/abs/2410.06634v1",
+      "title": "Tree of Problems: Improving structured problem solving with compositionality",
+      "authors": [
+        "Armel Zebaze",
+        "Beno\u00eet Sagot",
+        "Rachel Bawden"
+      ],
+      "published": "2024-10-09T07:35:46Z",
+      "updated": "2024-10-09T07:35:46Z",
+      "summary": "Large Language Models (LLMs) have demonstrated remarkable performance across multiple tasks through in-context learning. For complex reasoning tasks that require step-by-step thinking, Chain-of-Thought (CoT) prompting has given impressive results, especially when combined with self-consistency. Nonetheless, some tasks remain particularly difficult for LLMs to solve. Tree of Thoughts (ToT) and Graph of Thoughts (GoT) emerged as alternatives, dividing the complex problem into paths of subproblems. In this paper, we propose Tree of Problems (ToP), a simpler version of ToT, which we hypothesise can work better for complex tasks that can be divided into identical subtasks. Our empirical results show that our approach outperforms ToT and GoT, and in addition performs better than CoT on complex reasoning tasks. All code for this paper is publicly available here: https://github.com/ArmelRandy/tree-of-problems.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2410.06634v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2409.14051v2",
+      "title": "GroupDebate: Enhancing the Efficiency of Multi-Agent Debate Using Group Discussion",
+      "authors": [
+        "Tongxuan Liu",
+        "Xingyu Wang",
+        "Weizhe Huang",
+        "Wenjiang Xu",
+        "Yuting Zeng",
+        "Lei Jiang",
+        "Hailong Yang",
+        "Jing Li"
+      ],
+      "published": "2024-09-21T07:49:38Z",
+      "updated": "2025-12-26T09:07:24Z",
+      "summary": "In recent years, Large Language Models (LLMs) have demonstrated remarkable capabilities across diverse NLP tasks. Extensive research has explored how to enhance the logical reasoning abilities such as Chain-of-Thought, Chain-of-Thought with Self-Consistency, Tree-Of-Thoughts, and multi-agent debates. In the context of multi-agent debates, significant performance improvements can be achieved with an increasing number of agents and debate rounds. However, the escalation in the number of agents and debate rounds can drastically raise the tokens cost of debates, thereby limiting the scalability of the multi-agent debate technique. To better harness the advantages of multi-agent debates in logical reasoning tasks, this paper proposes a method to significantly reduce token cost in multi-agent debates. This approach involves dividing all agents into multiple debate groups, with agents engaging in debates within their respective groups and sharing interim debate results between groups. Comparative experiments across multiple datasets have demonstrated that this method can reduce the total tokens by up to 51.7% during debates and while potentially enhancing accuracy by as much as 25%. Our method significantly enhances the performance and efficiency of interactions in the multi-agent debate.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2409.14051v2",
+      "comment": "Accepted by AAMAS 2026"
+    },
+    {
+      "id": "http://arxiv.org/abs/2604.25039v1",
+      "title": "Dual-Track CoT: Budget-Aware Stepwise Guidance for Small LMs",
+      "authors": [
+        "Sagnik Chatterjee",
+        "Atharva Patil",
+        "Sricharan Ramesh"
+      ],
+      "published": "2026-04-27T22:43:33Z",
+      "updated": "2026-04-27T22:43:33Z",
+      "summary": "Large Language Models (LLMs) solve many reasoning tasks via chain-of-thought (CoT) prompting, but smaller models (about 7 to 8B parameters) still struggle with multi-step reasoning under tight compute and token budgets. Existing test time reasoning methods such as self consistency (sampling multiple rationales and voting), Tree-of-Thoughts (search over intermediate thoughts), and critique revise loops improve performance, but often at high token cost and without fine-grained step-level control. This project1 aims to address that gap: can Small Language Models (SLMs) reason reliably using the same or fewer tokens? This question is both scientific and practical. Scientifically, it probes whether process supervision and simple test-time controls (such as token budgets and rejection of redundant steps) can substitute for model scale or large sampling counts. Practically, many deployments (on-device, low-latency, or cost-constrained settings) cannot afford huge models or dozens of sampled rationales per query. A method that improves SLM reasoning at fixed cost would therefore be directly useful.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2604.25039v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2409.17539v2",
+      "title": "Logic-of-Thought: Injecting Logic into Contexts for Full Reasoning in Large Language Models",
+      "authors": [
+        "Tongxuan Liu",
+        "Wenjiang Xu",
+        "Weizhe Huang",
+        "Yuting Zeng",
+        "Jiaxing Wang",
+        "Xingyu Wang",
+        "Hailong Yang",
+        "Jing Li"
+      ],
+      "published": "2024-09-26T04:59:45Z",
+      "updated": "2025-02-07T01:16:53Z",
+      "summary": "Large Language Models (LLMs) have demonstrated remarkable capabilities across various tasks but their performance in complex logical reasoning tasks remains unsatisfactory. Although some prompting methods, such as Chain-of-Thought, can improve the reasoning ability of LLMs to some extent, they suffer from an unfaithful issue where derived conclusions may not align with the generated reasoning chain. To address this issue, some studies employ the approach of propositional logic to further enhance logical reasoning abilities of LLMs. However, the potential omissions in the extraction of logical expressions in these methods can cause information loss in the logical reasoning process, thereby generating incorrect results. To this end, we propose Logic-of-Thought (LoT) prompting which employs propositional logic to generate expanded logical information descriptions and utilizes them as an additional augmentation to original contexts, thereby ensuring information completeness and enhancing logical reasoning ability. LoT is orthogonal to existing prompting methods and can be seamlessly integrated with them. Extensive experiments demonstrate that LoT boosts the performance of various prompting methods with a striking margin across five logical reasoning tasks. In particular, LoT enhances Chain-of-Thought's performance on the ReClor dataset by +4.35%, improves Chain-of-Thought with Self-Consistency's performance on the RuleTaker dataset by +3.52%, and boosts performance of Tree-of-Thoughts on the ProofWriter dataset by +8%.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2409.17539v2",
+      "comment": "18 pages, Accepted to NAACL2025"
+    },
+    {
+      "id": "http://arxiv.org/abs/2203.11171v4",
+      "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+      "authors": [
+        "Xuezhi Wang",
+        "Jason Wei",
+        "Dale Schuurmans",
+        "Quoc Le",
+        "Ed Chi",
+        "Sharan Narang",
+        "Aakanksha Chowdhery",
+        "Denny Zhou"
+      ],
+      "published": "2022-03-21T17:48:52Z",
+      "updated": "2023-03-07T17:57:37Z",
+      "summary": "Chain-of-thought prompting combined with pre-trained large language models has achieved encouraging results on complex reasoning tasks. In this paper, we propose a new decoding strategy, self-consistency, to replace the naive greedy decoding used in chain-of-thought prompting. It first samples a diverse set of reasoning paths instead of only taking the greedy one, and then selects the most consistent answer by marginalizing out the sampled reasoning paths. Self-consistency leverages the intuition that a complex reasoning problem typically admits multiple different ways of thinking leading to its unique correct answer. Our extensive empirical evaluation shows that self-consistency boosts the performance of chain-of-thought prompting with a striking margin on a range of popular arithmetic and commonsense reasoning benchmarks, including GSM8K (+17.9%), SVAMP (+11.0%), AQuA (+12.2%), StrategyQA (+6.4%) and ARC-challenge (+3.9%).",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2203.11171v4",
+      "comment": "Published at ICLR 2023. V2: added PaLM results; V3: added UL2 results; V4: camera ready version at ICLR 2023"
+    },
+    {
+      "id": "http://arxiv.org/abs/2401.05787v2",
+      "title": "Chain of Evidences and Evidence to Generate: Prompting for Context Grounded and Retrieval Augmented Reasoning",
+      "authors": [
+        "Md Rizwan Parvez"
+      ],
+      "published": "2024-01-11T09:49:15Z",
+      "updated": "2025-03-17T10:35:11Z",
+      "summary": "While chain-of-thoughts (CoT) prompting has revolutionized how LLMs perform reasoning tasks, its current methods and variations (e.g, Self-consistency, ReACT, Reflexion, Tree-of-Thoughts (ToT), Cumulative Reasoning (CR) etc.,) suffer from limitations like limited context grounding, hallucination/inconsistent output generation, and iterative sluggishness. To overcome these challenges, we introduce a novel mono/dual-step zero-shot prompting framework built upon two unique strategies Chain of Evidences (CoE)} and Evidence to Generate (E2G). Instead of unverified reasoning claims, our innovative approaches leverage the power of \"evidence for decision making\" by first focusing exclusively on the thought sequences explicitly mentioned in the context which then serve as extracted evidence, guiding the LLM's output generation process with greater precision and efficiency. This simple yet potent approach unlocks the full potential of chain-of-thoughts prompting, facilitating faster, more reliable, and contextually aware reasoning in LLMs. Our framework consistently achieves remarkable results across various knowledge-intensive reasoning and generation tasks, surpassing baseline approaches with state-of-the-art LLMs. For instance, (i) on the LogiQA benchmark using GPT-4, CoE achieves a new state-of-the-art accuracy of 53.8%, surpassing CoT by 18%, ToT by 11%, and CR by 9%; (ii) CoE with PaLM-2 outperforms the variable-shot performance of Gemini Ultra by 0.9 F1 points, achieving an F1 score of 83.3 on DROP. We release our prompts and outputs on these benchmarks as a new instruction tuning dataset for future research at https://huggingface.co/datasets/kagnlp/Chain-of-Evidences/.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2401.05787v2",
+      "comment": "Accepted at NAACL KnowledgeNLP 2025"
+    },
+    {
+      "id": "http://arxiv.org/abs/2502.03671v2",
+      "title": "Advancing Reasoning in Large Language Models: Promising Methods and Approaches",
+      "authors": [
+        "Avinash Patil",
+        "Aryan Jadon"
+      ],
+      "published": "2025-02-05T23:31:39Z",
+      "updated": "2025-05-28T05:08:18Z",
+      "summary": "Large Language Models (LLMs) have succeeded remarkably in various natural language processing (NLP) tasks, yet their reasoning capabilities remain a fundamental challenge. While LLMs exhibit impressive fluency and factual recall, their ability to perform complex reasoning-spanning logical deduction, mathematical problem-solving, commonsense inference, and multi-step reasoning-often falls short of human expectations. This survey provides a comprehensive review of emerging techniques enhancing reasoning in LLMs. We categorize existing methods into key approaches, including prompting strategies (e.g., Chain-of-Thought reasoning, Self-Consistency, and Tree-of-Thought reasoning), architectural innovations (e.g., retrieval-augmented models, modular reasoning networks, and neuro-symbolic integration), and learning paradigms (e.g., fine-tuning with reasoning-specific datasets, reinforcement learning, and self-supervised reasoning objectives). Additionally, we explore evaluation frameworks used to assess reasoning in LLMs and highlight open challenges, such as hallucinations, robustness, and reasoning generalization across diverse tasks. By synthesizing recent advancements, this survey aims to provide insights into promising directions for future research and practical applications of reasoning-augmented LLMs.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2502.03671v2",
+      "comment": "9 Pages, 1 Figure, IEEE Format"
+    },
+    {
+      "id": "http://arxiv.org/abs/2409.11056v2",
+      "title": "Large Language Models are Good Multi-lingual Learners : When LLMs Meet Cross-lingual Prompts",
+      "authors": [
+        "Teng Wang",
+        "Zhenqi He",
+        "Wing-Yin Yu",
+        "Xiaojin Fu",
+        "Xiongwei Han"
+      ],
+      "published": "2024-09-17T10:33:27Z",
+      "updated": "2025-04-18T07:50:08Z",
+      "summary": "With the advent of Large Language Models (LLMs), generating rule-based data for real-world applications has become more accessible. Due to the inherent ambiguity of natural language and the complexity of rule sets, especially in long contexts, LLMs often struggle to follow all specified rules, frequently omitting at least one. To enhance the reasoning and understanding of LLMs on long and complex contexts, we propose a novel prompting strategy Multi-Lingual Prompt, namely MLPrompt, which automatically translates the error-prone rule that an LLM struggles to follow into another language, thus drawing greater attention to it. Experimental results on public datasets across various tasks have shown MLPrompt can outperform state-of-the-art prompting methods such as Chain of Thought, Tree of Thought, and Self-Consistency. Additionally, we introduce a framework integrating MLPrompt with an auto-checking mechanism for structured data generation, with a specific case study in text-to-MIP instances. Further, we extend the proposed framework for text-to-SQL to demonstrate its generation ability towards structured data synthesis.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2409.11056v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2501.19278v1",
+      "title": "Pheromone-based Learning of Optimal Reasoning Paths",
+      "authors": [
+        "Anirudh Chari",
+        "Aditya Tiwari",
+        "Richard Lian",
+        "Suraj Reddy",
+        "Brian Zhou"
+      ],
+      "published": "2025-01-31T16:42:31Z",
+      "updated": "2025-01-31T16:42:31Z",
+      "summary": "Large Language Models (LLMs) have demonstrated remarkable reasoning capabilities through chain-of-thought prompting, yet discovering effective reasoning methods for complex problems remains challenging due to the vast space of possible intermediate steps. We introduce Ant Colony Optimization-guided Tree of Thought (ACO-ToT), a novel algorithm that combines ACO with LLMs to discover optimal reasoning paths for complex problems efficiently. Drawing inspiration from Hebbian learning in neurological systems, our method employs a collection of distinctly fine-tuned LLM \"ants\" to traverse and lay pheromone trails through a centralized tree of thought, with each ant's movement governed by a weighted combination of existing pheromone trails and its own specialized expertise. The algorithm evaluates complete reasoning paths using a mixture-of-experts-based scoring function, with pheromones reinforcing productive reasoning paths across iterations. Experiments on three challenging reasoning tasks (GSM8K, ARC-Challenge, and MATH) demonstrate that ACO-ToT performs significantly better than existing chain-of-thought optimization approaches, suggesting that incorporating biologically inspired collective search mechanisms into LLM inference can substantially enhance reasoning capabilities.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2501.19278v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2402.11140v2",
+      "title": "Boosting of Thoughts: Trial-and-Error Problem Solving with Large Language Models",
+      "authors": [
+        "Sijia Chen",
+        "Baochun Li",
+        "Di Niu"
+      ],
+      "published": "2024-02-17T00:13:36Z",
+      "updated": "2025-01-06T21:18:24Z",
+      "summary": "The reasoning performance of Large Language Models (LLMs) on a wide range of problems critically relies on chain-of-thought prompting, which involves providing a few chain of thought demonstrations as exemplars in prompts. Recent work, e.g., Tree of Thoughts, has pointed out the importance of exploration and self-evaluation in reasoning step selection for complex problem solving. In this paper, we present Boosting of Thoughts (BoT), an automated prompting framework for problem solving with LLMs by iteratively exploring and self-evaluating many trees of thoughts in order to acquire an ensemble of trial-and-error reasoning experiences, which will serve as a new form of prompting to solve the complex problem. Starting from a simple prompt without requiring examples, BoT iteratively explores and evaluates a large collection of reasoning steps, and more importantly, uses error analysis obtained from the LLM on them to explicitly revise prompting, which in turn enhances reasoning step generation, until a final answer is attained. Our experiments with GPT-4 and Llama2 across extensive complex mathematical problems demonstrate that BoT consistently achieves higher or comparable problem-solving rates than other advanced prompting approaches.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2402.11140v2",
+      "comment": "Accepted as a poster paper by ICLR2024. 27 pages, 5 figures, 18 tables. [Source Code](https://github.com/iQua/llmpebase/tree/main/examples/BoTReasoning)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2305.10601v2",
+      "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+      "authors": [
+        "Shunyu Yao",
+        "Dian Yu",
+        "Jeffrey Zhao",
+        "Izhak Shafran",
+        "Thomas L. Griffiths",
+        "Yuan Cao",
+        "Karthik Narasimhan"
+      ],
+      "published": "2023-05-17T23:16:17Z",
+      "updated": "2023-12-03T22:50:35Z",
+      "summary": "Language models are increasingly being deployed for general problem solving across a wide range of tasks, but are still confined to token-level, left-to-right decision-making processes during inference. This means they can fall short in tasks that require exploration, strategic lookahead, or where initial decisions play a pivotal role. To surmount these challenges, we introduce a new framework for language model inference, Tree of Thoughts (ToT), which generalizes over the popular Chain of Thought approach to prompting language models, and enables exploration over coherent units of text (thoughts) that serve as intermediate steps toward problem solving. ToT allows LMs to perform deliberate decision making by considering multiple different reasoning paths and self-evaluating choices to decide the next course of action, as well as looking ahead or backtracking when necessary to make global choices. Our experiments show that ToT significantly enhances language models' problem-solving abilities on three novel tasks requiring non-trivial planning or search: Game of 24, Creative Writing, and Mini Crosswords. For instance, in Game of 24, while GPT-4 with chain-of-thought prompting only solved 4% of tasks, our method achieved a success rate of 74%. Code repo with all prompts: https://github.com/princeton-nlp/tree-of-thought-llm.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2305.10601v2",
+      "comment": "NeurIPS 2023 camera ready version. Code repo with all prompts: https://github.com/princeton-nlp/tree-of-thought-llm"
+    },
+    {
+      "id": "http://arxiv.org/abs/2505.12717v2",
+      "title": "ToTRL: Unlock LLM Tree-of-Thoughts Reasoning Potential through Puzzles Solving",
+      "authors": [
+        "Haoyuan Wu",
+        "Xueyi Chen",
+        "Rui Ming",
+        "Jilong Gao",
+        "Shoubo Hu",
+        "Zhuolun He",
+        "Bei Yu"
+      ],
+      "published": "2025-05-19T05:18:58Z",
+      "updated": "2025-12-26T12:24:50Z",
+      "summary": "Large language models (LLMs) demonstrate significant reasoning capabilities, particularly through long chain-of-thought (CoT) processes, which can be elicited by reinforcement learning (RL). However, prolonged CoT reasoning presents limitations, primarily verbose outputs due to excessive introspection. The reasoning process in these LLMs often appears to follow a trial-and-error methodology rather than a systematic, logical deduction. In contrast, tree-of-thoughts (ToT) offers a conceptually more advanced approach by modeling reasoning as an exploration within a tree structure. This reasoning structure facilitates the parallel generation and evaluation of multiple reasoning branches, allowing for the active identification, assessment, and pruning of unproductive paths. This process can potentially lead to improved performance and reduced token costs. Building upon the long CoT capability of LLMs, we introduce tree-of-thoughts RL (ToTRL), a novel on-policy RL framework with a rule-based reward. ToTRL is designed to guide LLMs in developing the parallel ToT strategy based on the sequential CoT strategy. Furthermore, we employ LLMs as players in a puzzle game during the ToTRL training process. Solving puzzle games inherently necessitates exploring interdependent choices and managing multiple constraints, which requires the construction and exploration of a thought tree, providing challenging tasks for cultivating the ToT reasoning capability. Our empirical evaluations demonstrate that our ToTQwen3-8B model, trained with our ToTRL, achieves significant improvement in performance and reasoning efficiency on complex reasoning tasks.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2505.12717v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2311.17311v1",
+      "title": "Universal Self-Consistency for Large Language Model Generation",
+      "authors": [
+        "Xinyun Chen",
+        "Renat Aksitov",
+        "Uri Alon",
+        "Jie Ren",
+        "Kefan Xiao",
+        "Pengcheng Yin",
+        "Sushant Prakash",
+        "Charles Sutton",
+        "Xuezhi Wang",
+        "Denny Zhou"
+      ],
+      "published": "2023-11-29T02:07:09Z",
+      "updated": "2023-11-29T02:07:09Z",
+      "summary": "Self-consistency with chain-of-thought prompting (CoT) has demonstrated remarkable performance gains on various challenging tasks, by utilizing multiple reasoning paths sampled from large language models (LLMs). However, self-consistency relies on the answer extraction process to aggregate multiple solutions, which is not applicable to free-form answers. In this work, we propose Universal Self-Consistency (USC), which leverages LLMs themselves to select the most consistent answer among multiple candidates. We evaluate USC on a variety of benchmarks, including mathematical reasoning, code generation, long-context summarization, and open-ended question answering. On open-ended generation tasks where the original self-consistency method is not applicable, USC effectively utilizes multiple samples and improves the performance. For mathematical reasoning, USC matches the standard self-consistency performance without requiring the answer formats to be similar. Finally, without access to execution results, USC also matches the execution-based voting performance on code generation.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2311.17311v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2605.06040v1",
+      "title": "Novelty-based Tree-of-Thought Search for LLM Reasoning and Planning",
+      "authors": [
+        "Leon Hamm",
+        "Zlatan Ajanovic"
+      ],
+      "published": "2026-05-07T11:28:53Z",
+      "updated": "2026-05-07T11:28:53Z",
+      "summary": "Although advances such as chain-of-thought, tree-of-thought or reinforcement learning have improved the performance of LLMs in reasoning and planning tasks, they are still brittle and have not achieved human-level performance in many domains, and often suffer from high time and token costs. Inspired by the success of width-based search in planning, we explore how the concept of novelty can be transferred to language domains and how it can improve tree-of-thought reasoning. A tree of thoughts relies on building possible \"paths\" of consecutive ideas or thoughts. These are generated by repeatedly prompting an LLM. In our paper, a measurable concept of novelty is proposed that describes the uniqueness of a new node (thought) in comparison to nodes previously seen in the search tree. Novelty is estimated by prompting an LLM and making use of embedded general knowledge from pre-training. This metric can then be used to prune branches and reduce the scope of the search. Although this method introduces more prompts per state, the overall token cost can be reduced by pruning and reducing the overall tree size. This procedure is tested and compared using several benchmarks in language-based planning and general reasoning.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2605.06040v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2309.07694v1",
+      "title": "Tree of Uncertain Thoughts Reasoning for Large Language Models",
+      "authors": [
+        "Shentong Mo",
+        "Miao Xin"
+      ],
+      "published": "2023-09-14T13:14:51Z",
+      "updated": "2023-09-14T13:14:51Z",
+      "summary": "While the recently introduced Tree of Thoughts (ToT) has heralded advancements in allowing Large Language Models (LLMs) to reason through foresight and backtracking for global decision-making, it has overlooked the inherent local uncertainties in intermediate decision points or \"thoughts\". These local uncertainties, intrinsic to LLMs given their potential for diverse responses, remain a significant concern in the reasoning process. Addressing this pivotal gap, we introduce the Tree of Uncertain Thoughts (TouT) - a reasoning framework tailored for LLMs. Our TouT effectively leverages Monte Carlo Dropout to quantify uncertainty scores associated with LLMs' diverse local responses at these intermediate steps. By marrying this local uncertainty quantification with global search algorithms, TouT enhances the model's precision in response generation. We substantiate our approach with rigorous experiments on two demanding planning tasks: Game of 24 and Mini Crosswords. The empirical evidence underscores TouT's superiority over both ToT and chain-of-thought prompting methods.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2309.07694v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2511.14772v1",
+      "title": "Test-time Scaling of LLMs: A Survey from A Subproblem Structure Perspective",
+      "authors": [
+        "Zhuoyi Yang",
+        "Xu Guo",
+        "Tong Zhang",
+        "Huijuan Xu",
+        "Boyang Li"
+      ],
+      "published": "2025-11-01T18:41:23Z",
+      "updated": "2025-11-01T18:41:23Z",
+      "summary": "With this paper, we survey techniques for improving the predictive accuracy of pretrained large language models by allocating additional compute at inference time. In categorizing test-time scaling methods, we place special emphasis on how a problem is decomposed into subproblems and on the topological organization of these subproblems whether sequential, parallel, or tree-structured. This perspective allows us to unify diverse approaches such as Chain-of-Thought, Branch-Solve-Merge, and Tree-of-Thought under a common lens. We further synthesize existing analyses of these techniques, highlighting their respective strengths and weaknesses, and conclude by outlining promising directions for future research",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2511.14772v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2505.10772v1",
+      "title": "Ranked Voting based Self-Consistency of Large Language Models",
+      "authors": [
+        "Weiqin Wang",
+        "Yile Wang",
+        "Hui Huang"
+      ],
+      "published": "2025-05-16T01:09:43Z",
+      "updated": "2025-05-16T01:09:43Z",
+      "summary": "Majority voting is considered an effective method to enhance chain-of-thought reasoning, as it selects the answer with the highest \"self-consistency\" among different reasoning paths (Wang et al., 2023). However, previous chain-of-thought reasoning methods typically generate only a single answer in each trial, thereby ignoring the possibility of other potential answers. As a result, these alternative answers are often overlooked in subsequent voting processes. In this work, we propose to generate ranked answers in each reasoning process and conduct ranked voting among multiple ranked answers from different responses, thereby making the overall self-consistency more reliable. Specifically, we use three ranked voting methods: Instant-runoff voting, Borda count voting, and mean reciprocal rank voting. We validate our methods on six datasets, including three multiple-choice and three open-ended question-answering tasks, using both advanced open-source and closed-source large language models. Extensive experimental results indicate that our proposed method outperforms the baselines, showcasing the potential of leveraging the information of ranked answers and using ranked voting to improve reasoning performance. The code is available at https://github.com/szu-tera/RankedVotingSC.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2505.10772v1",
+      "comment": "ACL 2025 Findings"
+    },
+    {
+      "id": "http://arxiv.org/abs/2305.14934v3",
+      "title": "GRACE: Discriminator-Guided Chain-of-Thought Reasoning",
+      "authors": [
+        "Muhammad Khalifa",
+        "Lajanugen Logeswaran",
+        "Moontae Lee",
+        "Honglak Lee",
+        "Lu Wang"
+      ],
+      "published": "2023-05-24T09:16:51Z",
+      "updated": "2026-01-03T21:27:33Z",
+      "summary": "In the context of multi-step reasoning, e.g., with chain-of-thought, language models (LMs) can easily assign a high likelihood to incorrect steps. As a result, decoding strategies that optimize for solution likelihood often yield incorrect solutions. To address this issue, we propose Guiding chain-of-thought ReAsoning with a CorrectnEss Discriminator (GRACE), a stepwise decoding approach that steers the decoding process towards producing correct reasoning steps. GRACE employs a step-level verifier or discriminator trained with a contrastive loss over correct and incorrect steps, which is used during decoding to score next-step candidates based on their correctness. Importantly, GRACE only requires sampling from the LM, without the need for LM training or fine-tuning. Using models from FLAN-T5 and LLaMA families, we evaluate GRACE over four math and two symbolic reasoning tasks, where it exhibits substantial performance gains compared to greedy decoding, verifiers, and self-consistency in most settings. When further combined with self-consistency, GRACE outperforms all the baselines by sizeable margins. Human and LLM evaluations over GSM8K show that GRACE not only improves the final answer accuracy but also the correctness of the intermediate reasoning. Our implementation can be accessed at https://github.com/mukhal/grace.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2305.14934v3",
+      "comment": "Fixed typos"
+    },
+    {
+      "id": "http://arxiv.org/abs/2603.19118v1",
+      "title": "How Uncertainty Estimation Scales with Sampling in Reasoning Models",
+      "authors": [
+        "Maksym Del",
+        "Markus K\u00e4ngsepp",
+        "Marharyta Domnich",
+        "Ardi Tampuu",
+        "Lisa Yankovskaya",
+        "Meelis Kull",
+        "Mark Fishel"
+      ],
+      "published": "2026-03-19T16:42:05Z",
+      "updated": "2026-03-19T16:42:05Z",
+      "summary": "Uncertainty estimation is critical for deploying reasoning language models, yet remains poorly understood under extended chain-of-thought reasoning. We study parallel sampling as a fully black-box approach using verbalized confidence and self-consistency. Across three reasoning models and 17 tasks spanning mathematics, STEM, and humanities, we characterize how these signals scale. Both self-consistency and verbalized confidence scale in reasoning models, but self-consistency exhibits lower initial discrimination and lags behind verbalized confidence under moderate sampling. Most uncertainty gains, however, arise from signal combination: with just two samples, a hybrid estimator improves AUROC by up to $+12$ on average and already outperforms either signal alone even when scaled to much larger budgets, after which returns diminish. These effects are domain-dependent: in mathematics, the native domain of RLVR-style post-training, reasoning models achieve higher uncertainty quality and exhibit both stronger complementarity and faster scaling than in STEM or humanities.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2603.19118v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2601.08302v1",
+      "title": "Enhancing Sentiment Classification and Irony Detection in Large Language Models through Advanced Prompt Engineering Techniques",
+      "authors": [
+        "Marvin Schmitt",
+        "Anne Schwerk",
+        "Sebastian Lempert"
+      ],
+      "published": "2026-01-13T07:45:36Z",
+      "updated": "2026-01-13T07:45:36Z",
+      "summary": "This study investigates the use of prompt engineering to enhance large language models (LLMs), specifically GPT-4o-mini and gemini-1.5-flash, in sentiment analysis tasks. It evaluates advanced prompting techniques like few-shot learning, chain-of-thought prompting, and self-consistency against a baseline. Key tasks include sentiment classification, aspect-based sentiment analysis, and detecting subtle nuances such as irony. The research details the theoretical background, datasets, and methods used, assessing performance of LLMs as measured by accuracy, recall, precision, and F1 score. Findings reveal that advanced prompting significantly improves sentiment analysis, with the few-shot approach excelling in GPT-4o-mini and chain-of-thought prompting boosting irony detection in gemini-1.5-flash by up to 46%. Thus, while advanced prompting techniques overall improve performance, the fact that few-shot prompting works best for GPT-4o-mini and chain-of-thought excels in gemini-1.5-flash for irony detection suggests that prompting strategies must be tailored to both the model and the task. This highlights the importance of aligning prompt design with both the LLM's architecture and the semantic complexity of the task.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2601.08302v1",
+      "comment": "21 pages, 4 figures, 13 tables"
+    },
+    {
+      "id": "http://arxiv.org/abs/2407.11000v1",
+      "title": "Autonomous Prompt Engineering in Large Language Models",
+      "authors": [
+        "Daan Kepel",
+        "Konstantina Valogianni"
+      ],
+      "published": "2024-06-25T10:14:44Z",
+      "updated": "2024-06-25T10:14:44Z",
+      "summary": "Prompt engineering is a crucial yet challenging task for optimizing the performance of large language models (LLMs) on customized tasks. This pioneering research introduces the Automatic Prompt Engineering Toolbox (APET), which enables GPT-4 to autonomously apply prompt engineering techniques. By leveraging sophisticated strategies such as Expert Prompting, Chain of Thought, and Tree of Thoughts, APET empowers GPT-4 to dynamically optimize prompts, resulting in substantial improvements in tasks like Word Sorting (4.4% increase) and Geometric Shapes (6.8% increase). Despite encountering challenges in complex tasks such as Checkmate in One (-14.8%), these findings demonstrate the transformative potential of APET in automating complex prompt optimization processes without the use of external data. Overall, this research represents a significant leap in AI development, presenting a robust framework for future innovations in autonomous AI systems and highlighting the ability of GPT-4 to bring prompt engineering theory to practice. It establishes a foundation for enhancing performance in complex task performance and broadening the practical applications of these techniques in real-world scenarios.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.HC"
+      ],
+      "pdf": "https://arxiv.org/pdf/2407.11000v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2412.16533v1",
+      "title": "Self-guided Knowledgeable Network of Thoughts: Amplifying Reasoning with Large Language Models",
+      "authors": [
+        "Chao-Chi Chen",
+        "Chin-Yuan Yeh",
+        "Hsi-Wen Chen",
+        "De-Nian Yang",
+        "Ming-Syan Chen"
+      ],
+      "published": "2024-12-21T08:19:42Z",
+      "updated": "2024-12-21T08:19:42Z",
+      "summary": "We introduce Knowledgeable Network of Thoughts (kNoT): a prompt scheme that advances the capabilities of large language models (LLMs) beyond existing paradigms like Chain-of-Thought (CoT), Tree of Thoughts (ToT), and Graph of Thoughts (GoT). The key innovation of kNoT is the LLM Workflow Template (LWT), which allows for an executable plan to be specified by LLMs for LLMs. LWT allows these plans to be arbitrary networks, where single-step LLM operations are nodes, and edges correspond to message passing between these steps. Furthermore, LWT supports selection of individual elements through indexing, facilitating kNoT to produce intricate plans where each LLM operation can be limited to elementary operations, greatly enhancing reliability over extended task sequences. We demonstrate that kNoT significantly outperforms the state of the art on six use cases, while reducing the need for extensive prompt engineering. For instance, kNoT finds 92% accuracy for sorting 32 numbers over 12% and 31% for ToT and GoT, while utilizing up to 84.4% and 87.3% less task-specific prompts, respectively.",
+      "primary_category": "cs.MA",
+      "categories": [
+        "cs.MA",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2412.16533v1",
+      "comment": "SOTA result over CoT, ToT, GoT"
+    },
+    {
+      "id": "http://arxiv.org/abs/2408.13457v3",
+      "title": "Make Every Penny Count: Difficulty-Adaptive Self-Consistency for Cost-Efficient Reasoning",
+      "authors": [
+        "Xinglin Wang",
+        "Shaoxiong Feng",
+        "Yiwei Li",
+        "Peiwen Yuan",
+        "Yueqi Zhang",
+        "Chuyi Tan",
+        "Boyuan Pan",
+        "Yao Hu",
+        "Kan Li"
+      ],
+      "published": "2024-08-24T04:03:35Z",
+      "updated": "2025-02-12T02:52:25Z",
+      "summary": "Self-consistency (SC), a widely used decoding strategy for chain-of-thought reasoning, shows significant gains across various multi-step reasoning tasks but comes with a high cost due to multiple sampling with the preset size. Its variants, Adaptive self-consistency (ASC) and Early-stopping self-consistency (ESC), dynamically adjust the number of samples based on the posterior distribution of a set of pre-samples, reducing the cost of SC with minimal impact on performance. Both methods, however, do not exploit the prior information about question difficulty. It often results in unnecessary repeated sampling for easy questions that could be accurately answered with just one attempt, wasting resources. To tackle this problem, we propose Difficulty-Adaptive Self-Consistency (DSC), which leverages the difficulty information of batch queries from both prior and posterior perspectives to adaptively allocate inference resources, further reducing the overall cost of SC. To demonstrate the effectiveness of DSC, we conduct extensive experiments on three popular categories of reasoning tasks: arithmetic, commonsense and symbolic reasoning on six benchmarks. The empirical results show that DSC consistently surpasses the strong baseline ASC and ESC in terms of costs by a significant margin, while attaining comparable performances.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2408.13457v3",
+      "comment": "NAACL2025 Findings"
+    },
+    {
+      "id": "http://arxiv.org/abs/2410.17820v2",
+      "title": "Understanding When Tree of Thoughts Succeeds: Larger Models Excel in Generation, Not Discrimination",
+      "authors": [
+        "Qiqi Chen",
+        "Xinpeng Wang",
+        "Philipp Mondorf",
+        "Michael A. Hedderich",
+        "Barbara Plank"
+      ],
+      "published": "2024-10-23T12:26:10Z",
+      "updated": "2024-10-24T12:01:31Z",
+      "summary": "Tree of Thoughts (ToT) is a reasoning strategy for Large Language Models (LLMs) that employs a generator to suggest reasoning steps and a discriminator to decide which steps to implement. ToT demonstrates strong performance on reasoning tasks, often surpassing simple methods such as Input-Output (IO) prompting and Chain-of-Thought (CoT) reasoning. However, ToT does not consistently outperform such simpler methods across all models, leaving large knowledge gaps on the conditions under which ToT is most beneficial. In this paper, we analyze the roles of the generator and discriminator separately to better understand the conditions when ToT is beneficial. We find that the generator plays a more critical role than the discriminator in driving the success of ToT. Scaling the generator leads to notable improvements in ToT performance, even when using a smaller model as the discriminator, whereas scaling the discriminator with a fixed generator yields only marginal gains. Our results show that models across different scales exhibit comparable discrimination capabilities, yet differ significantly in their generative performance for ToT.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2410.17820v2",
+      "comment": "Code: github.com/mainlp/tot-eval"
+    },
+    {
+      "id": "http://arxiv.org/abs/2508.03979v1",
+      "title": "Confidence-Weighted Token Set Cover for Early Hypothesis Pruning in Self-Consistency",
+      "authors": [
+        "Md Arafat Sultan",
+        "Ram\u00f3n Fernandez Astudillo"
+      ],
+      "published": "2025-08-06T00:14:18Z",
+      "updated": "2025-08-06T00:14:18Z",
+      "summary": "Despite its simplicity and efficacy, the high token expenditure of self-consistency can limit its practical utility. Here we investigate if self-consistency can be made more token-efficient for long chain-of-thought reasoning tasks, while preserving its parallelism, through early hypothesis pruning. Concretely, we generate all solutions in parallel, but periodically prune intermediate hypotheses that are deemed unnecessary based on two lightweight indicators: (a) the model's own confidence in individual hypotheses, and (b) lexical coverage of all current hypotheses by candidate subsets that are under consideration for continued retention. We design a fast weighted set cover algorithm that utilizes the two indicators; our evaluation of five LLMs on three math benchmarks shows that this method can improve token efficiency for all models, by 10-35% in many cases.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2508.03979v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2503.10095v3",
+      "title": "Cognitive-Mental-LLM: Evaluating Reasoning in Large Language Models for Mental Health Prediction via Online Text",
+      "authors": [
+        "Avinash Patil",
+        "Amardeep Kour Gedhu"
+      ],
+      "published": "2025-03-13T06:42:37Z",
+      "updated": "2026-01-07T20:05:04Z",
+      "summary": "Large Language Models (LLMs) have demonstrated potential in predicting mental health outcomes from online text, yet traditional classification methods often lack interpretability and robustness. This study evaluates structured reasoning techniques-Chain-of-Thought (CoT), Self-Consistency (SC-CoT), and Tree-of-Thought (ToT)-to improve classification accuracy across multiple mental health datasets sourced from Reddit. We analyze reasoning-driven prompting strategies, including Zero-shot CoT and Few-shot CoT, using key performance metrics such as Balanced Accuracy, F1 score, and Sensitivity/Specificity. Our findings indicate that reasoning-enhanced techniques improve classification performance over direct prediction, particularly in complex cases. Compared to baselines such as Zero Shot non-CoT Prompting, and fine-tuned pre-trained transformers such as BERT and Mental-RoBerta, and fine-tuned Open Source LLMs such as Mental Alpaca and Mental-Flan-T5, reasoning-driven LLMs yield notable gains on datasets like Dreaddit (+0.52\\% over M-LLM, +0.82\\% over BERT) and SDCNL (+4.67\\% over M-LLM, +2.17\\% over BERT). However, performance declines in Depression Severity, and CSSRS predictions suggest dataset-specific limitations, likely due to our using a more extensive test set. Among prompting strategies, Few-shot CoT consistently outperforms others, reinforcing the effectiveness of reasoning-driven LLMs. Nonetheless, dataset variability highlights challenges in model reliability and interpretability. This study provides a comprehensive benchmark of reasoning-based LLM techniques for mental health text classification. It offers insights into their potential for scalable clinical applications while identifying key challenges for future improvements.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2503.10095v3",
+      "comment": "8 pages, 4 Figures, 3 tables"
+    },
+    {
+      "id": "http://arxiv.org/abs/2308.09687v4",
+      "title": "Graph of Thoughts: Solving Elaborate Problems with Large Language Models",
+      "authors": [
+        "Maciej Besta",
+        "Nils Blach",
+        "Ales Kubicek",
+        "Robert Gerstenberger",
+        "Michal Podstawski",
+        "Lukas Gianinazzi",
+        "Joanna Gajda",
+        "Tomasz Lehmann",
+        "Hubert Niewiadomski",
+        "Piotr Nyczyk",
+        "Torsten Hoefler"
+      ],
+      "published": "2023-08-18T17:29:23Z",
+      "updated": "2024-02-06T18:00:18Z",
+      "summary": "We introduce Graph of Thoughts (GoT): a framework that advances prompting capabilities in large language models (LLMs) beyond those offered by paradigms such as Chain-of-Thought or Tree of Thoughts (ToT). The key idea and primary advantage of GoT is the ability to model the information generated by an LLM as an arbitrary graph, where units of information (\"LLM thoughts\") are vertices, and edges correspond to dependencies between these vertices. This approach enables combining arbitrary LLM thoughts into synergistic outcomes, distilling the essence of whole networks of thoughts, or enhancing thoughts using feedback loops. We illustrate that GoT offers advantages over state of the art on different tasks, for example increasing the quality of sorting by 62% over ToT, while simultaneously reducing costs by >31%. We ensure that GoT is extensible with new thought transformations and thus can be used to spearhead new prompting schemes. This work brings the LLM reasoning closer to human thinking or brain mechanisms such as recurrence, both of which form complex networks.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2308.09687v4",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2311.07532v3",
+      "title": "It's Not Easy Being Wrong: Large Language Models Struggle with Process of Elimination Reasoning",
+      "authors": [
+        "Nishant Balepur",
+        "Shramay Palta",
+        "Rachel Rudinger"
+      ],
+      "published": "2023-11-13T18:18:22Z",
+      "updated": "2024-06-07T23:01:20Z",
+      "summary": "Chain-of-thought (COT) prompting can help large language models (LLMs) reason toward correct answers, but its efficacy in reasoning toward incorrect answers is unexplored. This process of elimination (PoE), when used with COT, can enhance self-consistency, interpretability, and tasks such as medical diagnoses of exclusion. Thus, we propose PoE with COT, where LLMs must reason toward incorrect options on multiple-choice questions. We evaluate the ability of GPT-3.5, LLaMA-2, and Falcon to perform PoE with COT on a total of four commonsense and scientific reasoning datasets. We find that the strategy of PoE always underperforms the strategy of choosing the correct answer. The agreement of these strategies is also lower than the self-consistency of each strategy. To study these issues further, we conduct error analyses and give suggestions for future work.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2311.07532v3",
+      "comment": "ACL 2024 (Findings)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2304.09797v6",
+      "title": "Progressive-Hint Prompting Improves Reasoning in Large Language Models",
+      "authors": [
+        "Chuanyang Zheng",
+        "Zhengying Liu",
+        "Enze Xie",
+        "Zhenguo Li",
+        "Yu Li"
+      ],
+      "published": "2023-04-19T16:29:48Z",
+      "updated": "2024-10-07T04:28:04Z",
+      "summary": "The performance of Large Language Models (LLMs) in reasoning tasks depends heavily on prompt design, with Chain-of-Thought (CoT) and self-consistency being critical methods that enhance this ability. However, these methods do not fully exploit the answers generated by the LLM to guide subsequent responses. This paper proposes a new prompting method, named Progressive-Hint Prompting (PHP), that enables automatic multiple interactions between users and LLMs by using previously generated answers as hints to progressively guide toward the correct answers. PHP is orthogonal to CoT and self-consistency, making it easy to combine with state-of-the-art techniques to further improve performance. We conducted extensive and comprehensive experiments on seven benchmarks. The results show that PHP significantly improves accuracy while remaining highly efficient. For instance, with text-davinci-003, we observed a 4.2% improvement on GSM8K with greedy decoding compared to Complex CoT, and a 46.17% reduction in sample paths with self-consistency. With GPT-4 and PHP, we achieve state-of-the-art performances on SVAMP (89.1% -> 91.9%), GSM8K (92% -> 95.5%), AQuA (76.4% -> 79.9%) and MATH (50.3% -> 53.9%).",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2304.09797v6",
+      "comment": "Accepted to ICML AI4MATH 2024"
+    },
+    {
+      "id": "http://arxiv.org/abs/2401.10480v1",
+      "title": "Escape Sky-high Cost: Early-stopping Self-Consistency for Multi-step Reasoning",
+      "authors": [
+        "Yiwei Li",
+        "Peiwen Yuan",
+        "Shaoxiong Feng",
+        "Boyuan Pan",
+        "Xinglin Wang",
+        "Bin Sun",
+        "Heda Wang",
+        "Kan Li"
+      ],
+      "published": "2024-01-19T04:03:59Z",
+      "updated": "2024-01-19T04:03:59Z",
+      "summary": "Self-consistency (SC) has been a widely used decoding strategy for chain-of-thought reasoning. Despite bringing significant performance improvements across a variety of multi-step reasoning tasks, it is a high-cost method that requires multiple sampling with the preset size. In this paper, we propose a simple and scalable sampling process, \\textbf{E}arly-Stopping \\textbf{S}elf-\\textbf{C}onsistency (ESC), to greatly reduce the cost of SC without sacrificing performance. On this basis, one control scheme for ESC is further derivated to dynamically choose the performance-cost balance for different tasks and models. To demonstrate ESC's effectiveness, we conducted extensive experiments on three popular categories of reasoning tasks: arithmetic, commonsense and symbolic reasoning over language models with varying scales. The empirical results show that ESC reduces the average number of sampling of chain-of-thought reasoning by a significant margin on six benchmarks, including MATH (-33.8%), GSM8K (-80.1%), StrategyQA (-76.8%), CommonsenseQA (-78.5%), Coin Flip (-84.2%) and Last Letters (-67.4%), while attaining comparable performances.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2401.10480v1",
+      "comment": "ICLR 2024"
+    },
+    {
+      "id": "http://arxiv.org/abs/2604.17433v2",
+      "title": "Self-Consistency from Only Two Samples: CoT-PoT Ensembling for Efficient LLM Reasoning",
+      "authors": [
+        "Raman Saparkhan",
+        "Majd Hawasly",
+        "Md Rizwan Parvez",
+        "Mohammad Raza"
+      ],
+      "published": "2026-04-19T13:26:04Z",
+      "updated": "2026-06-04T22:58:20Z",
+      "summary": "Self-consistency (SC) is a popular technique for improving the reasoning accuracy of large language models by aggregating multiple sampled outputs, but it comes at a high computational cost due to extensive sampling. We introduce a hybrid ensembling approach that leverages the complementary strengths of two distinct modes of reasoning: Chain-of-Thought (CoT) and Program-of-Thought (PoT). We describe a general framework for combining these two forms of reasoning in self-consistency, as well as particular strategies for both full sampling and early-stopping. We show that CoT-PoT ensembling not only improves overall accuracy, but also drastically reduces the number of samples required for SC by a factor of 9.3x. In particular, the majority of tasks (78.6%) can be addressed with only two samples, which has not been possible with any prior SC methods.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2604.17433v2",
+      "comment": "9 pages, 3 figures; accepted to Findings of ACL 2026"
+    },
+    {
+      "id": "http://arxiv.org/abs/2510.24811v1",
+      "title": "ProofSketch: Efficient Verified Reasoning for Large Language Models",
+      "authors": [
+        "Disha Sheshanarayana",
+        "Tanishka Magar"
+      ],
+      "published": "2025-10-28T06:34:15Z",
+      "updated": "2025-10-28T06:34:15Z",
+      "summary": "Reasoning methods such as chain-of-thought prompting and self-consistency have shown immense potential to improve the accuracy of large language models across various reasoning tasks. However such methods involve generation of lengthy reasoning chains, which substantially increases token consumption, computational cost, and latency. To address this inefficiency, we propose ProofSketch, a verification-guided reasoning framework that integrates symbolic closure computation, lexicographic verification and adaptive sketch generation. Our experiments show that ProofSketch consistently reduces token usage while improving accuracy, demonstrating that this approach offers a promising path for efficient and trustworthy reasoning.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2510.24811v1",
+      "comment": "Accepted at NeurIPS 2025, ER Workshop"
+    },
+    {
+      "id": "http://arxiv.org/abs/2311.07466v4",
+      "title": "On Measuring Faithfulness or Self-consistency of Natural Language Explanations",
+      "authors": [
+        "Letitia Parcalabescu",
+        "Anette Frank"
+      ],
+      "published": "2023-11-13T16:53:51Z",
+      "updated": "2024-09-18T18:45:32Z",
+      "summary": "Large language models (LLMs) can explain their predictions through post-hoc or Chain-of-Thought (CoT) explanations. But an LLM could make up reasonably sounding explanations that are unfaithful to its underlying reasoning. Recent work has designed tests that aim to judge the faithfulness of post-hoc or CoT explanations. In this work we argue that these faithfulness tests do not measure faithfulness to the models' inner workings -- but rather their self-consistency at output level. Our contributions are three-fold: i) We clarify the status of faithfulness tests in view of model explainability, characterising them as self-consistency tests instead. This assessment we underline by ii) constructing a Comparative Consistency Bank for self-consistency tests that for the first time compares existing tests on a common suite of 11 open LLMs and 5 tasks -- including iii) our new self-consistency measure CC-SHAP. CC-SHAP is a fine-grained measure (not a test) of LLM self-consistency. It compares how a model's input contributes to the predicted answer and to generating the explanation. Our fine-grained CC-SHAP metric allows us iii) to compare LLM behaviour when making predictions and to analyse the effect of other consistency tests at a deeper level, which takes us one step further towards measuring faithfulness by bringing us closer to the internals of the model than strictly surface output-oriented tests. Our code is available at \\url{https://github.com/Heidelberg-NLP/CC-SHAP}",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2311.07466v4",
+      "comment": "Paper accepted for publication at ACL 2024 Main (Bangkok, Thailand); 10 main paper pages, 30 appendix pages"
+    },
+    {
+      "id": "http://arxiv.org/abs/2604.04942v1",
+      "title": "TDA-RC: Task-Driven Alignment for Knowledge-Based Reasoning Chains in Large Language Models",
+      "authors": [
+        "Jiaquan Zhang",
+        "Qigan Sun",
+        "Chaoning Zhang",
+        "Xudong Wang",
+        "Zhenzhen Huang",
+        "Yitian Zhou",
+        "Pengcheng Zheng",
+        "Chi-lok Andy Tai",
+        "Sung-Ho Bae",
+        "Zeyu Ma",
+        "Caiyan Qin",
+        "Jinyu Guo",
+        "Yang Yang",
+        "Hengtao Shen"
+      ],
+      "published": "2026-03-13T13:01:01Z",
+      "updated": "2026-03-13T13:01:01Z",
+      "summary": "Enhancing the reasoning capability of large language models (LLMs) remains a core challenge in natural language processing. The Chain-of-Thought (CoT) paradigm dominates practical applications for its single-round efficiency, yet its reasoning chains often exhibit logical gaps. While multi-round paradigms like Graph-of-Thoughts (GoT), Tree-of-Thoughts (ToT), and Atom of Thought (AoT) achieve strong performance and reveal effective reasoning structures, their high cost limits practical use. To address this problem, this paper proposes a topology-based method for optimizing reasoning chains. The framework embeds essential topological patterns of effective reasoning into the lightweight CoT paradigm. Using persistent homology, we map CoT, ToT, and GoT into a unified topological space to quantify their structural features. On this basis, we design a unified optimization system: a Topological Optimization Agent diagnoses deviations in CoT chains from desirable topological characteristics and simultaneously generates targeted strategies to repair these structural deficiencies. Compared with multi-round reasoning methods like ToT and GoT, experiments on multiple datasets show that our approach offers a superior balance between reasoning accuracy and efficiency, showcasing a practical solution to ``single-round generation with multi-round intelligence''.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2604.04942v1",
+      "comment": "14 pages, 4 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2504.01857v1",
+      "title": "Cross-Lingual Consistency: A Novel Inference Framework for Advancing Reasoning in Large Language Models",
+      "authors": [
+        "Zhiwei Yu",
+        "Tuo Li",
+        "Changhong Wang",
+        "Hui Chen",
+        "Lang Zhou"
+      ],
+      "published": "2025-04-02T16:09:39Z",
+      "updated": "2025-04-02T16:09:39Z",
+      "summary": "Chain-of-thought (CoT) has emerged as a critical mechanism for enhancing reasoning capabilities in large language models (LLMs), with self-consistency demonstrating notable promise in boosting performance. However, inherent linguistic biases in multilingual training corpora frequently cause semantic drift and logical inconsistencies, especially in sub-10B parameter LLMs handling complex inference tasks. To overcome these constraints, we propose the Cross-Lingual Consistency (CLC) framework, an innovative inference paradigm that integrates multilingual reasoning paths through majority voting to elevate LLMs' reasoning capabilities. Empirical evaluations on the CMATH dataset reveal CLC's superiority over the conventional self-consistency method, delivering 9.5%, 6.5%, and 6.0% absolute accuracy gains for DeepSeek-Math-7B-Instruct, Qwen2.5-Math-7B-Instruct, and Gemma2-9B-Instruct respectively. Expanding CLC's linguistic scope to 11 diverse languages implies two synergistic benefits: 1) neutralizing linguistic biases in multilingual training corpora through multilingual ensemble voting, 2) escaping monolingual reasoning traps by exploring the broader multilingual solution space. This dual benefits empirically enables more globally optimal reasoning paths compared to monolingual self-consistency baselines, as evidenced by the 4.1%-18.5% accuracy gains using Gemma2-9B-Instruct on the MGSM dataset.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2504.01857v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2602.09438v1",
+      "title": "Breaking the Pre-Sampling Barrier: Activation-Informed Difficulty-Aware Self-Consistency",
+      "authors": [
+        "Taewoong Yoon",
+        "Geunyeong Jeong",
+        "Geon Park",
+        "Sihyeong Yeom",
+        "Harksoo Kim"
+      ],
+      "published": "2026-02-10T06:05:11Z",
+      "updated": "2026-02-10T06:05:11Z",
+      "summary": "Self-Consistency (SC) is an effective decoding strategy that improves the reasoning performance of Large Language Models (LLMs) by generating multiple chain-of-thought reasoning paths and selecting the final answer via majority voting. However, it suffers from substantial inference costs because it requires a large number of samples. To mitigate this issue, Difficulty-Adaptive Self-Consistency (DSC) was proposed to reduce unnecessary token usage for easy problems by adjusting the number of samples according to problem difficulty. However, DSC requires additional model calls and pre-sampling to estimate difficulty, and this process is repeated when applying to each dataset, leading to significant computational overhead. In this work, we propose Activation-Informed Difficulty-Aware Self-Consistency (ACTSC) to address these limitations. ACTSC leverages internal difficulty signals reflected in the feed-forward network neuron activations to construct a lightweight difficulty estimation probe, without any additional token generation or model calls. The probe dynamically adjusts the number of samples for SC and can be applied to new datasets without requiring pre-sampling for difficulty estimation. To validate its effectiveness, we conduct experiments on five benchmarks. Experimental results show that ACTSC effectively reduces inference costs while maintaining accuracy relative to existing methods.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2602.09438v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2407.05778v1",
+      "title": "When is the consistent prediction likely to be a correct prediction?",
+      "authors": [
+        "Alex Nguyen",
+        "Dheeraj Mekala",
+        "Chengyu Dong",
+        "Jingbo Shang"
+      ],
+      "published": "2024-07-08T09:37:27Z",
+      "updated": "2024-07-08T09:37:27Z",
+      "summary": "Self-consistency (Wang et al., 2023) suggests that the most consistent answer obtained through large language models (LLMs) is more likely to be correct. In this paper, we challenge this argument and propose a nuanced correction. Our observations indicate that consistent answers derived through more computation i.e. longer reasoning texts, rather than simply the most consistent answer across all outputs, are more likely to be correct. This is predominantly because we demonstrate that LLMs can autonomously produce chain-of-thought (CoT) style reasoning with no custom prompts merely while generating longer responses, which lead to consistent predictions that are more accurate. In the zero-shot setting, by sampling Mixtral-8x7B model multiple times and considering longer responses, we achieve 86% of its self-consistency performance obtained through zero-shot CoT prompting on the GSM8K and MultiArith datasets. Finally, we demonstrate that the probability of LLMs generating a longer response is quite low, highlighting the need for decoding strategies conditioned on output length.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2407.05778v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2509.25267v1",
+      "title": "Dynamic Policy Induction for Adaptive Prompt Optimization: Bridging the Efficiency-Accuracy Gap via Lightweight Reinforcement Learning",
+      "authors": [
+        "Jiexi Xu"
+      ],
+      "published": "2025-09-28T07:32:42Z",
+      "updated": "2025-09-28T07:32:42Z",
+      "summary": "The performance of Large Language Models (LLMs) depends heavily on the chosen prompting strategy, yet static approaches such as Zero-Shot, Few-Shot, or Chain-of-Thought (CoT) impose a rigid efficiency-accuracy trade-off. Highly accurate strategies like Self-Consistency (SC) incur substantial computational waste on simple tasks, while lightweight methods often fail on complex inputs. This paper introduces the Prompt Policy Network (PPN), a lightweight reinforcement learning framework that formalizes adaptive strategy selection as a single-step Markov Decision Process (MDP). The PPN, trained with Proximal Policy Optimization (PPO) and guided by a resource-explicit reward function, learns to allocate costly reasoning strategies only when necessary. Experiments on arithmetic reasoning benchmarks demonstrate that PPN achieves superior performance on the efficiency-accuracy Pareto front, delivering up to 61.5% token cost reduction compared to Self-Consistency while maintaining competitive accuracy. This work contributes a systematic, adaptive framework for cost-efficient LLM deployment, advancing the design of lightweight optimization techniques for scalable and sustainable language model applications.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2509.25267v1",
+      "comment": "13 pages, 2 figures, 2 tables"
+    },
+    {
+      "id": "http://arxiv.org/abs/2505.09031v1",
+      "title": "Improving the Reliability of LLMs: Combining CoT, RAG, Self-Consistency, and Self-Verification",
+      "authors": [
+        "Adarsh Kumar",
+        "Hwiyoon Kim",
+        "Jawahar Sai Nathani",
+        "Neil Roy"
+      ],
+      "published": "2025-05-13T23:57:02Z",
+      "updated": "2025-05-13T23:57:02Z",
+      "summary": "Hallucination, where large language models (LLMs) generate confident but incorrect or irrelevant information, remains a key limitation in their application to complex, open-ended tasks. Chain-of-thought (CoT) prompting has emerged as a promising method for improving multistep reasoning by guiding models through intermediate steps. However, CoT alone does not fully address the hallucination problem. In this work, we investigate how combining CoT with retrieval-augmented generation (RAG), as well as applying self-consistency and self-verification strategies, can reduce hallucinations and improve factual accuracy. By incorporating external knowledge sources during reasoning and enabling models to verify or revise their own outputs, we aim to generate more accurate and coherent responses. We present a comparative evaluation of baseline LLMs against CoT, CoT+RAG, self-consistency, and self-verification techniques. Our results highlight the effectiveness of each method and identify the most robust approach for minimizing hallucinations while preserving fluency and reasoning depth.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2505.09031v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2408.14511v2",
+      "title": "Unveiling the Statistical Foundations of Chain-of-Thought Prompting Methods",
+      "authors": [
+        "Xinyang Hu",
+        "Fengzhuo Zhang",
+        "Siyu Chen",
+        "Zhuoran Yang"
+      ],
+      "published": "2024-08-25T04:07:18Z",
+      "updated": "2024-08-28T14:13:41Z",
+      "summary": "Chain-of-Thought (CoT) prompting and its variants have gained popularity as effective methods for solving multi-step reasoning problems using pretrained large language models (LLMs). In this work, we analyze CoT prompting from a statistical estimation perspective, providing a comprehensive characterization of its sample complexity. To this end, we introduce a multi-step latent variable model that encapsulates the reasoning process, where the latent variable encodes the task information. Under this framework, we demonstrate that when the pretraining dataset is sufficiently large, the estimator formed by CoT prompting is equivalent to a Bayesian estimator. This estimator effectively solves the multi-step reasoning problem by aggregating a posterior distribution inferred from the demonstration examples in the prompt. Moreover, we prove that the statistical error of the CoT estimator can be decomposed into two main components: (i) a prompting error, which arises from inferring the true task using CoT prompts, and (ii) the statistical error of the pretrained LLM. We establish that, under appropriate assumptions, the prompting error decays exponentially to zero as the number of demonstrations increases. Additionally, we explicitly characterize the approximation and generalization errors of the pretrained LLM. Notably, we construct a transformer model that approximates the target distribution of the multi-step reasoning problem with an error that decreases exponentially in the number of transformer blocks. Our analysis extends to other variants of CoT, including Self-Consistent CoT, Tree-of-Thought, and Selection-Inference, offering a broad perspective on the efficacy of these methods. We also provide numerical experiments to validate the theoretical findings.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG",
+        "math.ST",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2408.14511v2",
+      "comment": "150 pages, 18 figures, 3 tables"
+    },
+    {
+      "id": "http://arxiv.org/abs/2507.00606v2",
+      "title": "Mixture of Reasonings: Teach Large Language Models to Reason with Adaptive Strategies",
+      "authors": [
+        "Tao Xiong",
+        "Xavier Hu",
+        "Wenyan Fan",
+        "Shengyu Zhang"
+      ],
+      "published": "2025-07-01T09:39:04Z",
+      "updated": "2025-07-03T02:30:05Z",
+      "summary": "Large language models (LLMs) excel in complex tasks through advanced prompting techniques like Chain-of-Thought (CoT) and Tree-of-Thought (ToT), but their reliance on manually crafted, task-specific prompts limits adaptability and efficiency. We introduce Mixture of Reasoning (MoR), a training framework that embeds diverse reasoning strategies into LLMs for autonomous, task-adaptive reasoning without external prompt engineering. MoR has two phases: Thought Generation, creating reasoning chain templates with models like GPT-4o, and SFT Dataset Construction, pairing templates with benchmark datasets for supervised fine-tuning. Our experiments show that MoR significantly enhances performance, with MoR150 achieving 0.730 (2.2% improvement) using CoT prompting and 0.734 (13.5% improvement) compared to baselines. MoR eliminates the need for task-specific prompts, offering a generalizable solution for robust reasoning across diverse tasks.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2507.00606v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2502.18581v3",
+      "title": "Scalable Best-of-N Selection for Large Language Models via Self-Certainty",
+      "authors": [
+        "Zhewei Kang",
+        "Xuandong Zhao",
+        "Dawn Song"
+      ],
+      "published": "2025-02-25T19:08:07Z",
+      "updated": "2025-12-12T06:33:25Z",
+      "summary": "Best-of-N selection is a key technique for improving the reasoning performance of Large Language Models (LLMs) through increased test-time computation. Current state-of-the-art methods often employ computationally intensive reward models for response evaluation and selection. Reward-free alternatives, like self-consistency and universal self-consistency, are limited in their ability to handle open-ended generation tasks or scale effectively. To address these limitations, we propose self-certainty, a novel and efficient metric that leverages the inherent probability distribution of LLM outputs to estimate response quality without requiring external reward models. We hypothesize that higher distributional self-certainty, aggregated across multiple samples, correlates with improved response accuracy, as it reflects greater confidence in the generated output. Through extensive experiments on various reasoning tasks, we demonstrate that self-certainty (1) scales effectively with increasing sample size N, akin to reward models but without the computational overhead; (2) complements chain-of-thought, improving reasoning performance beyond greedy decoding; and (3) generalizes to open-ended tasks where traditional self-consistency methods fall short. Our findings establish self-certainty as a practical and efficient way for improving LLM reasoning capabilities. The code is available at https://github.com/backprop07/Self-Certainty",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2502.18581v3",
+      "comment": "NeurIPS 2025"
+    },
+    {
+      "id": "http://arxiv.org/abs/2406.10040v1",
+      "title": "FZI-WIM at SemEval-2024 Task 2: Self-Consistent CoT for Complex NLI in Biomedical Domain",
+      "authors": [
+        "Jin Liu",
+        "Steffen Thoma"
+      ],
+      "published": "2024-06-14T13:49:07Z",
+      "updated": "2024-06-14T13:49:07Z",
+      "summary": "This paper describes the inference system of FZI-WIM at the SemEval-2024 Task 2: Safe Biomedical Natural Language Inference for Clinical Trials. Our system utilizes the chain of thought (CoT) paradigm to tackle this complex reasoning problem and further improves the CoT performance with self-consistency. Instead of greedy decoding, we sample multiple reasoning chains with the same prompt and make the final verification with majority voting. The self-consistent CoT system achieves a baseline F1 score of 0.80 (1st), faithfulness score of 0.90 (3rd), and consistency score of 0.73 (12th). We release the code and data publicly https://github.com/jens5588/FZI-WIM-NLI4CT.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2406.10040v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2401.17602v1",
+      "title": "Assertion Detection Large Language Model In-context Learning LoRA Fine-tuning",
+      "authors": [
+        "Yuelyu Ji",
+        "Zeshui Yu",
+        "Yanshan Wang"
+      ],
+      "published": "2024-01-31T05:11:00Z",
+      "updated": "2024-01-31T05:11:00Z",
+      "summary": "In this study, we aim to address the task of assertion detection when extracting medical concepts from clinical notes, a key process in clinical natural language processing (NLP). Assertion detection in clinical NLP usually involves identifying assertion types for medical concepts in the clinical text, namely certainty (whether the medical concept is positive, negated, possible, or hypothetical), temporality (whether the medical concept is for present or the past history), and experiencer (whether the medical concept is described for the patient or a family member). These assertion types are essential for healthcare professionals to quickly and clearly understand the context of medical conditions from unstructured clinical texts, directly influencing the quality and outcomes of patient care. Although widely used, traditional methods, particularly rule-based NLP systems and machine learning or deep learning models, demand intensive manual efforts to create patterns and tend to overlook less common assertion types, leading to an incomplete understanding of the context. To address this challenge, our research introduces a novel methodology that utilizes Large Language Models (LLMs) pre-trained on a vast array of medical data for assertion detection. We enhanced the current method with advanced reasoning techniques, including Tree of Thought (ToT), Chain of Thought (CoT), and Self-Consistency (SC), and refine it further with Low-Rank Adaptation (LoRA) fine-tuning. We first evaluated the model on the i2b2 2010 assertion dataset. Our method achieved a micro-averaged F-1 of 0.89, with 0.11 improvements over the previous works. To further assess the generalizability of our approach, we extended our evaluation to a local dataset that focused on sleep concept extraction. Our approach achieved an F-1 of 0.74, which is 0.31 higher than the previous method.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2401.17602v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2502.05078v1",
+      "title": "Adaptive Graph of Thoughts: Test-Time Adaptive Reasoning Unifying Chain, Tree, and Graph Structures",
+      "authors": [
+        "Tushar Pandey",
+        "Ara Ghukasyan",
+        "Oktay Goktas",
+        "Santosh Kumar Radha"
+      ],
+      "published": "2025-02-07T16:54:19Z",
+      "updated": "2025-02-07T16:54:19Z",
+      "summary": "Large Language Models (LLMs) have demonstrated impressive reasoning capabilities, yet their performance is highly dependent on the prompting strategy and model scale. While reinforcement learning and fine-tuning have been deployed to boost reasoning, these approaches incur substantial computational and data overhead. In this work, we introduce Adaptive Graph of Thoughts (AGoT), a dynamic, graph-based inference framework that enhances LLM reasoning solely at test time. Rather than relying on fixed-step methods like Chain of Thought (CoT) or Tree of Thoughts (ToT), AGoT recursively decomposes complex queries into structured subproblems, forming an dynamic directed acyclic graph (DAG) of interdependent reasoning steps. By selectively expanding only those subproblems that require further analysis, AGoT unifies the strengths of chain, tree, and graph paradigms into a cohesive framework that allocates computation where it is most needed. We validate our approach on diverse benchmarks spanning multi-hop retrieval, scientific reasoning, and mathematical problem-solving, achieving up to 46.2% improvement on scientific reasoning tasks (GPQA) - comparable to gains achieved through computationally intensive reinforcement learning approaches and outperforming state-of-the-art iterative approaches. These results suggest that dynamic decomposition and structured recursion offer a scalable, cost-effective alternative to post-training modifications, paving the way for more robust, general-purpose reasoning in LLMs.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2502.05078v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2503.11989v2",
+      "title": "Applications of Large Language Model Reasoning in Feature Generation",
+      "authors": [
+        "Dharani Chandra"
+      ],
+      "published": "2025-03-15T04:18:01Z",
+      "updated": "2025-03-20T02:18:33Z",
+      "summary": "Large Language Models (LLMs) have revolutionized natural language processing through their state of art reasoning capabilities. This paper explores the convergence of LLM reasoning techniques and feature generation for machine learning tasks. We examine four key reasoning approaches: Chain of Thought, Tree of Thoughts, Retrieval-Augmented Generation, and Thought Space Exploration. Our analysis reveals how these approaches can be used to identify effective feature generation rules without having to manually specify search spaces. The paper categorizes LLM-based feature generation methods across various domains including finance, healthcare, and text analytics. LLMs can extract key information from clinical notes and radiology reports in healthcare, by enabling more efficient data utilization. In finance, LLMs facilitate text generation, summarization, and entity extraction from complex documents. We analyze evaluation methodologies for assessing feature quality and downstream performance, with particular attention to OCTree's decision tree reasoning approach that provides language-based feedback for iterative improvements. Current challenges include hallucination, computational efficiency, and domain adaptation. As of March 2025, emerging approaches include inference-time compute scaling, reinforcement learning, and supervised fine-tuning with model distillation. Future directions point toward multimodal feature generation, self-improving systems, and neuro-symbolic approaches. This paper provides a detailed overview of an emerging field that promises to automate and enhance feature engineering through language model reasoning.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2503.11989v2",
+      "comment": "I just updated the format of the references in the paper"
+    },
+    {
+      "id": "http://arxiv.org/abs/2305.11499v2",
+      "title": "RCOT: Detecting and Rectifying Factual Inconsistency in Reasoning by Reversing Chain-of-Thought",
+      "authors": [
+        "Tianci Xue",
+        "Ziqi Wang",
+        "Zhenhailong Wang",
+        "Chi Han",
+        "Pengfei Yu",
+        "Heng Ji"
+      ],
+      "published": "2023-05-19T08:02:52Z",
+      "updated": "2023-10-02T03:59:04Z",
+      "summary": "Large language Models (LLMs) have achieved promising performance on arithmetic reasoning tasks by incorporating step-by-step chain-of-thought (CoT) prompting. However, LLMs face challenges in maintaining factual consistency during reasoning, exhibiting tendencies to condition overlooking, question misinterpretation, and condition hallucination over given problems. Existing methods use coarse-grained feedback (e.g., whether the answer is correct) to improve factual consistency. In this work, we propose RCoT (Reversing Chain-of-Thought), a novel method to improve LLMs' reasoning abilities by automatically detecting and rectifying factual inconsistency in LLMs, generated solutions. To detect factual inconsistency, RCoT first asks LLMs to reconstruct the problem based on generated solutions. Then fine-grained comparisons between the original problem and the reconstructed problem expose the factual inconsistency in the original solutions. To rectify the solution, RCoT formulates detected factual inconsistency into fine-grained feedback to guide LLMs in revising solutions. Experimental results demonstrate improvements of RCoT over standard CoT, Self-Consistency and Self-Refine across seven arithmetic datasets. Moreover, we find that manually written fine-grained feedback can dramatically improve LLMs' reasoning abilities (e.g., ChatGPT reaches 94.6% accuracy on GSM8K), encouraging the community to further explore the fine-grained feedback generation methods.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2305.11499v2",
+      "comment": "24 pages, 21 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2406.06461v3",
+      "title": "Reasoning in Token Economies: Budget-Aware Evaluation of LLM Reasoning Strategies",
+      "authors": [
+        "Junlin Wang",
+        "Siddhartha Jain",
+        "Dejiao Zhang",
+        "Baishakhi Ray",
+        "Varun Kumar",
+        "Ben Athiwaratkun"
+      ],
+      "published": "2024-06-10T16:55:08Z",
+      "updated": "2024-06-15T01:59:02Z",
+      "summary": "A diverse array of reasoning strategies has been proposed to elicit the capabilities of large language models. However, in this paper, we point out that traditional evaluations which focus solely on performance metrics miss a key factor: the increased effectiveness due to additional compute. By overlooking this aspect, a skewed view of strategy efficiency is often presented. This paper introduces a framework that incorporates the compute budget into the evaluation, providing a more informative comparison that takes into account both performance metrics and computational cost. In this budget-aware perspective, we find that complex reasoning strategies often don't surpass simpler baselines purely due to algorithmic ingenuity, but rather due to the larger computational resources allocated. When we provide a simple baseline like chain-of-thought self-consistency with comparable compute resources, it frequently outperforms reasoning strategies proposed in the literature. In this scale-aware perspective, we find that unlike self-consistency, certain strategies such as multi-agent debate or Reflexion can become worse if more compute budget is utilized.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2406.06461v3",
+      "comment": ""
+    }
+  ]
+}

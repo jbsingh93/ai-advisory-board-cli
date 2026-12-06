@@ -42,6 +42,50 @@ const booleanFromUnknown = z.preprocess((value) => {
   return value;
 }, z.boolean());
 
+/**
+ * An optional field that becomes `undefined` when the model sends something
+ * unusable (null, a stray enum value, an out-of-range number) instead of
+ * failing the whole object. The decision-intelligence fields are extras: one
+ * bad value must never cost the member's whole structured answer or the whole
+ * verdict.
+ */
+const soft = <T extends z.ZodTypeAny>(schema: T) => schema.optional().catch(undefined);
+
+function toNumber(value: unknown): unknown {
+  if (typeof value === 'string') {
+    const s = value.trim().replace(/%$/, '').trim();
+    if (s !== '') {
+      const n = Number(s);
+      if (Number.isFinite(n)) return n;
+    }
+  }
+  return value;
+}
+
+/** 0-100 scale; accepts "75" and "75%". */
+const percent = z.preprocess(toNumber, z.number().min(0).max(100));
+
+/** 0-1 scale; a value on the 0-100 scale ("75") is converted, since the prompt mixes both. */
+const unitProbability = z.preprocess((value) => {
+  const n = toNumber(value);
+  // "75" on a 0-1 field is a percentage; 1.5 is just invalid and gets dropped.
+  if (typeof n === 'number' && n >= 2 && n <= 100) return n / 100;
+  return n;
+}, z.number().min(0).max(1));
+
+/** Keep the array items that parse; drop the rest. */
+const lenientArray = <T extends z.ZodTypeAny>(item: T) =>
+  z
+    .array(z.unknown())
+    .transform((items) =>
+      items.flatMap((raw) => {
+        const r = item.safeParse(raw);
+        return r.success ? [r.data as z.output<T>] : [];
+      }),
+    )
+    .optional()
+    .catch(undefined);
+
 const sourceSchema = z
   .object({
     title: z.string().optional(),
@@ -63,6 +107,16 @@ export const structuredResponsePayloadSchema = z
     riskMitigations: stringArrayFromUnknown.optional(),
     firstPrinciplesApplied: stringArrayFromUnknown.optional(),
     sources: z.array(sourceSchema).optional(),
+    // ---- Phase 9 Gap 2 — calibrated judgment (DECISION_INTELLIGENCE.md §1.3) ----
+    // All optional + `.passthrough()` ⇒ legacy member files that omit them still
+    // parse. Bounds tolerate the model returning strings ("75") for numbers.
+    recommendation: soft(z.string()),
+    probability: soft(percent),
+    referenceClass: soft(z.string()),
+    metaPrediction: soft(z.string()),
+    whatWouldChangeMyMind: soft(stringArrayFromUnknown),
+    pTrue: soft(unitProbability),
+    abstain: soft(booleanFromUnknown),
   })
   .passthrough();
 
@@ -120,6 +174,147 @@ export const conversationSummaryPayloadSchema = z
   .passthrough();
 
 export type ConversationSummaryPayload = z.infer<typeof conversationSummaryPayloadSchema>;
+
+// ---------- Decision Intelligence (Phase 9) ----------
+// Spec: docs/development/DECISION_INTELLIGENCE.md §1.3. House style throughout:
+// `.passthrough()`, tolerant preprocessors, all-optional so a flaky model call
+// degrades to a deterministic fallback rather than throwing. Every field is
+// `soft()`: a single bad value drops that field, never the whole payload.
+
+// Frame pass (Gap 1 §3.1) — classification, runs before round 1.
+export const discussionFramePayloadSchema = z
+  .object({
+    decision: soft(z.string()),
+    alternatives: soft(stringArrayFromUnknown),
+    criteria: soft(stringArrayFromUnknown),
+    heldFixed: soft(stringArrayFromUnknown),
+    domainValidity: soft(z.enum(['kind', 'wicked'])),
+    doorType: soft(z.enum(['one-way', 'two-way'])),
+    horizon: soft(z.string()),
+  })
+  .passthrough();
+
+export type DiscussionFramePayload = z.infer<typeof discussionFramePayloadSchema>;
+
+// Stance clustering (Gap 2 §2.3) — semantic grouping across members.
+// A cluster without a label is dropped; the other clusters survive.
+const stanceClusterSchema = z
+  .object({
+    label: z.string().min(1),
+    memberNames: soft(stringArrayFromUnknown),
+    representativeStance: soft(z.string()),
+  })
+  .passthrough();
+
+export const stanceClusteringPayloadSchema = z
+  .object({
+    clusters: lenientArray(stanceClusterSchema),
+    dissenters: soft(stringArrayFromUnknown),
+  })
+  .passthrough();
+
+export type StanceClusteringPayload = z.infer<typeof stanceClusteringPayloadSchema>;
+
+// Pre-mortem / red-team (Gap 1 §3.2) — cross-agent, grounded.
+const failureModeSchema = z
+  .object({
+    mode: soft(z.string()),
+    mitigation: soft(z.string()),
+    earlyWarningSignpost: soft(z.string()),
+  })
+  .passthrough();
+
+const keyAssumptionSchema = z
+  .object({
+    assumption: soft(z.string()),
+    status: soft(z.enum(['solid', 'caveated', 'unsupported'])),
+  })
+  .passthrough();
+
+export const preMortemPayloadSchema = z
+  .object({
+    failureModes: lenientArray(failureModeSchema),
+    keyAssumptions: lenientArray(keyAssumptionSchema),
+    strongestCounterCase: soft(z.string()),
+  })
+  .passthrough();
+
+export type PreMortemPayload = z.infer<typeof preMortemPayloadSchema>;
+
+// Board Verdict (Gap 1 §3.4) — the headline artifact.
+const verdictAlternativeSchema = z
+  .object({ label: soft(z.string()), whatMustBeTrue: soft(z.string()) })
+  .passthrough();
+
+const verdictDissentSchema = z
+  .object({
+    memberName: soft(z.string()),
+    position: soft(z.string()),
+    grounds: soft(z.string()),
+    survivedCrossExam: soft(booleanFromUnknown),
+  })
+  .passthrough();
+
+export const boardVerdictPayloadSchema = z
+  .object({
+    frameEcho: soft(
+      z
+        .object({
+          decision: soft(z.string()),
+          doorType: soft(z.enum(['one-way', 'two-way'])),
+          domainValidity: soft(z.enum(['kind', 'wicked'])),
+        })
+        .passthrough(),
+    ),
+    recommendation: soft(z.string()),
+    rationale: soft(z.string()),
+    alternatives: lenientArray(verdictAlternativeSchema),
+    evaluation: soft(
+      z
+        .object({
+          criteria: lenientArray(
+            z.object({ name: soft(z.string()), weight: soft(numberFromUnknown) }).passthrough(),
+          ),
+          matrix: soft(z.array(z.array(numberFromUnknown))),
+          weightedTotals: soft(z.record(z.string(), numberFromUnknown)),
+          weightSensitivityNote: soft(z.string()),
+        })
+        .passthrough(),
+    ),
+    confidence: soft(
+      z
+        .object({
+          panelProbability: soft(percent),
+          verbalBand: soft(z.string()),
+          dispersion: soft(numberFromUnknown),
+          basis: soft(z.string()),
+        })
+        .passthrough(),
+    ),
+    dissent: lenientArray(verdictDissentSchema),
+    premortem: soft(z.object({ failureModes: lenientArray(failureModeSchema) }).passthrough()),
+    scenarios: lenientArray(
+      z.object({ name: soft(z.string()), robustRecommendation: soft(booleanFromUnknown) }).passthrough(),
+    ),
+    whatWouldChangeThis: soft(stringArrayFromUnknown),
+    verifiedClaims: soft(stringArrayFromUnknown),
+    unverifiedClaims: soft(stringArrayFromUnknown),
+    commitment: soft(
+      z.object({ owner: soft(z.string()), triggers: soft(stringArrayFromUnknown) }).passthrough(),
+    ),
+    weakestLink: soft(
+      z
+        .object({
+          element: soft(z.enum(['frame', 'alternatives', 'information', 'values', 'reasoning', 'commitment'])),
+          note: soft(z.string()),
+        })
+        .passthrough(),
+    ),
+    decisionQualitySelfRating: soft(percent),
+  })
+  .passthrough();
+
+export type BoardVerdictPayload = z.infer<typeof boardVerdictPayloadSchema>;
 
 // ---------- action item extraction (Phase 4) ----------
 

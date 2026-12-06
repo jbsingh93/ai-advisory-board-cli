@@ -207,8 +207,12 @@ export function updateOrchestratorState(
   decision: OrchestratorDecision,
   round: ConversationRound,
 ): OrchestratorState {
-  const consensus = analyzeConsensus(round.responses);
-  const exploration = analyzeTopicExploration(round.responses);
+  // Phase 9 Gap 2 — consensus is now derived from how the round's members
+  // actually *recommend* (semantic grouping of their `recommendation` strings),
+  // not from counting the word "agree". Cheap (no LLM); the full semantic
+  // clustering runs once at Verdict time. See DECISION_INTELLIGENCE.md §2.4.
+  const consensus = consensusFromRecommendations(round.responses);
+  const exploration = stanceDiversity(round.responses);
   const repetition = detectRepetition(round.responses);
   return {
     phase: determinePhase(decision, current.phase),
@@ -222,23 +226,43 @@ export function updateOrchestratorState(
   };
 }
 
-function analyzeConsensus(responses: Response[]): number {
-  if (responses.length === 0) return 0;
-  const agreements = responses.filter((r) => {
-    const c = r.content.toLowerCase();
-    return c.includes('agree') || c.includes(' yes,') || c.includes('exactly');
-  }).length;
-  return Math.min(100, Math.round((agreements / responses.length) * 100));
+/**
+ * Consensus = largest stance group ÷ members who gave a recommendation, as a
+ * percentage. Groups members by the normalized text of their `recommendation`.
+ * Returns 0 when no member emitted a recommendation (legacy responses) — the
+ * signal is unknown rather than falsely 100%.
+ */
+function consensusFromRecommendations(responses: Response[]): number {
+  const recs = responses
+    .map((r) => (r.structuredData?.recommendation ?? '').trim())
+    .filter(Boolean);
+  if (recs.length === 0) return 0;
+  const groups = new Map<string, number>();
+  for (const rec of recs) {
+    const key = normalizeStance(rec);
+    groups.set(key, (groups.get(key) ?? 0) + 1);
+  }
+  const largest = Math.max(...groups.values());
+  return Math.round((largest / recs.length) * 100);
 }
 
-function analyzeTopicExploration(responses: Response[]): number {
-  const unique = new Set<string>();
-  for (const r of responses) {
-    for (const w of r.content.toLowerCase().split(/\s+/)) {
-      if (w.length > 6) unique.add(w);
-    }
-  }
-  return Math.min(100, unique.size * 10);
+/**
+ * Stance diversity (repurposed `topicExploration`) = distinct recommendation
+ * groups ÷ members who recommended, as a percentage. High when the board is
+ * still spread across positions; falls as it converges. Defaults to 100 for
+ * legacy rounds with no recommendations (assume exploration ongoing).
+ */
+function stanceDiversity(responses: Response[]): number {
+  const recs = responses
+    .map((r) => (r.structuredData?.recommendation ?? '').trim())
+    .filter(Boolean);
+  if (recs.length === 0) return 100;
+  const groups = new Set(recs.map(normalizeStance));
+  return Math.round((groups.size / recs.length) * 100);
+}
+
+function normalizeStance(s: string): string {
+  return s.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 function detectRepetition(responses: Response[]): boolean {

@@ -1,0 +1,594 @@
+{
+  "query": "cat:stat.ML AND (abs:\"probabilistic forecasting\" OR abs:\"forecast aggregation\" OR abs:\"Brier score\" OR abs:\"proper scoring rule\")",
+  "count": 30,
+  "results": [
+    {
+      "id": "http://arxiv.org/abs/2504.04528v3",
+      "title": "A Consequentialist Critique of Binary Classification Evaluation: Theory, Practice, and Tools",
+      "authors": [
+        "Gerardo Flores",
+        "Abigail Schiff",
+        "Alyssa H. Smith",
+        "Julia A Fukuyama",
+        "Ashia C. Wilson"
+      ],
+      "published": "2025-04-06T15:58:01Z",
+      "updated": "2026-03-09T19:19:38Z",
+      "summary": "Machine learning-supported decisions, such as ordering diagnostic tests or determining preventive custody, often require converting probabilistic forecasts into binary classifications. We adopt a consequentialist perspective from decision theory to argue that evaluation methods should prioritize forecast quality across thresholds and base rates. This motivates the use of proper scoring rules such as the Brier score and log loss. However, our empirical review of practices at major ML venues (ICML, FAccT, CHIL) reveals a dominant reliance on top-K metrics or fixed-threshold evaluations. To bridge this disconnect, we introduce a decision-theoretic framework that maps evaluation metrics to their appropriate use cases, accompanied by a practical Python package, \\texttt{briertools}, which lowers the barrier to applying proper scoring rules in practice. Methodologically, we derive and implement a clipped Brier score variant that avoids full integration and better reflects bounded, interpretable threshold ranges. Theoretically, we reconcile the Brier score with decision curve analysis, directly addressing the critique of (Assel, et al. 2017) regarding the clinical utility of proper scoring rules.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "stat.ME",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2504.04528v3",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2407.17697v1",
+      "title": "Superior Scoring Rules for Probabilistic Evaluation of Single-Label Multi-Class Classification Tasks",
+      "authors": [
+        "Rouhollah Ahmadian",
+        "Mehdi Ghatee",
+        "Johan Wahlstr\u00f6m"
+      ],
+      "published": "2024-07-25T01:46:05Z",
+      "updated": "2024-07-25T01:46:05Z",
+      "summary": "This study introduces novel superior scoring rules called Penalized Brier Score (PBS) and Penalized Logarithmic Loss (PLL) to improve model evaluation for probabilistic classification. Traditional scoring rules like Brier Score and Logarithmic Loss sometimes assign better scores to misclassifications in comparison with correct classifications. This discrepancy from the actual preference for rewarding correct classifications can lead to suboptimal model selection. By integrating penalties for misclassifications, PBS and PLL modify traditional proper scoring rules to consistently assign better scores to correct predictions. Formal proofs demonstrate that PBS and PLL satisfy strictly proper scoring rule properties while also preferentially rewarding accurate classifications. Experiments showcase the benefits of using PBS and PLL for model selection, model checkpointing, and early stopping. PBS exhibits a higher negative correlation with the F1 score compared to the Brier Score during training. Thus, PBS more effectively identifies optimal checkpoints and early stopping points, leading to improved F1 scores. Comparative analysis verifies models selected by PBS and PLL achieve superior F1 scores. Therefore, PBS and PLL address the gap between uncertainty quantification and accuracy maximization by encapsulating both proper scoring principles and explicit preference for true classifications. The proposed metrics can enhance model evaluation and selection for reliable probabilistic classification.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2407.17697v1",
+      "comment": "21 Pages, 3 Figures, 3 Tables"
+    },
+    {
+      "id": "http://arxiv.org/abs/2103.14755v2",
+      "title": "Survival Regression with Proper Scoring Rules and Monotonic Neural Networks",
+      "authors": [
+        "David Rindt",
+        "Robert Hu",
+        "David Steinsaltz",
+        "Dino Sejdinovic"
+      ],
+      "published": "2021-03-26T22:34:57Z",
+      "updated": "2022-02-02T14:39:05Z",
+      "summary": "We consider frequently used scoring rules for right-censored survival regression models such as time-dependent concordance, survival-CRPS, integrated Brier score and integrated binomial log-likelihood, and prove that neither of them is a proper scoring rule. This means that the true survival distribution may be scored worse than incorrect distributions, leading to inaccurate estimation. We prove that, in contrast to these scores, the right-censored log-likelihood is a proper scoring rule, i.e., the highest expected score is achieved by the true distribution. Despite this, modern feed-forward neural-network-based survival regression models are unable to train and validate directly on the right-censored log-likelihood, due to its intractability, and resort to the aforementioned alternatives, i.e., non-proper scoring rules. We therefore propose a simple novel survival regression method capable of directly optimizing log-likelihood using a monotonic restriction on the time-dependent weights, coined SurvivalMonotonic-net (SuMo-net). SuMo-net achieves state-of-the-art log-likelihood scores across several datasets with 20--100$\\times$ computational speedup on inference over existing state-of-the-art neural methods, and is readily applicable to datasets with several million observations.",
+      "primary_category": "stat.ML",
+      "categories": [
+        "stat.ML",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2103.14755v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2504.01781v4",
+      "title": "Proper scoring rules for estimation and forecast evaluation",
+      "authors": [
+        "Kartik Waghmare",
+        "Johanna Ziegel"
+      ],
+      "published": "2025-04-02T14:46:14Z",
+      "updated": "2026-05-10T18:16:47Z",
+      "summary": "Proper scoring rules have been a subject of growing interest in recent years, not only as tools for evaluation of probabilistic forecasts but also as methods for estimating probability distributions. In this article, we review the mathematical foundations of proper scoring rules including general characterization results and important families of scoring rules. We discuss their role in statistics and machine learning for estimation and forecast evaluation. Furthermore, we comment on interesting developments of their usage in applications.",
+      "primary_category": "math.ST",
+      "categories": [
+        "math.ST",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2504.01781v4",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2410.09133v2",
+      "title": "MVG-CRPS: A Robust Loss Function for Multivariate Probabilistic Forecasting",
+      "authors": [
+        "Vincent Zhihao Zheng",
+        "Lijun Sun"
+      ],
+      "published": "2024-10-11T15:10:20Z",
+      "updated": "2025-01-31T16:48:37Z",
+      "summary": "Multivariate Gaussian (MVG) distributions are central to modeling correlated continuous variables in probabilistic forecasting. Neural forecasting models typically parameterize the mean vector and covariance matrix of the distribution using neural networks, optimizing with the log-score (negative log-likelihood) as the loss function. However, the sensitivity of the log-score to outliers can lead to significant errors in the presence of anomalies. Drawing on the continuous ranked probability score (CRPS) for univariate distributions, we propose MVG-CRPS, a strictly proper scoring rule for MVG distributions. MVG-CRPS admits a closed-form expression in terms of neural network outputs, thereby integrating seamlessly into deep learning frameworks. Experiments on real-world datasets across multivariate autoregressive and univariate sequence-to-sequence (Seq2Seq) forecasting tasks show that MVG-CRPS improves robustness, accuracy, and uncertainty quantification in probabilistic forecasting.",
+      "primary_category": "stat.ML",
+      "categories": [
+        "stat.ML",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2410.09133v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2008.03033v1",
+      "title": "Evaluating probabilistic classifiers: Reliability diagrams and score decompositions revisited",
+      "authors": [
+        "Timo Dimitriadis",
+        "Tilmann Gneiting",
+        "Alexander I. Jordan"
+      ],
+      "published": "2020-08-07T08:22:26Z",
+      "updated": "2020-08-07T08:22:26Z",
+      "summary": "A probability forecast or probabilistic classifier is reliable or calibrated if the predicted probabilities are matched by ex post observed frequencies, as examined visually in reliability diagrams. The classical binning and counting approach to plotting reliability diagrams has been hampered by a lack of stability under unavoidable, ad hoc implementation decisions. Here we introduce the CORP approach, which generates provably statistically Consistent, Optimally binned, and Reproducible reliability diagrams in an automated way. CORP is based on non-parametric isotonic regression and implemented via the Pool-adjacent-violators (PAV) algorithm - essentially, the CORP reliability diagram shows the graph of the PAV- (re)calibrated forecast probabilities. The CORP approach allows for uncertainty quantification via either resampling techniques or asymptotic theory, furnishes a new numerical measure of miscalibration, and provides a CORP based Brier score decomposition that generalizes to any proper scoring rule. We anticipate that judicious uses of the PAV algorithm yield improved tools for diagnostics and inference for a very wide range of statistical and machine learning methods.",
+      "primary_category": "stat.ME",
+      "categories": [
+        "stat.ME",
+        "cs.LG",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2008.03033v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2301.11797v1",
+      "title": "From Classification Accuracy to Proper Scoring Rules: Elicitability of Probabilistic Top List Predictions",
+      "authors": [
+        "Johannes Resin"
+      ],
+      "published": "2023-01-27T15:55:01Z",
+      "updated": "2023-01-27T15:55:01Z",
+      "summary": "In the face of uncertainty, the need for probabilistic assessments has long been recognized in the literature on forecasting. In classification, however, comparative evaluation of classifiers often focuses on predictions specifying a single class through the use of simple accuracy measures, which disregard any probabilistic uncertainty quantification. I propose probabilistic top lists as a novel type of prediction in classification, which bridges the gap between single-class predictions and predictive distributions. The probabilistic top list functional is elicitable through the use of strictly consistent evaluation metrics. The proposed evaluation metrics are based on symmetric proper scoring rules and admit comparison of various types of predictions ranging from single-class point predictions to fully specified predictive distributions. The Brier score yields a metric that is particularly well suited for this kind of comparison.",
+      "primary_category": "stat.ME",
+      "categories": [
+        "stat.ME",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2301.11797v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2605.25739v1",
+      "title": "The Behavioral Credibility Trilemma: When Calibrated Autonomy Becomes Impossible",
+      "authors": [
+        "Lauri Lov\u00e9n",
+        "Nam Do",
+        "Hassan Mehmood",
+        "Dinesh Kumar Sah",
+        "Sasu Tarkoma"
+      ],
+      "published": "2026-05-25T11:51:08Z",
+      "updated": "2026-05-25T11:51:08Z",
+      "summary": "We prove that no reinforcement learning policy with confidence-gated autonomy can simultaneously achieve maximum helpfulness, optimal calibration, and full autonomy under rational oversight, whenever some tasks exceed the agent's reliable competence: the Behavioral Credibility Trilemma. The impossibility is geometric -- adding any non-affine autonomy incentive to a strictly proper scoring rule destroys strict properness, so an agent rewarded for both calibrated confidence and autonomous action systematically inflates its reported confidence on tasks below the principal's approval threshold. The Behavioral Perturbation Lemma quantifies the inflation (scaling as $w_A/(2 w_C)$ for the Brier score) and shows detection requires $\u03a9(1/\u0394^2)$ observations. We prove the principal's optimal oversight rule is necessarily non-affine, making the impossibility unconditional and optimizer-independent across log-concave-density policy families. We formalize the Confidence-Gated Decision Problem, map existing methods onto the trilemma, and identify two constructive resolution pathways (commitment, domain separation). A 540-configuration Best-of-N experiment tests five pre-registered hypotheses, all strongly confirmed (effect sizes $d = 1.10$ to $5.32$), and adds a descriptive analysis of the achievable-$(H, C, A)$ surface geometry showing a plateau-truncated frontier consistent with the predicted inflation saturation.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.GT",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2605.25739v1",
+      "comment": "48 pages, 3 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2304.09836v2",
+      "title": "Regions of Reliability in the Evaluation of Multivariate Probabilistic Forecasts",
+      "authors": [
+        "\u00c9tienne Marcotte",
+        "Valentina Zantedeschi",
+        "Alexandre Drouin",
+        "Nicolas Chapados"
+      ],
+      "published": "2023-04-19T17:38:42Z",
+      "updated": "2023-06-06T15:39:51Z",
+      "summary": "Multivariate probabilistic time series forecasts are commonly evaluated via proper scoring rules, i.e., functions that are minimal in expectation for the ground-truth distribution. However, this property is not sufficient to guarantee good discrimination in the non-asymptotic regime. In this paper, we provide the first systematic finite-sample study of proper scoring rules for time-series forecasting evaluation. Through a power analysis, we identify the \"region of reliability\" of a scoring rule, i.e., the set of practical conditions where it can be relied on to identify forecasting errors. We carry out our analysis on a comprehensive synthetic benchmark, specifically designed to test several key discrepancies between ground-truth and forecast distributions, and we gauge the generalizability of our findings to real-world tasks with an application to an electricity production problem. Our results reveal critical shortcomings in the evaluation of multivariate probabilistic forecasts as commonly performed in the literature.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2304.09836v2",
+      "comment": "47 pages, 37 figures, camera-ready version, Fortieth International Conference on Machine Learning (ICML 2023)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2412.18544v2",
+      "title": "Consistency Checks for Language Model Forecasters",
+      "authors": [
+        "Daniel Paleka",
+        "Abhimanyu Pallavi Sudhir",
+        "Alejandro Alvarez",
+        "Vineeth Bhat",
+        "Adam Shen",
+        "Evan Wang",
+        "Florian Tram\u00e8r"
+      ],
+      "published": "2024-12-24T16:51:35Z",
+      "updated": "2025-01-10T01:06:06Z",
+      "summary": "Forecasting is a task that is difficult to evaluate: the ground truth can only be known in the future. Recent work showing LLM forecasters rapidly approaching human-level performance begs the question: how can we benchmark and evaluate these forecasters instantaneously? Following the consistency check framework, we measure the performance of forecasters in terms of the consistency of their predictions on different logically-related questions. We propose a new, general consistency metric based on arbitrage: for example, if a forecasting AI illogically predicts that both the Democratic and Republican parties have 60% probability of winning the 2024 US presidential election, an arbitrageur can trade against the forecaster's predictions and make a profit. We build an automated evaluation system that generates a set of base questions, instantiates consistency checks from these questions, elicits the predictions of the forecaster, and measures the consistency of the predictions. We then build a standard, proper-scoring-rule forecasting benchmark, and show that our (instantaneous) consistency metrics correlate with LLM forecasters' ground truth Brier scores (which are only known in the future). We also release a consistency benchmark that resolves in 2028, providing a long-term evaluation tool for forecasting.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2412.18544v2",
+      "comment": "55 pages, 25 figures. Submitted to ICLR 2025"
+    },
+    {
+      "id": "http://arxiv.org/abs/2202.07679v3",
+      "title": "Taking a Step Back with KCal: Multi-Class Kernel-Based Calibration for Deep Neural Networks",
+      "authors": [
+        "Zhen Lin",
+        "Shubhendu Trivedi",
+        "Jimeng Sun"
+      ],
+      "published": "2022-02-15T19:04:05Z",
+      "updated": "2022-12-08T08:49:50Z",
+      "summary": "Deep neural network (DNN) classifiers are often overconfident, producing miscalibrated class probabilities. In high-risk applications like healthcare, practitioners require $\\textit{fully calibrated}$ probability predictions for decision-making. That is, conditioned on the prediction $\\textit{vector}$, $\\textit{every}$ class' probability should be close to the predicted value. Most existing calibration methods either lack theoretical guarantees for producing calibrated outputs, reduce classification accuracy in the process, or only calibrate the predicted class. This paper proposes a new Kernel-based calibration method called KCal. Unlike existing calibration procedures, KCal does not operate directly on the logits or softmax outputs of the DNN. Instead, KCal learns a metric space on the penultimate-layer latent embedding and generates predictions using kernel density estimates on a calibration set. We first analyze KCal theoretically, showing that it enjoys a provable $\\textit{full}$ calibration guarantee. Then, through extensive experiments across a variety of datasets, we show that KCal consistently outperforms baselines as measured by the calibration error and by proper scoring rules like the Brier Score.",
+      "primary_category": "stat.ML",
+      "categories": [
+        "stat.ML",
+        "cs.LG",
+        "stat.ME"
+      ],
+      "pdf": "https://arxiv.org/pdf/2202.07679v3",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2506.13687v2",
+      "title": "Enforcing tail calibration when training probabilistic forecast models",
+      "authors": [
+        "Jakob Benjamin Wessel",
+        "Maybritt Schillinger",
+        "Frank Kwasniok",
+        "Sam Allen"
+      ],
+      "published": "2025-06-16T16:51:06Z",
+      "updated": "2026-05-04T14:30:58Z",
+      "summary": "Probabilistic forecasts are typically obtained using state-of-the-art statistical and machine learning models, with model parameters estimated by optimizing a proper scoring rule over a set of training data. If the model class is not correctly specified, then the learned model will not necessarily issue forecasts that are calibrated. Calibrated forecasts allow users to appropriately balance risks in decision making, and it is particularly important that forecast models issue calibrated predictions for extreme events, since such outcomes often generate large socio-economic impacts. In this work, we study how the loss function used to train probabilistic forecast models can be adapted to improve the reliability of forecasts made for extreme events. We investigate loss functions based on weighted scoring rules, and additionally propose regularizing loss functions using a measure of tail miscalibration. We apply these approaches to a hierarchy of increasingly flexible forecast models for UK wind speeds, including simple parametric models, distributional regression networks, and conditional generative models. We demonstrate that state-of-the-art models do not issue calibrated forecasts for extreme wind speeds, and that the calibration of forecasts for extreme events can be improved by suitable adaptations to the loss function during model training. This introduces a trade-off between calibrated forecasts for extreme events and calibrated forecasts for more common outcomes.",
+      "primary_category": "stat.AP",
+      "categories": [
+        "stat.AP",
+        "cs.LG",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2506.13687v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2603.26993v1",
+      "title": "On the Reliability Limits of LLM-Based Multi-Agent Planning",
+      "authors": [
+        "Ruicheng Ao",
+        "Siyang Gao",
+        "David Simchi-Levi"
+      ],
+      "published": "2026-03-27T21:07:42Z",
+      "updated": "2026-03-27T21:07:42Z",
+      "summary": "This technical note studies the reliability limits of LLM-based multi-agent planning as a delegated decision problem. We model the LLM-based multi-agent architecture as a finite acyclic decision network in which multiple stages process shared model-context information, communicate through language interfaces with limited capacity, and may invoke human review. We show that, without new exogenous signals, any delegated network is decision-theoretically dominated by a centralized Bayes decision maker with access to the same information. In the common-evidence regime, this implies that optimizing over multi-agent directed acyclic graphs under a finite communication budget can be recast as choosing a budget-constrained stochastic experiment on the shared signal. We also characterize the loss induced by communication and information compression. Under proper scoring rules, the gap between the centralized Bayes value and the value after communication admits an expected posterior divergence representation, which reduces to conditional mutual information under logarithmic loss and to expected squared posterior error under the Brier score. These results characterize the fundamental reliability limits of delegated LLM planning. Experiments with LLMs on a controlled problem set further demonstrate these characterizations.",
+      "primary_category": "cs.MA",
+      "categories": [
+        "cs.MA",
+        "cs.LG",
+        "math.OC",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2603.26993v1",
+      "comment": "Technical note"
+    },
+    {
+      "id": "http://arxiv.org/abs/1912.08581v1",
+      "title": "The Brier Score under Administrative Censoring: Problems and Solutions",
+      "authors": [
+        "H\u00e5vard Kvamme",
+        "\u00d8rnulf Borgan"
+      ],
+      "published": "2019-12-18T13:13:03Z",
+      "updated": "2019-12-18T13:13:03Z",
+      "summary": "The Brier score is commonly used for evaluating probability predictions. In survival analysis, with right-censored observations of the event times, this score can be weighted by the inverse probability of censoring (IPCW) to retain its original interpretation. It is common practice to estimate the censoring distribution with the Kaplan-Meier estimator, even though it assumes that the censoring distribution is independent of the covariates. This paper discusses the general impact of the censoring estimates on the Brier score and shows that the estimation of the censoring distribution can be problematic. In particular, when the censoring times can be identified from the covariates, the IPCW score is no longer valid. For administratively censored data, where the potential censoring times are known for all individuals, we propose an alternative version of the Brier score. This administrative Brier score does not require estimation of the censoring distribution and is valid even if the censoring times can be identified from the covariates.",
+      "primary_category": "stat.ML",
+      "categories": [
+        "stat.ML",
+        "cs.LG",
+        "stat.AP"
+      ],
+      "pdf": "https://arxiv.org/pdf/1912.08581v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2107.08209v4",
+      "title": "Minimising quantifier variance under prior probability shift",
+      "authors": [
+        "Dirk Tasche"
+      ],
+      "published": "2021-07-17T09:28:06Z",
+      "updated": "2021-09-22T15:57:40Z",
+      "summary": "For the binary prevalence quantification problem under prior probability shift, we determine the asymptotic variance of the maximum likelihood estimator. We find that it is a function of the Brier score for the regression of the class label on the features under the test data set distribution. This observation suggests that optimising the accuracy of a base classifier, as measured by the Brier score, on the training data set helps to reduce the variance of the related quantifier on the test data set. Therefore, we also point out training criteria for the base classifier that imply optimisation of both of the Brier scores on the training and the test data sets.",
+      "primary_category": "stat.ML",
+      "categories": [
+        "stat.ML",
+        "cs.LG",
+        "math.ST"
+      ],
+      "pdf": "https://arxiv.org/pdf/2107.08209v4",
+      "comment": "12 pages, 1 figure"
+    },
+    {
+      "id": "http://arxiv.org/abs/2606.08587v1",
+      "title": "Improving the sharpness in neural network-based parametric post-processing of ensemble forecasts",
+      "authors": [
+        "\u00c1gnes Baran",
+        "M\u00e1t\u00e9 Mihalina"
+      ],
+      "published": "2026-06-07T11:57:09Z",
+      "updated": "2026-06-07T11:57:09Z",
+      "summary": "Statistical post-processing has proven to be an effective tool in improving ensemble forecast of different weather variables. Case studies show that post-processing can remedy the typically underdispersive and potentially biased behaviour of the ensemble while optimizing a proper scoring rule expressing the forecast skill. The price of these positive effects is generally a deterioration in sharpness; the width of the central prediction intervals and the uncertainty of the predictions are increasing, especially for shorter lead times. This work aims to reduce the extent of the latter phenomenon for neural network-based parametric post-processing methods by extending the network's loss function with a penalty term. We demonstrate the effect of the proposed technique for 2m temperature ensemble forecasts of the European Centre for Medium-Range Weather Forecasts downloaded from the EUPPBench benchmark dataset and verified against synoptic observations. Here, the predictive distribution is Gaussian, and we use the continuous ranked probability score (CRPS) as loss function. The case studies confirm a substantial relative decrease ($8.2\\%-12.5\\%$) in the width of the nominal central prediction interval compared to the width of the predictive distribution computed without the penalty term, while there is no deterioration in the mean CRPS of probabilistic forecasts and in the RMSE of the predictive mean.",
+      "primary_category": "stat.ML",
+      "categories": [
+        "stat.ML",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2606.08587v1",
+      "comment": "18 pages"
+    },
+    {
+      "id": "http://arxiv.org/abs/0710.3183v1",
+      "title": "Probabilistic coherence and proper scoring rules",
+      "authors": [
+        "Joel Predd",
+        "Robert Seiringer",
+        "Elliott H. Lieb",
+        "Daniel Osherson",
+        "Vincent Poor",
+        "Sanjeev Kulkarni"
+      ],
+      "published": "2007-10-16T21:16:29Z",
+      "updated": "2007-10-16T21:16:29Z",
+      "summary": "We provide self-contained proof of a theorem relating probabilistic coherence of forecasts to their non-domination by rival forecasts with respect to any proper scoring rule. The theorem appears to be new but is closely related to results achieved by other investigators.",
+      "primary_category": "stat.ML",
+      "categories": [
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/0710.3183v1",
+      "comment": "LaTeX2, 15 pages"
+    },
+    {
+      "id": "http://arxiv.org/abs/2605.31079v1",
+      "title": "Forecasting threshold exceedance of atmospheric variables at a specific location",
+      "authors": [
+        "Roberta Baggio",
+        "Jean-Fran\u00e7ois Muzy"
+      ],
+      "published": "2026-05-29T09:46:03Z",
+      "updated": "2026-05-29T09:46:03Z",
+      "summary": "This study compares two methodological approaches for predicting, at a given site, threshold exceedances of atmospheric variables such as temperature and wind speed: (i) direct probabilistic methods, which treat exceedance as a binary classification problem, and (ii) full distribution probabilistic methods, which model the complete conditional probability law of the target variable. Using theoretical analysis and numerical simulations on a toy model, alongside real-world data from the MeteoNet dataset (2016--2018) for southeastern France, we demonstrate that the full distribution approach consistently outperforms the direct method for rare, extreme events. This advantage arises because the full distribution approach effectively learns the parameters of the conditional distribution from moderate and mild intensity events, thereby achieving better calibration and discrimination in the tails. We find that the specific parametric shape of the chosen distribution plays a secondary role compared to accurately capturing predictable shifts in its bulk properties (i.e., mean and variance). This empirical indistinguishability is also informative about the physical mechanics driving atmospheric extremes, suggesting that extreme exceedances are primarily driven by significant conditional displacements of the entire distribution rather than by unpredictable, fat-tailed anomalies within a static climatology. Our results are validated for both strong surface wind speeds and intense hourly rainfall, with performance evaluated using proper scoring rules (Brier score, logarithmic score) and deterministic skill scores (Peirce Skill Score, CSI, HSS). These findings highlight the critical importance of modeling the full probability distribution for rare-event forecasting and provide practical guidance for improving extreme weather prediction in operational meteorology.",
+      "primary_category": "physics.ao-ph",
+      "categories": [
+        "physics.ao-ph",
+        "physics.data-an",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2605.31079v1",
+      "comment": "24 pages, 8 Figures, 4 tables"
+    },
+    {
+      "id": "http://arxiv.org/abs/2209.04892v3",
+      "title": "\"Calibeating\": Beating Forecasters at Their Own Game",
+      "authors": [
+        "Dean P. Foster",
+        "Sergiu Hart"
+      ],
+      "published": "2022-09-11T15:14:17Z",
+      "updated": "2026-03-19T12:55:27Z",
+      "summary": "In order to identify expertise, forecasters should not be tested by their calibration score, which can always be made arbitrarily small, but rather by their Brier score. The Brier score is the sum of the calibration score and the refinement score; the latter measures how good the sorting into bins with the same forecast is, and thus attests to \"expertise.\" This raises the question of whether one can gain calibration without losing expertise, which we refer to as \"calibeating.\" We provide an easy way to calibeat any forecast, by a deterministic online procedure. We moreover show that calibeating can be achieved by a stochastic procedure that is itself calibrated, and then extend the results to simultaneously calibeating multiple procedures, and to deterministic procedures that are continuously calibrated.",
+      "primary_category": "econ.TH",
+      "categories": [
+        "econ.TH",
+        "cs.GT",
+        "cs.LG",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2209.04892v3",
+      "comment": "Corrected Appendix A.7 + new Appendix A.10. Included: Addendum and Errata to the published journal version (Theoretical Economics, 2023) and to arXiv previous version v2 (2022). Web page: http://www.ma.huji.ac.il/hart/publ.html#calib-beat"
+    },
+    {
+      "id": "http://arxiv.org/abs/2601.19944v1",
+      "title": "Classifier Calibration at Scale: An Empirical Study of Model-Agnostic Post-Hoc Methods",
+      "authors": [
+        "Valery Manokhin",
+        "Daniel Gr\u00f8nhaug"
+      ],
+      "published": "2026-01-19T18:23:36Z",
+      "updated": "2026-01-19T18:23:36Z",
+      "summary": "We study model-agnostic post-hoc calibration methods intended to improve probabilistic predictions in supervised binary classification on real i.i.d. tabular data, with particular emphasis on conformal and Venn-based approaches that provide distribution-free validity guarantees under exchangeability. We benchmark 21 widely used classifiers, including linear models, SVMs, tree ensembles (CatBoost, XGBoost, LightGBM), and modern tabular neural and foundation models, on binary tasks from the TabArena-v0.1 suite using randomized, stratified five-fold cross-validation with a held-out test fold. Five calibrators; Isotonic regression, Platt scaling, Beta calibration, Venn-Abers predictors, and Pearsonify are trained on a separate calibration split and applied to test predictions. Calibration is evaluated using proper scoring rules (log-loss and Brier score) and diagnostic measures (Spiegelhalter's Z, ECE, and ECI), alongside discrimination (AUC-ROC) and standard classification metrics. Across tasks and architectures, Venn-Abers predictors achieve the largest average reductions in log-loss, followed closely by Beta calibration, while Platt scaling exhibits weaker and less consistent effects. Beta calibration improves log-loss most frequently across tasks, whereas Venn-Abers displays fewer instances of extreme degradation and slightly more instances of extreme improvement. Importantly, we find that commonly used calibration procedures, most notably Platt scaling and isotonic regression, can systematically degrade proper scoring performance for strong modern tabular models. Overall classification performance is often preserved, but calibration effects vary substantially across datasets and architectures, and no method dominates uniformly. In expectation, all methods except Pearsonify slightly increase accuracy, but the effect is marginal, with the largest expected gain about 0.008%.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "stat.AP",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2601.19944v1",
+      "comment": "61 pages, 23 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2405.13922v3",
+      "title": "Towards Certification of Uncertainty Calibration under Adversarial Attacks",
+      "authors": [
+        "Cornelius Emde",
+        "Francesco Pinto",
+        "Thomas Lukasiewicz",
+        "Philip H. S. Torr",
+        "Adel Bibi"
+      ],
+      "published": "2024-05-22T18:52:09Z",
+      "updated": "2025-02-25T10:19:07Z",
+      "summary": "Since neural classifiers are known to be sensitive to adversarial perturbations that alter their accuracy, \\textit{certification methods} have been developed to provide provable guarantees on the insensitivity of their predictions to such perturbations. Furthermore, in safety-critical applications, the frequentist interpretation of the confidence of a classifier (also known as model calibration) can be of utmost importance. This property can be measured via the Brier score or the expected calibration error. We show that attacks can significantly harm calibration, and thus propose certified calibration as worst-case bounds on calibration under adversarial perturbations. Specifically, we produce analytic bounds for the Brier score and approximate bounds via the solution of a mixed-integer program on the expected calibration error. Finally, we propose novel calibration attacks and demonstrate how they can improve model calibration through \\textit{adversarial calibration training}.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2405.13922v3",
+      "comment": "10 pages main paper, appendix included Published at: International Conference on Learning Representations (ICLR) 2025"
+    },
+    {
+      "id": "http://arxiv.org/abs/1304.2331v1",
+      "title": "The PAV algorithm optimizes binary proper scoring rules",
+      "authors": [
+        "Niko Brummer",
+        "Johan du Preez"
+      ],
+      "published": "2013-04-08T19:49:51Z",
+      "updated": "2013-04-08T19:49:51Z",
+      "summary": "There has been much recent interest in application of the pool-adjacent-violators (PAV) algorithm for the purpose of calibrating the probabilistic outputs of automatic pattern recognition and machine learning algorithms. Special cost functions, known as proper scoring rules form natural objective functions to judge the goodness of such calibration. We show that for binary pattern classifiers, the non-parametric optimization of calibration, subject to a monotonicity constraint, can be solved by PAV and that this solution is optimal for all regular binary proper scoring rules. This extends previous results which were limited to convex binary proper scoring rules. We further show that this result holds not only for calibration of probabilities, but also for calibration of log-likelihood-ratios, in which case optimality holds independently of the prior probabilities of the pattern classes.",
+      "primary_category": "stat.AP",
+      "categories": [
+        "stat.AP",
+        "cs.LG",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/1304.2331v1",
+      "comment": "16 pages, 1 figure"
+    },
+    {
+      "id": "http://arxiv.org/abs/2506.17880v1",
+      "title": "Choice of Scoring Rules for Indirect Elicitation of Properties with Parametric Assumptions",
+      "authors": [
+        "Lingfang Hu",
+        "Ian A. Kash"
+      ],
+      "published": "2025-06-22T02:54:51Z",
+      "updated": "2025-06-22T02:54:51Z",
+      "summary": "People are commonly interested in predicting a statistical property of a random event such as mean and variance. Proper scoring rules assess the quality of predictions and require that the expected score gets uniquely maximized at the precise prediction, in which case we call the score directly elicits the property. Previous research work has widely studied the existence and the characterization of proper scoring rules for different properties, but little literature discusses the choice of proper scoring rules for applications at hand. In this paper, we explore a novel task, the indirect elicitation of properties with parametric assumptions, where the target property is a function of several directly-elicitable sub-properties and the total score is a weighted sum of proper scoring rules for each sub-property. Because of the restriction to a parametric model class, different settings for the weights lead to different constrained optimal solutions. Our goal is to figure out how the choice of weights affects the estimation of the target property and which choice is the best. We start it with simulation studies and observe an interesting pattern: in most cases, the optimal estimation of the target property changes monotonically with the increase of each weight, and the best configuration of weights is often to set some weights as zero. To understand how it happens, we first establish the elementary theoretical framework and then provide deeper sufficient conditions for the case of two sub-properties and of more sub-properties respectively. The theory on 2-D cases perfectly interprets the experimental results. In higher-dimensional situations, we especially study the linear cases and suggest that more complex settings can be understood with locally mapping into linear situations or using linear approximations when the true values of sub-properties are close enough to the parametric space.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "stat.ME",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2506.17880v1",
+      "comment": "Key words: proper scoring rules, property elicitation, parametric model estimation. Paper length: 20 pages of main text + 2 pages of references + 21 pages of appendices"
+    },
+    {
+      "id": "http://arxiv.org/abs/2605.26703v2",
+      "title": "Proper Calibeating",
+      "authors": [
+        "Dean P. Foster",
+        "Sergiu Hart"
+      ],
+      "published": "2026-05-26T08:44:45Z",
+      "updated": "2026-06-05T22:02:25Z",
+      "summary": "The classic concept of \"calibrated forecasts\" and its more recent refinement, \"calibeating,\" are defined with respect to the standard quadratic scoring rule. We extend these notions to the class of $\\textit{proper}$ scoring rules (for which the best forecast is the true distribution) and define $\\textit{proper-calibration}$ and $\\textit{proper-calibeating}$ by requiring the errors to converge to zero uniformly over all bounded proper scoring rules. We first establish that calibration always implies proper-calibration, whereas calibeating need not imply proper-calibeating. Second, we show how to guarantee proper-calibeating and proper-multicalibeating. Finally, we demonstrate the equivalence between proper-calibration and universal no regret when best replying to forecasts in decision-making under uncertainty.",
+      "primary_category": "econ.TH",
+      "categories": [
+        "econ.TH",
+        "cs.GT",
+        "cs.LG",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2605.26703v2",
+      "comment": "v2: Updated section 6 \"Decision Making Under Uncertainty\""
+    },
+    {
+      "id": "http://arxiv.org/abs/1307.7981v1",
+      "title": "Likelihood-ratio calibration using prior-weighted proper scoring rules",
+      "authors": [
+        "Niko Br\u00fcmmer",
+        "George Doddington"
+      ],
+      "published": "2013-07-30T13:59:13Z",
+      "updated": "2013-07-30T13:59:13Z",
+      "summary": "Prior-weighted logistic regression has become a standard tool for calibration in speaker recognition. Logistic regression is the optimization of the expected value of the logarithmic scoring rule. We generalize this via a parametric family of proper scoring rules. Our theoretical analysis shows how different members of this family induce different relative weightings over a spectrum of applications of which the decision thresholds range from low to high. Special attention is given to the interaction between prior weighting and proper scoring rule parameters. Experiments on NIST SRE'12 suggest that for applications with low false-alarm rate requirements, scoring rules tailored to emphasize higher score thresholds may give better accuracy than logistic regression.",
+      "primary_category": "stat.ML",
+      "categories": [
+        "stat.ML",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/1307.7981v1",
+      "comment": "Accepted, Interspeech 2013"
+    },
+    {
+      "id": "http://arxiv.org/abs/1801.09055v6",
+      "title": "Solving for multi-class using orthogonal coding matrices",
+      "authors": [
+        "Peter Mills"
+      ],
+      "published": "2018-01-27T08:45:07Z",
+      "updated": "2023-05-17T15:54:55Z",
+      "summary": "A common method of generalizing binary to multi-class classification is the error correcting code (ECC). ECCs may be optimized in a number of ways, for instance by making them orthogonal. Here we test two types of orthogonal ECCs on seven different datasets using three types of binary classifier and compare them with three other multi-class methods: 1 vs. 1, one-versus-the-rest and random ECCs. The first type of orthogonal ECC, in which the codes contain no zeros, admits a fast and simple method of solving for the probabilities. Orthogonal ECCs are always more accurate than random ECCs as predicted by recent literature. Improvments in uncertainty coefficient (U.C.) range between 0.4--17.5% (0.004--0.139, absolute), while improvements in Brier score between 0.7--10.7%. Unfortunately, orthogonal ECCs are rarely more accurate than 1 vs. 1. Disparities are worst when the methods are paired with logistic regression, with orthogonal ECCs never beating 1 vs. 1. When the methods are paired with SVM, the losses are less significant, peaking at 1.5%, relative, 0.011 absolute in uncertainty coefficient and 6.5% in Brier scores. Orthogonal ECCs are always the fastest of the five multi-class methods when paired with linear classifiers. When paired with a piecewise linear classifier, whose classification speed does not depend on the number of training samples, classifications using orthogonal ECCs were always more accurate than the other methods and also faster than 1 vs. 1. Losses against 1 vs. 1 here were higher, peaking at 1.9% (0.017, absolute), in U.C. and 39% in Brier score. Gains in speed ranged between 1.1% and over 100%. Whether the speed increase is worth the penalty in accuracy will depend on the application.",
+      "primary_category": "stat.ML",
+      "categories": [
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/1801.09055v6",
+      "comment": "Error in the published version has been corrected in a footnote"
+    },
+    {
+      "id": "http://arxiv.org/abs/2504.14744v1",
+      "title": "On the Tunability of Random Survival Forests Model for Predictive Maintenance",
+      "authors": [
+        "Yigitcan Yard\u0131mc\u0131",
+        "Mustafa Cavus"
+      ],
+      "published": "2025-04-20T21:27:23Z",
+      "updated": "2025-04-20T21:27:23Z",
+      "summary": "This paper investigates the tunability of the Random Survival Forest (RSF) model in predictive maintenance, where accurate time-to-failure estimation is crucial. Although RSF is widely used due to its flexibility and ability to handle censored data, its performance is sensitive to hyperparameter configurations. However, systematic evaluations of RSF tunability remain limited, especially in predictive maintenance contexts. We introduce a three-level framework to quantify tunability: (1) a model-level metric measuring overall performance gain from tuning, (2) a hyperparameter-level metric assessing individual contributions, and (3) identification of optimal tuning ranges. These metrics are evaluated across multiple datasets using survival-specific criteria: the C-index for discrimination and the Brier score for calibration. Experiments on four CMAPSS dataset subsets, simulating aircraft engine degradation, reveal that hyperparameter tuning consistently improves model performance. On average, the C-index increased by 0.0547, while the Brier score decreased by 0.0199. These gains were consistent across all subsets. Moreover, ntree and mtry showed the highest average tunability, while nodesize offered stable improvements within the range of 10 to 30. In contrast, splitrule demonstrated negative tunability on average, indicating that improper tuning may reduce model performance. Our findings emphasize the practical importance of hyperparameter tuning in survival models and provide actionable insights for optimizing RSF in real-world predictive maintenance applications.",
+      "primary_category": "stat.ML",
+      "categories": [
+        "stat.ML",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2504.14744v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2005.10092v1",
+      "title": "Additive stacking for disaggregate electricity demand forecasting",
+      "authors": [
+        "Christian Capezza",
+        "Biagio Palumbo",
+        "Yannig Goude",
+        "Simon N. Wood",
+        "Matteo Fasiolo"
+      ],
+      "published": "2020-05-20T14:54:22Z",
+      "updated": "2020-05-20T14:54:22Z",
+      "summary": "Future grid management systems will coordinate distributed production and storage resources to manage, in a cost effective fashion, the increased load and variability brought by the electrification of transportation and by a higher share of weather dependent production. Electricity demand forecasts at a low level of aggregation will be key inputs for such systems. We focus on forecasting demand at the individual household level, which is more challenging than forecasting aggregate demand, due to the lower signal-to-noise ratio and to the heterogeneity of consumption patterns across households. We propose a new ensemble method for probabilistic forecasting, which borrows strength across the households while accommodating their individual idiosyncrasies. In particular, we develop a set of models or 'experts' which capture different demand dynamics and we fit each of them to the data from each household. Then we construct an aggregation of experts where the ensemble weights are estimated on the whole data set, the main innovation being that we let the weights vary with the covariates by adopting an additive model structure. In particular, the proposed aggregation method is an extension of regression stacking (Breiman, 1996) where the mixture weights are modelled using linear combinations of parametric, smooth or random effects. The methods for building and fitting additive stacking models are implemented by the gamFactory R package, available at https://github.com/mfasiolo/gamFactory.",
+      "primary_category": "stat.AP",
+      "categories": [
+        "stat.AP",
+        "stat.ME",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2005.10092v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/1903.01944v1",
+      "title": "Generative Adversarial Nets for Robust Scatter Estimation: A Proper Scoring Rule Perspective",
+      "authors": [
+        "Chao Gao",
+        "Yuan Yao",
+        "Weizhi Zhu"
+      ],
+      "published": "2019-03-05T17:29:04Z",
+      "updated": "2019-03-05T17:29:04Z",
+      "summary": "Robust scatter estimation is a fundamental task in statistics. The recent discovery on the connection between robust estimation and generative adversarial nets (GANs) by Gao et al. (2018) suggests that it is possible to compute depth-like robust estimators using similar techniques that optimize GANs. In this paper, we introduce a general learning via classification framework based on the notion of proper scoring rules. This framework allows us to understand both matrix depth function and various GANs through the lens of variational approximations of $f$-divergences induced by proper scoring rules. We then propose a new class of robust scatter estimators in this framework by carefully constructing discriminators with appropriate neural network structures. These estimators are proved to achieve the minimax rate of scatter estimation under Huber's contamination model. Our numerical results demonstrate its good performance under various settings against competitors in the literature.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "math.ST",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/1903.01944v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2605.03816v1",
+      "title": "The Manokhin Probability Matrix: A Diagnostic Framework for Classifier Probability Quality",
+      "authors": [
+        "Valery Manokhin"
+      ],
+      "published": "2026-05-05T14:44:47Z",
+      "updated": "2026-05-05T14:44:47Z",
+      "summary": "The Brier score conflates two distinct properties of probabilistic predictions: reliability (calibration error) and resolution (discriminatory power). We introduce the Manokhin Probability Matrix, a BCG-style two-dimensional diagnostic framework that separates them. Classifiers are placed on a 2x2 grid by Spiegelhalter Z-statistic and AUC-ROC expected rank, then assigned to one of four archetypes: Eagle (good on both axes), Bull (strong discrimination, poor calibration), Sloth (well-calibrated, weak discriminator), and Mole (poor on both). Each archetype carries a distinct prescription. We populate the matrix from a large-scale empirical study spanning 21 classifiers, 5 post-hoc calibrators, and 30 real-world binary classification tasks from the TabArena-v0.1 suite. The assignment is unambiguous. CatBoost, TabICL, EBM, TabPFN, GBC, and Random Forest are Eagles. XGBoost, LightGBM, and HGB are Bulls; Venn-Abers calibration cuts log-loss by 6.5 to 12.6% on Bulls but degrades Eagles by 2.1%. SVM, LR, LDA, and the empirical base-rate predictor are Sloths. MLP, KNN, Naive Bayes, and ExtraTrees are Moles. A theoretical asymmetry follows: no order-preserving post-hoc calibrator can add discriminatory power (Proposition 1), so calibration is the fixable part and discrimination is the hard part. The practical rule is direct: do not optimise aggregate Brier score without first decomposing it; optimise discrimination first, then fix calibration post-hoc. Code and raw experimental data are available at https://github.com/valeman/classifier_calibration.",
+      "primary_category": "stat.ML",
+      "categories": [
+        "stat.ML",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2605.03816v1",
+      "comment": ""
+    }
+  ]
+}

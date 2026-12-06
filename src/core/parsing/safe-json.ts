@@ -85,8 +85,63 @@ function tryParse<T>(text: string, source: ParseSource): SafeParseSuccess<T> | n
     const data = JSON.parse(text) as T;
     return { success: true, data, source };
   } catch {
-    return null;
+    // Models sometimes put literal line breaks inside JSON strings (e.g.
+    // between paragraphs of `response`). Strict JSON rejects that; escape
+    // control characters inside string literals and try once more.
+    try {
+      const data = JSON.parse(escapeControlCharsInStrings(text)) as T;
+      return { success: true, data, source };
+    } catch {
+      return null;
+    }
   }
+}
+
+/**
+ * Escape literal \n, \r and \t that appear inside JSON string literals.
+ * Characters outside strings (structural whitespace) are left untouched.
+ */
+export function escapeControlCharsInStrings(text: string): string {
+  let out = '';
+  let inString = false;
+  let escape = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inString) {
+      if (escape) {
+        escape = false;
+        out += ch;
+        continue;
+      }
+      if (ch === '\\') {
+        escape = true;
+        out += ch;
+        continue;
+      }
+      if (ch === '"') {
+        inString = false;
+        out += ch;
+        continue;
+      }
+      if (ch === '\n') {
+        out += '\\n';
+        continue;
+      }
+      if (ch === '\r') {
+        out += '\\r';
+        continue;
+      }
+      if (ch === '\t') {
+        out += '\\t';
+        continue;
+      }
+      out += ch;
+      continue;
+    }
+    if (ch === '"') inString = true;
+    out += ch;
+  }
+  return out;
 }
 
 /**

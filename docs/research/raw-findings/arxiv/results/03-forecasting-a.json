@@ -1,0 +1,684 @@
+{
+  "query": "all:superforecasting OR abs:\"calibration\" forecasting aggregation",
+  "count": 35,
+  "results": [
+    {
+      "id": "http://arxiv.org/abs/2110.13179v8",
+      "title": "Probabilistic Hierarchical Forecasting with Deep Poisson Mixtures",
+      "authors": [
+        "Kin G. Olivares",
+        "O. Nganba Meetei",
+        "Ruijun Ma",
+        "Rohan Reddy",
+        "Mengfei Cao",
+        "Lee Dicker"
+      ],
+      "published": "2021-10-25T18:02:03Z",
+      "updated": "2023-04-11T16:24:41Z",
+      "summary": "Hierarchical forecasting problems arise when time series have a natural group structure, and predictions at multiple levels of aggregation and disaggregation across the groups are needed. In such problems, it is often desired to satisfy the aggregation constraints in a given hierarchy, referred to as hierarchical coherence in the literature. Maintaining coherence while producing accurate forecasts can be a challenging problem, especially in the case of probabilistic forecasting. We present a novel method capable of accurate and coherent probabilistic forecasts for time series when reliable hierarchical information is present. We call it Deep Poisson Mixture Network (DPMN). It relies on the combination of neural networks and a statistical model for the joint distribution of the hierarchical multivariate time series structure. By construction, the model guarantees hierarchical coherence and provides simple rules for aggregation and disaggregation of the predictive distributions. We perform an extensive empirical evaluation comparing the DPMN to other state-of-the-art methods which produce hierarchically coherent probabilistic forecasts on multiple public datasets. Comparing to existing coherent probabilistic models, we obtain a relative improvement in the overall Continuous Ranked Probability Score (CRPS) of 11.8% on Australian domestic tourism data, and 8.1% on the Favorita grocery sales dataset, where time series are grouped with geographical hierarchies or travel intent hierarchies. For San Francisco Bay Area highway traffic, where the series' hierarchical structure is randomly assigned, and their correlations are less informative, our method does not show significant performance differences over statistical baselines.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2110.13179v8",
+      "comment": "Hierarchical Forecasting, Probabilistic Coherence, Neural Networks, Poisson Mixtures, Multivariate Time Series"
+    },
+    {
+      "id": "http://arxiv.org/abs/2502.19086v5",
+      "title": "Forecasting intermittent time series with Gaussian Processes and Tweedie likelihood",
+      "authors": [
+        "Stefano Damato",
+        "Dario Azzimonti",
+        "Giorgio Corani"
+      ],
+      "published": "2025-02-26T12:31:56Z",
+      "updated": "2025-11-10T07:58:55Z",
+      "summary": "We adopt Gaussian Processes (GPs) as latent functions for probabilistic forecasting of intermittent time series. The model is trained in a Bayesian framework that accounts for the uncertainty about the latent function. We couple the latent GP variable with two types of forecast distributions: the negative binomial (NegBinGP) and the Tweedie distribution (TweedieGP). While the negative binomial has already been used in forecasting intermittent time series, this is the first time in which a fully parameterized Tweedie density is used for intermittent time series. We properly evaluate the Tweedie density, which has both a point mass at zero and heavy tails, avoiding simplifying assumptions made in existing models. We test our models on thousands of intermittent count time series. Results show that our models provide consistently better probabilistic forecasts than the competitors. In particular, TweedieGP obtains the best estimates of the highest quantiles, thus showing that it is more flexible than NegBinGP.",
+      "primary_category": "stat.ML",
+      "categories": [
+        "stat.ML",
+        "cs.LG",
+        "stat.AP"
+      ],
+      "pdf": "https://arxiv.org/pdf/2502.19086v5",
+      "comment": "Published in International Journal of Forecasting"
+    },
+    {
+      "id": "http://arxiv.org/abs/1809.03561v1",
+      "title": "Quantile Regression for Qualifying Match of GEFCom2017 Probabilistic Load Forecasting",
+      "authors": [
+        "Florian Ziel"
+      ],
+      "published": "2018-09-10T19:31:15Z",
+      "updated": "2018-09-10T19:31:15Z",
+      "summary": "We present a simple quantile regression-based forecasting method that was applied in a probabilistic load forecasting framework of the Global Energy Forecasting Competition 2017 (GEFCom2017). The hourly load data is log transformed and split into a long-term trend component and a remainder term. The key forecasting element is the quantile regression approach for the remainder term that takes into account weekly and annual seasonalities such as their interactions. Temperature information is only used to stabilize the forecast of the long-term trend component. Public holidays information is ignored. Still, the forecasting method placed second in the open data track and fourth in the definite data track with our forecasting method, which is remarkable given simplicity of the model. The method also outperforms the Vanilla benchmark consistently.",
+      "primary_category": "stat.AP",
+      "categories": [
+        "stat.AP",
+        "stat.CO",
+        "stat.ME",
+        "stat.ML",
+        "stat.OT"
+      ],
+      "pdf": "https://arxiv.org/pdf/1809.03561v1",
+      "comment": "accepted for International Journal of Forecasting"
+    },
+    {
+      "id": "http://arxiv.org/abs/1603.01376v1",
+      "title": "Lasso estimation for GEFCom2014 probabilistic electric load forecasting",
+      "authors": [
+        "Florian Ziel",
+        "Bidong Liu"
+      ],
+      "published": "2016-03-04T08:39:22Z",
+      "updated": "2016-03-04T08:39:22Z",
+      "summary": "We present a methodology for probabilistic load forecasting that is based on lasso (least absolute shrinkage and selection operator) estimation. The model considered can be regarded as a bivariate time-varying threshold autoregressive(AR) process for the hourly electric load and temperature. The joint modeling approach incorporates the temperature effects directly, and reflects daily, weekly, and annual seasonal patterns and public holiday effects. We provide two empirical studies, one based on the probabilistic load forecasting track of the Global Energy Forecasting Competition 2014 (GEFCom2014-L), and the other based on another recent probabilistic load forecasting competition that follows a setup similar to that of GEFCom2014-L. In both empirical case studies, the proposed methodology outperforms two multiple linear regression based benchmarks from among the top eight entries to GEFCom2014-L.",
+      "primary_category": "stat.AP",
+      "categories": [
+        "stat.AP",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/1603.01376v1",
+      "comment": "appears in the special issue Probabilistic Energy Forecasting of the International Journal of Forecasting"
+    },
+    {
+      "id": "http://arxiv.org/abs/2207.04794v1",
+      "title": "LASSO Principal Component Averaging -- a fully automated approach for point forecast pooling",
+      "authors": [
+        "Bartosz Uniejewski",
+        "Katarzyna Maciejowska"
+      ],
+      "published": "2022-07-11T11:44:02Z",
+      "updated": "2022-07-11T11:44:02Z",
+      "summary": "This paper develops a novel, fully automated forecast averaging scheme, which combines LASSO estimation method with Principal Component Averaging (PCA). LASSO-PCA (LPCA) explores a pool of predictions based on a single model but calibrated to windows of different sizes. It uses information criteria to select tuning parameters and hence reduces the impact of researchers' at hock decisions. The method is applied to average predictions of hourly day-ahead electricity prices over 650 point forecasts obtained with various lengths of calibration windows. It is evaluated on four European and American markets with almost two and a half year of out-of-sample period and compared to other semi- and fully automated methods, such as simple mean, AW/WAW, LASSO and PCA. The results indicate that the LASSO averaging is very efficient in terms of forecast error reduction, whereas PCA method is robust to the selection of the specification parameter. LPCA inherits the advantages of both methods and outperforms other approaches in terms of MAE, remaining insensitive the the choice of a tuning parameter.",
+      "primary_category": "stat.AP",
+      "categories": [
+        "stat.AP",
+        "q-fin.RM",
+        "q-fin.ST"
+      ],
+      "pdf": "https://arxiv.org/pdf/2207.04794v1",
+      "comment": "Forthcoming in International Journal of Forecasting"
+    },
+    {
+      "id": "http://arxiv.org/abs/1810.08418v2",
+      "title": "Probabilistic Forecasting in Day-Ahead Electricity Markets: Simulating Peak and Off-Peak Prices",
+      "authors": [
+        "Peru Muniain",
+        "Florian Ziel"
+      ],
+      "published": "2018-10-19T09:27:16Z",
+      "updated": "2019-12-02T10:42:50Z",
+      "summary": "In this paper we include dependency structures for electricity price forecasting and forecasting evaluation. We work with off-peak and peak time series from the German-Austrian day-ahead price, hence we analyze bivariate data. We first estimate the mean of the two time series, and then in a second step we estimate the residuals. The mean equation is estimated by OLS and elastic net and the residuals are estimated by maximum likelihood. Our contribution is to include a bivariate jump component on a mean reverting jump diffusion model in the residuals. The models' forecasts are evaluated using four different criteria, including the energy score to measure whether the correlation structure between the time series is properly included or not. In the results it is observed that the models with bivariate jumps provide better results with the energy score, which means that it is important to consider this structure in order to properly forecast correlated time series.",
+      "primary_category": "econ.EM",
+      "categories": [
+        "econ.EM"
+      ],
+      "pdf": "https://arxiv.org/pdf/1810.08418v2",
+      "comment": "30 pages, 11 figures, 3 tables and Accepted in International Journal of Forecasting"
+    },
+    {
+      "id": "http://arxiv.org/abs/2011.06125v4",
+      "title": "Hurricane Forecasting: A Novel Multimodal Machine Learning Framework",
+      "authors": [
+        "L\u00e9onard Boussioux",
+        "Cynthia Zeng",
+        "Th\u00e9o Gu\u00e9nais",
+        "Dimitris Bertsimas"
+      ],
+      "published": "2020-11-11T23:55:33Z",
+      "updated": "2022-09-24T19:03:41Z",
+      "summary": "This paper describes a novel machine learning (ML) framework for tropical cyclone intensity and track forecasting, combining multiple ML techniques and utilizing diverse data sources. Our multimodal framework, called Hurricast, efficiently combines spatial-temporal data with statistical data by extracting features with deep-learning encoder-decoder architectures and predicting with gradient-boosted trees. We evaluate our models in the North Atlantic and Eastern Pacific basins on 2016-2019 for 24-hour lead time track and intensity forecasts and show they achieve comparable mean absolute error and skill to current operational forecast models while computing in seconds. Furthermore, the inclusion of Hurricast into an operational forecast consensus model could improve over the National Hurricane Center's official forecast, thus highlighting the complementary properties with existing approaches. In summary, our work demonstrates that utilizing machine learning techniques to combine different data sources can lead to new opportunities in tropical cyclone forecasting.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "physics.ao-ph"
+      ],
+      "pdf": "https://arxiv.org/pdf/2011.06125v4",
+      "comment": "Published by the AMS' Weather and Forecasting journal; Spotlight talk at NeurIPS 2021, Tackling Climate Change with AI ; https://journals.ametsoc.org/view/journals/wefo/37/6/WAF-D-21-0091.1.xml"
+    },
+    {
+      "id": "http://arxiv.org/abs/1404.0058v3",
+      "title": "Short Term Electricity Load Forecasting on Varying Levels of Aggregation",
+      "authors": [
+        "Raffi Sevlian",
+        "Ram Rajagopal"
+      ],
+      "published": "2014-03-31T22:46:34Z",
+      "updated": "2017-08-30T19:08:29Z",
+      "summary": "We propose a simple empirical scaling law that describes load forecasting accuracy at different levels of aggregation. The model is justified based on a simple decomposition of individual consumption patterns. We show that for different forecasting methods and horizons, aggregating more customers improves the relative forecasting performance up to specific point. Beyond this point, no more improvement in relative performance can be obtained.",
+      "primary_category": "stat.AP",
+      "categories": [
+        "stat.AP",
+        "cs.SI"
+      ],
+      "pdf": "https://arxiv.org/pdf/1404.0058v3",
+      "comment": "Significant changes from previous version. Extension to full day ahead forecasting, added appendix of methodologies and scaling equality (not previous upper bound). Under review International Journal of Power and Energy Systems"
+    },
+    {
+      "id": "http://arxiv.org/abs/2505.10367v2",
+      "title": "A Hybrid Strategy for Probabilistic Forecasting and Trading of Aggregated Wind-Solar Power: Design and Analysis in HEFTCom2024",
+      "authors": [
+        "Chuanqing Pu",
+        "Feilong Fan",
+        "Nengling Tai",
+        "Songyuan Liu",
+        "Jinming Yu"
+      ],
+      "published": "2025-05-15T14:55:11Z",
+      "updated": "2025-10-04T08:39:30Z",
+      "summary": "Obtaining accurate probabilistic energy forecasts and making effective decisions amid diverse uncertainties are routine challenges in future energy systems. This paper presents the winning solution of team GEB, which ranked 3rd in trading, 4th in forecasting, and 1st among student teams in the IEEE Hybrid Energy Forecasting and Trading Competition 2024 (HEFTCom2024). The solution provides accurate probabilistic forecasts for a wind-solar hybrid system, and achieves substantial trading revenue in the day-ahead electricity market. Key components include: (1) a stacking-based approach combining sister forecasts from various Numerical Weather Predictions (NWPs) to provide wind power forecasts, (2) an online solar post-processing model to address the distribution shift in the online test set caused by increased solar capacity, (3) a probabilistic aggregation method for accurate quantile forecasts of hybrid generation, and (4) a stochastic trading strategy to maximize expected trading revenue considering uncertainties in electricity prices. This paper also explores the potential of end-to-end learning to further enhance the trading revenue by shifting the distribution of forecast errors. Detailed case studies are provided to validate the effectiveness of these proposed methods. Code for all mentioned methods is available for reproduction and further research in both industry and academia.",
+      "primary_category": "eess.SY",
+      "categories": [
+        "eess.SY",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2505.10367v2",
+      "comment": "Solution description of IEEE Hybrid Energy Forecasting and Trading Competition (HEFTCom), preprint for International Journal of Forecasting"
+    },
+    {
+      "id": "http://arxiv.org/abs/2407.00650v1",
+      "title": "Proper Scoring Rules for Multivariate Probabilistic Forecasts based on Aggregation and Transformation",
+      "authors": [
+        "Romain Pic",
+        "Cl\u00e9ment Dombry",
+        "Philippe Naveau",
+        "Maxime Taillardat"
+      ],
+      "published": "2024-06-30T10:26:32Z",
+      "updated": "2024-06-30T10:26:32Z",
+      "summary": "Proper scoring rules are an essential tool to assess the predictive performance of probabilistic forecasts. However, propriety alone does not ensure an informative characterization of predictive performance and it is recommended to compare forecasts using multiple scoring rules. With that in mind, interpretable scoring rules providing complementary information are necessary. We formalize a framework based on aggregation and transformation to build interpretable multivariate proper scoring rules. Aggregation-and-transformation-based scoring rules are able to target specific features of the probabilistic forecasts; which improves the characterization of the predictive performance. This framework is illustrated through examples taken from the literature and studied using numerical experiments showcasing its benefits. In particular, it is shown that it can help bridge the gap between proper scoring rules and spatial verification tools.",
+      "primary_category": "stat.ME",
+      "categories": [
+        "stat.ME",
+        "math.ST",
+        "stat.AP"
+      ],
+      "pdf": "https://arxiv.org/pdf/2407.00650v1",
+      "comment": "for associated code, see https://github.com/pic-romain/aggregation-transformation"
+    },
+    {
+      "id": "http://arxiv.org/abs/2606.16356v1",
+      "title": "Simulation-Augmented Multi-Step Split Conformal Prediction for Aggregated Forecasts",
+      "authors": [
+        "Andro Sabashvili"
+      ],
+      "published": "2026-06-15T07:52:12Z",
+      "updated": "2026-06-15T07:52:12Z",
+      "summary": "We study uncertainty quantification for aggregated forecasting tasks such as annual totals and year-over-year growth rates. We propose SA-MSCP, a simulation-augmented multi-step split conformal method that generates future paths from cross-validated residuals using a block bootstrap and constructs prediction intervals from empirical quantiles. Experiments show that SA-MSCP improves empirical coverage over a simulated-path baseline for aggregated and growth-rate targets. Our results demonstrate that simulation-enhanced conformal calibration is an effective and general framework for uncertainty quantification in aggregated time-series forecasting.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2606.16356v1",
+      "comment": "Accepted at ICML 2026 workshop: Forecasting as a New Frontier of Intelligence"
+    },
+    {
+      "id": "http://arxiv.org/abs/2305.16255v1",
+      "title": "Hierarchical forecasting for aggregated curves with an application to day-ahead electricity price auctions",
+      "authors": [
+        "Paul Ghelasi",
+        "Florian Ziel"
+      ],
+      "published": "2023-05-25T17:10:54Z",
+      "updated": "2023-05-25T17:10:54Z",
+      "summary": "Aggregated curves are common structures in economics and finance, and the most prominent examples are supply and demand curves. In this study, we exploit the fact that all aggregated curves have an intrinsic hierarchical structure, and thus hierarchical reconciliation methods can be used to improve the forecast accuracy. We provide an in-depth theory on how aggregated curves can be constructed or deconstructed, and conclude that these methods are equivalent under weak assumptions. We consider multiple reconciliation methods for aggregated curves, including previously established bottom-up, top-down, and linear optimal reconciliation approaches. We also present a new benchmark reconciliation method called 'aggregated-down' with similar complexity to bottom-up and top-down approaches, but it tends to provide better accuracy in this setup. We conducted an empirical forecasting study on the German day-ahead power auction market by predicting the demand and supply curves, where their equilibrium determines the electricity price for the next day. Our results demonstrate that hierarchical reconciliation methods can be used to improve the forecasting accuracy of aggregated curves.",
+      "primary_category": "stat.AP",
+      "categories": [
+        "stat.AP",
+        "cs.LG",
+        "econ.EM",
+        "q-fin.TR",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2305.16255v1",
+      "comment": "34 pages, 6 figures. International Journal of Forecasting (2022)"
+    },
+    {
+      "id": "http://arxiv.org/abs/1904.02855v1",
+      "title": "Probabilistic Recalibration of Forecasts",
+      "authors": [
+        "Carlo Graziani",
+        "Robert Rosner",
+        "Jennifer M. Adams",
+        "Reason L. Machete"
+      ],
+      "published": "2019-04-05T03:04:42Z",
+      "updated": "2019-04-05T03:04:42Z",
+      "summary": "We present a scheme by which a probabilistic forecasting system whose predictions have poor probabilistic calibration may be recalibrated by incorporating past performance information to produce a new forecasting system that is demonstrably superior to the original, in that one may use it to consistently win wagers against someone using the original system. The scheme utilizes Gaussian process (GP) modeling to estimate a probability distribution over the Probability Integral Transform (PIT) of a scalar predictand. The GP density estimate gives closed-form access to information entropy measures associated with the estimated distribution, which allows prediction of winnings in wagers against the base forecasting system. A separate consequence of the procedure is that the recalibrated forecast has a uniform expected PIT distribution. A distinguishing feature of the procedure is that it is appropriate even if the PIT values are not i.i.d. The recalibration scheme is formulated in a framework that exploits the deep connections between information theory, forecasting, and betting. We demonstrate the effectiveness of the scheme in two case studies: a laboratory experiment with a nonlinear circuit and seasonal forecasts of the intensity of the El Ni\u00f1o-Southern Oscillation phenomenon.",
+      "primary_category": "stat.ME",
+      "categories": [
+        "stat.ME"
+      ],
+      "pdf": "https://arxiv.org/pdf/1904.02855v1",
+      "comment": "Accepted for publication in International Journal of Forecasting"
+    },
+    {
+      "id": "http://arxiv.org/abs/1801.08007v2",
+      "title": "Financial density forecasts: A comprehensive comparison of risk-neutral and historical schemes",
+      "authors": [
+        "Ricardo Crisostomo",
+        "Lorena Couso"
+      ],
+      "published": "2018-01-24T14:50:49Z",
+      "updated": "2018-05-07T14:28:47Z",
+      "summary": "We investigate the forecasting ability of the most commonly used benchmarks in financial economics. We approach the usual caveats of probabilistic forecasts studies -small samples, limited models and non-holistic validations- by performing a comprehensive comparison of 15 predictive schemes during a time period of over 21 years. All densities are evaluated in terms of their statistical consistency, local accuracy and forecasting errors. Using a new composite indicator, the Integrated Forecast Score (IFS), we show that risk-neutral densities outperform historical-based predictions in terms of information content. We find that the Variance Gamma model generates the highest out-of-sample likelihood of observed prices and the lowest predictive errors, whereas the ARCH-based GJR-FHS delivers the most consistent forecasts across the entire density range. In contrast, lognormal densities, the Heston model or the Breeden-Litzenberger formula yield biased predictions and are rejected in statistical tests.",
+      "primary_category": "q-fin.RM",
+      "categories": [
+        "q-fin.RM",
+        "math.PR",
+        "q-fin.ST",
+        "stat.AP",
+        "stat.ME"
+      ],
+      "pdf": "https://arxiv.org/pdf/1801.08007v2",
+      "comment": "Journal of Forecasting, 2018"
+    },
+    {
+      "id": "http://arxiv.org/abs/2203.08252v2",
+      "title": "Wind energy forecasting with missing values within a fully conditional specification framework",
+      "authors": [
+        "Honglin Wen",
+        "Pierre Pinson",
+        "Jie Gu",
+        "Zhijian Jin"
+      ],
+      "published": "2022-03-15T20:57:58Z",
+      "updated": "2022-10-22T05:34:56Z",
+      "summary": "Wind power forecasting is essential to power system operation and electricity markets. As abundant data became available thanks to the deployment of measurement infrastructures and the democratization of meteorological modelling, extensive data-driven approaches have been developed within both point and probabilistic forecasting frameworks. These models usually assume that the dataset at hand is complete and overlook missing value issues that often occur in practice. In contrast to that common approach, we rigorously consider here the wind power forecasting problem in the presence of missing values, by jointly accommodating imputation and forecasting tasks. Our approach allows inferring the joint distribution of input features and target variables at the model estimation stage based on incomplete observations only. We place emphasis on a fully conditional specification method owing to its desirable properties, e.g., being assumption-free when it comes to these joint distributions. Then, at the operational forecasting stage, with available features at hand, one can issue forecasts by implicitly imputing all missing entries. The approach is applicable to both point and probabilistic forecasting, while yielding competitive forecast quality within both simulation and real-world case studies. It confirms that by using a powerful universal imputation method like fully conditional specification, the proposed approach is superior to the common approach, especially in the context of probabilistic forecasting.",
+      "primary_category": "stat.AP",
+      "categories": [
+        "stat.AP",
+        "eess.SY"
+      ],
+      "pdf": "https://arxiv.org/pdf/2203.08252v2",
+      "comment": "revision to International Journal of Forecasting"
+    },
+    {
+      "id": "http://arxiv.org/abs/2302.01800v1",
+      "title": "Creating Probabilistic Forecasts from Arbitrary Deterministic Forecasts using Conditional Invertible Neural Networks",
+      "authors": [
+        "Kaleb Phipps",
+        "Benedikt Heidrich",
+        "Marian Turowski",
+        "Moritz Wittig",
+        "Ralf Mikut",
+        "Veit Hagenmeyer"
+      ],
+      "published": "2023-02-03T15:11:39Z",
+      "updated": "2023-02-03T15:11:39Z",
+      "summary": "In various applications, probabilistic forecasts are required to quantify the inherent uncertainty associated with the forecast. However, numerous modern forecasting methods are still designed to create deterministic forecasts. Transforming these deterministic forecasts into probabilistic forecasts is often challenging and based on numerous assumptions that may not hold in real-world situations. Therefore, the present article proposes a novel approach for creating probabilistic forecasts from arbitrary deterministic forecasts. In order to implement this approach, we use a conditional Invertible Neural Network (cINN). More specifically, we apply a cINN to learn the underlying distribution of the data and then combine the uncertainty from this distribution with an arbitrary deterministic forecast to generate accurate probabilistic forecasts. Our approach enables the simple creation of probabilistic forecasts without complicated statistical loss functions or further assumptions. Besides showing the mathematical validity of our approach, we empirically show that our approach noticeably outperforms traditional methods for including uncertainty in deterministic forecasts and generally outperforms state-of-the-art probabilistic forecasting benchmarks.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2302.01800v1",
+      "comment": "Preprint submitted to the International Journal of Forecasting"
+    },
+    {
+      "id": "http://arxiv.org/abs/1904.03825v1",
+      "title": "Application of data compression techniques to time series forecasting",
+      "authors": [
+        "K. S. Chirikhin",
+        "B. Ya. Ryabko"
+      ],
+      "published": "2019-04-08T03:59:18Z",
+      "updated": "2019-04-08T03:59:18Z",
+      "summary": "In this study we show that standard well-known file compression programs (zlib, bzip2, etc.) are able to forecast real-world time series data well. The strength of our approach is its ability to use a set of data compression algorithms and \"automatically\" choose the best one of them during the process of forecasting. Besides, modern data-compressors are able to find many kinds of latent regularities using some methods of artificial intelligence (for example, some data-compressors are based on finding the smallest formal grammar that describes the time series). Thus, our approach makes it possible to apply some particular methods of artificial intelligence for time-series forecasting. As examples of the application of the proposed method, we made forecasts for the monthly T-index and the Kp-index time series using standard compressors. In both cases, we used the Mean Absolute Error (MAE) as an accuracy measure. For the monthly T-index time series, we made 18 forecasts beyond the available data for each month since January 2011 to July 2017. We show that, in comparison with the forecasts made by the Australian Bureau of Meteorology, our method more accurately predicts one value ahead. The Kp-index time series consists of 3-hour values ranging from 0 to 9. For each day from February 4, 2018 to March 28, 2018, we made forecasts for 24 values ahead. We compared our forecasts with the forecasts made by the Space Weather Prediction Center (SWPC). The results showed that the accuracy of our method is similar to the accuracy of the SWPC's method. As in the previous case, we also obtained more accurate one-step forecasts.",
+      "primary_category": "cs.IT",
+      "categories": [
+        "cs.IT",
+        "stat.AP"
+      ],
+      "pdf": "https://arxiv.org/pdf/1904.03825v1",
+      "comment": "Accepted. International Symposium on Forecasting, 2019"
+    },
+    {
+      "id": "http://arxiv.org/abs/2208.04360v2",
+      "title": "SDWPF: A Dataset for Spatial Dynamic Wind Power Forecasting Challenge at KDD Cup 2022",
+      "authors": [
+        "Jingbo Zhou",
+        "Xinjiang Lu",
+        "Yixiong Xiao",
+        "Jiantao Su",
+        "Junfu Lyu",
+        "Yanjun Ma",
+        "Dejing Dou"
+      ],
+      "published": "2022-08-08T18:38:45Z",
+      "updated": "2025-04-30T17:59:50Z",
+      "summary": "The variability of wind power supply can present substantial challenges to incorporating wind power into a grid system. Thus, Wind Power Forecasting (WPF) has been widely recognized as one of the most critical issues in wind power integration and operation. There has been an explosion of studies on wind power forecasting problems in the past decades. Nevertheless, how to well handle the WPF problem is still challenging, since high prediction accuracy is always demanded to ensure grid stability and security of supply. We present a unique Spatial Dynamic Wind Power Forecasting dataset: SDWPF, which includes the spatial distribution of wind turbines, as well as the dynamic context factors. Whereas, most of the existing datasets have only a small number of wind turbines without knowing the locations and context information of wind turbines at a fine-grained time scale. By contrast, SDWPF provides the wind power data of 134 wind turbines from a wind farm over half a year with their relative positions and internal statuses. We use this dataset to launch the Baidu KDD Cup 2022 to examine the limit of current WPF solutions. The dataset is released at https://aistudio.baidu.com/aistudio/competition/detail/152/0/datasets.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "eess.SP"
+      ],
+      "pdf": "https://arxiv.org/pdf/2208.04360v2",
+      "comment": "This is a journal paper published in Scientific Data, titled SDWPF: A Dataset for Spatial Dynamic Wind Power Forecasting over a Large Turbine Array. The released sdwpf_full dataset provides more comprehensive information than the dataset made available for the KDD Cup 2022"
+    },
+    {
+      "id": "http://arxiv.org/abs/1908.11500v3",
+      "title": "FFORMPP: Feature-based forecast model performance prediction",
+      "authors": [
+        "Thiyanga S. Talagala",
+        "Feng Li",
+        "Yanfei Kang"
+      ],
+      "published": "2019-08-30T01:32:34Z",
+      "updated": "2021-07-08T02:37:02Z",
+      "summary": "This paper introduces a novel meta-learning algorithm for time series forecast model performance prediction. We model the forecast error as a function of time series features calculated from the historical time series with an efficient Bayesian multivariate surface regression approach. The minimum predicted forecast error is then used to identify an individual model or a combination of models to produce the final forecasts. It is well-known that the performance of most meta-learning models depends on the representativeness of the reference dataset used for training. In such circumstances, we augment the reference dataset with a feature-based time series simulation approach, namely GRATIS, in generating a rich and representative time series collection. The proposed framework is tested using the M4 competition data and is compared against commonly used forecasting approaches. Our approach provides comparable performances to other model selection/combination approaches but at a lower computational cost and a higher degree of interpretability, which is important for supporting decisions. We also provide useful insights regarding which forecasting models are expected to work better for particular types of time series, the intrinsic mechanisms of the meta-learners and how the forecasting performances are affected by various factors.",
+      "primary_category": "stat.AP",
+      "categories": [
+        "stat.AP"
+      ],
+      "pdf": "https://arxiv.org/pdf/1908.11500v3",
+      "comment": "40 pages. International Journal of Forecasting (2022)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2109.09824v6",
+      "title": "Well Googled is Half Done: Multimodal Forecasting of New Fashion Product Sales with Image-based Google Trends",
+      "authors": [
+        "Geri Skenderi",
+        "Christian Joppi",
+        "Matteo Denitto",
+        "Marco Cristani"
+      ],
+      "published": "2021-09-20T20:15:08Z",
+      "updated": "2024-01-14T18:23:37Z",
+      "summary": "New fashion product sales forecasting is a challenging problem that involves many business dynamics and cannot be solved by classical forecasting approaches. In this paper, we investigate the effectiveness of systematically probing exogenous knowledge in the form of Google Trends time series and combining it with multi-modal information related to a brand-new fashion item, in order to effectively forecast its sales despite the lack of past data. In particular, we propose a neural network-based approach, where an encoder learns a representation of the exogenous time series, while the decoder forecasts the sales based on the Google Trends encoding and the available visual and metadata information. Our model works in a non-autoregressive manner, avoiding the compounding effect of large first-step errors. As a second contribution, we present VISUELLE, a publicly available dataset for the task of new fashion product sales forecasting, containing multimodal information for 5577 real, new products sold between 2016-2019 from Nunalie, an Italian fast-fashion company. The dataset is equipped with images of products, metadata, related sales, and associated Google Trends. We use VISUELLE to compare our approach against state-of-the-art alternatives and several baselines, showing that our neural network-based approach is the most accurate in terms of both percentage and absolute error. It is worth noting that the addition of exogenous knowledge boosts the forecasting accuracy by 1.5% in terms of Weighted Absolute Percentage Error (WAPE), revealing the importance of exploiting informative external information. The code and dataset are both available at https://github.com/HumaticsLAB/GTM-Transformer.",
+      "primary_category": "cs.CV",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2109.09824v6",
+      "comment": "Accepted by the Wiley Journal of Forecasting"
+    },
+    {
+      "id": "http://arxiv.org/abs/2410.11674v2",
+      "title": "LLM-Mixer: Multiscale Mixing in LLMs for Time Series Forecasting",
+      "authors": [
+        "Md Kowsher",
+        "Md. Shohanur Islam Sobuj",
+        "Nusrat Jahan Prottasha",
+        "E. Alejandro Alanis",
+        "Ozlem Ozmen Garibay",
+        "Niloofar Yousefi"
+      ],
+      "published": "2024-10-15T15:08:57Z",
+      "updated": "2025-06-01T07:07:27Z",
+      "summary": "Time series forecasting remains a challenging task, particularly in the context of complex multiscale temporal patterns. This study presents LLM-Mixer, a framework that improves forecasting accuracy through the combination of multiscale time-series decomposition with pre-trained LLMs (Large Language Models). LLM-Mixer captures both short-term fluctuations and long-term trends by decomposing the data into multiple temporal resolutions and processing them with a frozen LLM, guided by a textual prompt specifically designed for time-series data. Extensive experiments conducted on multivariate and univariate datasets demonstrate that LLM-Mixer achieves competitive performance, outperforming recent state-of-the-art models across various forecasting horizons. This work highlights the potential of combining multiscale analysis and LLMs for effective and scalable time-series forecasting.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2410.11674v2",
+      "comment": "Time series forecasting using LLMs"
+    },
+    {
+      "id": "http://arxiv.org/abs/1607.03307v1",
+      "title": "An Introductory Course to Judgment Aggregation",
+      "authors": [
+        "Marija Slavkovik"
+      ],
+      "published": "2016-07-12T10:57:30Z",
+      "updated": "2016-07-12T10:57:30Z",
+      "summary": "Reaching some form of consensus is often necessary for autonomous agents that want to coordinate their actions or otherwise engage in joint activities. One way to reach a consensus is by aggregating individual information, such as decisions, beliefs, preferences and constraints. Judgment aggregation is a social choice method, which generalises voting, that studies the aggregation of individual judgments regarding the truth-value of logically related propositions. As such, judgment aggregation is applicable for consensus reaching problems in multi agent systems. As other social choice theory, judgment aggregation research is abundant with impossibility results. However, the aim of this tutorial is to give an introduction to the methods of judgment aggregation, not the impossibility results. In particular, the tutorial will introduce the basic frameworks that model judgment aggregation problems and give an overview of the judgment aggregation functions so far developed as well as their social theoretic and computational complexity properties. The focus of the tutorial are consensus reaching problems in multi agent systems that can be modelled as judgment aggregation problems. The desirable properties of a judgment aggregation method applied to these problems are not necessarily the same as properties desirable in legal or political contexts, which is considered to be the native domain of judgment aggregation. After this tutorial the participants are expected to be able to read and understand judgment aggregation literature and have a grasp on the state-of-the-art and open questions in judgment aggregation research of interest to multi agent systems.",
+      "primary_category": "cs.MA",
+      "categories": [
+        "cs.MA"
+      ],
+      "pdf": "https://arxiv.org/pdf/1607.03307v1",
+      "comment": "These lecture notes accompany the course \"An Introduction to Judgment Aggregation for Multi Agent Systems\" given at the 18th European Agent Systems Summer School"
+    },
+    {
+      "id": "http://arxiv.org/abs/1112.6390v3",
+      "title": "Early Warning with Calibrated and Sharper Probabilistic Forecasts",
+      "authors": [
+        "Reason Lesego Machete"
+      ],
+      "published": "2011-12-29T19:31:48Z",
+      "updated": "2012-01-13T14:38:23Z",
+      "summary": "Given a nonlinear model, a probabilistic forecast may be obtained by Monte Carlo simulations. At a given forecast horizon, Monte Carlo simulations yield sets of discrete forecasts, which can be converted to density forecasts. The resulting density forecasts will inevitably be downgraded by model mis-specification. In order to enhance the quality of the density forecasts, one can mix them with the unconditional density. This paper examines the value of combining conditional density forecasts with the unconditional density. The findings have positive implications for issuing early warnings in different disciplines including economics and meteorology, but UK inflation forecasts are considered as an example.",
+      "primary_category": "nlin.CD",
+      "categories": [
+        "nlin.CD",
+        "q-fin.RM",
+        "stat.AP"
+      ],
+      "pdf": "https://arxiv.org/pdf/1112.6390v3",
+      "comment": "23 pages, 3 figures. Accepted for publication in Journal of Forecasting"
+    },
+    {
+      "id": "http://arxiv.org/abs/2503.12648v1",
+      "title": "Realized Volatility Forecasting for New Issues and Spin-Offs using Multi-Source Transfer Learning",
+      "authors": [
+        "Andreas Teller",
+        "Uta Pigorsch",
+        "Christian Pigorsch"
+      ],
+      "published": "2025-03-16T20:56:44Z",
+      "updated": "2025-03-16T20:56:44Z",
+      "summary": "Forecasting the volatility of financial assets is essential for various financial applications. This paper addresses the challenging task of forecasting the volatility of financial assets with limited historical data, such as new issues or spin-offs, by proposing a multi-source transfer learning approach. Specifically, we exploit complementary source data of assets with a substantial historical data record by selecting source time series instances that are most similar to the limited target data of the new issue/spin-off. Based on these instances and the target data, we estimate linear and non-linear realized volatility models and compare their forecasting performance to forecasts of models trained exclusively on the target data, and models trained on the entire source and target data. The results show that our transfer learning approach outperforms the alternative models and that the integration of complementary data is also beneficial immediately after the initial trading day of the new issue/spin-off.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "q-fin.CP"
+      ],
+      "pdf": "https://arxiv.org/pdf/2503.12648v1",
+      "comment": "Submitted to the International Journal of Forecasting"
+    },
+    {
+      "id": "http://arxiv.org/abs/2206.03186v1",
+      "title": "Time series aggregation for optimization: One-size-fits-all?",
+      "authors": [
+        "Sonja Wogrin"
+      ],
+      "published": "2022-06-07T11:11:58Z",
+      "updated": "2022-06-07T11:11:58Z",
+      "summary": "One of the fundamental problems of using optimization models that use different time series as data input, is the trade-off between model accuracy and computational tractability. To overcome the computational intractability of these full optimization models, the dimension of input data and model size is commonly reduced through time series aggregation (TSA) methods. However, traditional TSA methods often apply a one-size-fits-all approach based on the common belief that the clusters that best approximate the input data also lead to the aggregated model that best approximates the full model, while the metric that really matters - the resulting output error in optimization results - is not well addressed. In this paper, we plan to challenge this belief and show that output-error based TSA methods with theoretical underpinnings have unprecedented potential of computational efficiency and accuracy.",
+      "primary_category": "math.OC",
+      "categories": [
+        "math.OC"
+      ],
+      "pdf": "https://arxiv.org/pdf/2206.03186v1",
+      "comment": "time series aggregation, clustering, optimization, modeling"
+    },
+    {
+      "id": "http://arxiv.org/abs/2606.18686v1",
+      "title": "ForecastBench-Sim: A Simulated-World Forecasting Benchmark",
+      "authors": [
+        "Jaeho Lee",
+        "Nick Merrill",
+        "Ezra Karger"
+      ],
+      "published": "2026-06-17T04:52:41Z",
+      "updated": "2026-06-17T04:52:41Z",
+      "summary": "Forecasting benchmarks for general-purpose AI systems usually inherit the constraints of the real world: outcomes resolve slowly, tail events are rare, and counterfactual questions are difficult to score. We introduce ForecastBench-Sim, a simulated-world forecasting benchmark built on game rollouts from Freeciv, a turn-based strategy game modelled on the Civilization series. Forecasters receive a fixed world report (a structured snapshot of the current game state) and answer questions about hidden future states; the benchmark then continues the simulation and scores forecasts. Because the world is simulated, the same setup can generate continuous or binary forecasting questions at arbitrary time horizons, paired intervention worlds for conditional or causal questions, and resolved examples of rare or disruptive outcomes. We describe the benchmark pipeline, question families, scoring protocol, and release artifacts, and report validation slices from model evaluations and an anonymized human pilot. ForecastBench-Sim is intended to complement real-world forecasting benchmarks by providing controlled, immediately resolvable tasks for studying probabilistic reasoning under dynamic world states.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2606.18686v1",
+      "comment": "15 pages, 5 main figures, 6 appendix figures. Spotlight presentation at Forecasting as a New Frontier of Intelligence / Workshop on AI Forecasting, ICML 2026"
+    },
+    {
+      "id": "http://arxiv.org/abs/1801.01093v3",
+      "title": "Comparing the Forecasting Performances of Linear Models for Electricity Prices with High RES Penetration",
+      "authors": [
+        "Angelica Gianfreda",
+        "Francesco Ravazzolo",
+        "Luca Rossini"
+      ],
+      "published": "2018-01-03T17:48:08Z",
+      "updated": "2019-11-12T08:41:59Z",
+      "summary": "This paper compares alternative univariate versus multivariate models, frequentist versus Bayesian autoregressive and vector autoregressive specifications, for hourly day-ahead electricity prices, both with and without renewable energy sources. The accuracy of point and density forecasts are inspected in four main European markets (Germany, Denmark, Italy and Spain) characterized by different levels of renewable energy power generation. Our results show that the Bayesian VAR specifications with exogenous variables dominate other multivariate and univariate specifications, in terms of both point and density forecasting.",
+      "primary_category": "econ.EM",
+      "categories": [
+        "econ.EM",
+        "econ.GN"
+      ],
+      "pdf": "https://arxiv.org/pdf/1801.01093v3",
+      "comment": "Forthcoming in \"International Journal of Forecasting\""
+    },
+    {
+      "id": "http://arxiv.org/abs/2103.08250v4",
+      "title": "Hierarchical forecasting with a top-down alignment of independent level forecasts",
+      "authors": [
+        "Matthias Anderer",
+        "Feng Li"
+      ],
+      "published": "2021-03-15T10:00:23Z",
+      "updated": "2021-12-31T09:05:13Z",
+      "summary": "Hierarchical forecasting with intermittent time series is a challenge in both research and empirical studies. Extensive research focuses on improving the accuracy of each hierarchy, especially the intermittent time series at bottom levels. Then hierarchical reconciliation could be used to improve the overall performance further. In this paper, we present a \\emph{hierarchical-forecasting-with-alignment} approach that treats the bottom level forecasts as mutable to ensure higher forecasting accuracy on the upper levels of the hierarchy. We employ a pure deep learning forecasting approach N-BEATS for continuous time series at the top levels and a widely used tree-based algorithm LightGBM for the intermittent time series at the bottom level. The \\emph{hierarchical-forecasting-with-alignment} approach is a simple yet effective variant of the bottom-up method, accounting for biases that are difficult to observe at the bottom level. It allows suboptimal forecasts at the lower level to retain a higher overall performance. The approach in this empirical study was developed by the first author during the M5 Forecasting Accuracy competition, ranking second place. The method is also business orientated and could benefit for business strategic planning.",
+      "primary_category": "stat.ML",
+      "categories": [
+        "stat.ML",
+        "cs.LG",
+        "stat.AP"
+      ],
+      "pdf": "https://arxiv.org/pdf/2103.08250v4",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2103.16310v1",
+      "title": "To aggregate or not to aggregate: Forecasting of finite autocorrelated demand",
+      "authors": [
+        "Bahman Rostami-Tabar",
+        "Mohamed Zied Babai",
+        "Aris Syntetos"
+      ],
+      "published": "2021-03-30T13:03:00Z",
+      "updated": "2021-03-30T13:03:00Z",
+      "summary": "Temporal aggregation is an intuitively appealing approach to deal with demand uncertainty. There are two types of temporal aggregation: non-overlapping and overlapping. Most of the supply chain forecasting literature has focused so far on the former and there is no research that analyses the latter for auto-correlated demands. In addition, most of the analytical research to-date assumes infinite demand series' lengths whereas, in practice, forecasting is based on finite demand histories. The length of the demand history is an important determinant of the comparative performance of the two approaches but has not been given sufficient attention in the literature. In this paper we examine the effectiveness of temporal aggregation for forecasting finite auto-correlated demand. We do so by means of an analytical study of the forecast accuracy of aggregation and non-aggregation approaches based on mean squared error. We complement this with a numerical analysis to explore the impact of demand parameters and the length of the series on (comparative) performance. We also conduct an empirical evaluation to validate the analytical results using monthly time series of the M4-competition dataset. We find the degree of auto-correlation, the forecast horizon and the length of the series to be important determinants of forecast accuracy. We discuss the merits of each approach and highlight their implications for real world practices.",
+      "primary_category": "stat.AP",
+      "categories": [
+        "stat.AP"
+      ],
+      "pdf": "https://arxiv.org/pdf/2103.16310v1",
+      "comment": "38 pages, 8 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/cs/0611031v2",
+      "title": "Efficient Threshold Aggregation of Moving Objects",
+      "authors": [
+        "Scot Anderson",
+        "Peter Revesz"
+      ],
+      "published": "2006-11-07T18:23:34Z",
+      "updated": "2007-05-01T19:19:44Z",
+      "summary": "Calculating aggregation operators of moving point objects, using time as a continuous variable, presents unique problems when querying for congestion in a moving and changing (or dynamic) query space. We present a set of congestion query operators, based on a threshold value, that estimate the following 5 aggregation operations in d-dimensions. 1) We call the count of point objects that intersect the dynamic query space during the query time interval, the CountRange. 2) We call the Maximum (or Minimum) congestion in the dynamic query space at any time during the query time interval, the MaxCount (or MinCount). 3) We call the sum of time that the dynamic query space is congested, the ThresholdSum. 4) We call the number of times that the dynamic query space is congested, the ThresholdCount. And 5) we call the average length of time of all the time intervals when the dynamic query space is congested, the ThresholdAverage. These operators rely on a novel approach to transforming the problem of selection based on position to a problem of selection based on a threshold. These operators can be used to predict concentrations of migrating birds that may carry disease such as Bird Flu and hence the information may be used to predict high risk areas. On a smaller scale, those operators are also applicable to maintaining safety in airplane operations. We present the theory of our estimation operators and provide algorithms for exact operators. The implementations of those operators, and experiments, which include data from more than 7500 queries, indicate that our estimation operators produce fast, efficient results with error under 5%.",
+      "primary_category": "cs.DB",
+      "categories": [
+        "cs.DB"
+      ],
+      "pdf": "https://arxiv.org/pdf/cs/0611031v2",
+      "comment": "Technical report on spatiotemporal aggregation prior to journal submission"
+    },
+    {
+      "id": "http://arxiv.org/abs/2302.12168v2",
+      "title": "A comparative assessment of deep learning models for day-ahead load forecasting: Investigating key accuracy drivers",
+      "authors": [
+        "Sotiris Pelekis",
+        "Ioannis-Konstantinos Seisopoulos",
+        "Evangelos Spiliotis",
+        "Theodosios Pountridis",
+        "Evangelos Karakolis",
+        "Spiros Mouzakitis",
+        "Dimitris Askounis"
+      ],
+      "published": "2023-02-23T17:11:04Z",
+      "updated": "2023-09-25T13:57:27Z",
+      "summary": "Short-term load forecasting (STLF) is vital for the effective and economic operation of power grids and energy markets. However, the non-linearity and non-stationarity of electricity demand as well as its dependency on various external factors renders STLF a challenging task. To that end, several deep learning models have been proposed in the literature for STLF, reporting promising results. In order to evaluate the accuracy of said models in day-ahead forecasting settings, in this paper we focus on the national net aggregated STLF of Portugal and conduct a comparative study considering a set of indicative, well-established deep autoregressive models, namely multi-layer perceptrons (MLP), long short-term memory networks (LSTM), neural basis expansion coefficient analysis (N-BEATS), temporal convolutional networks (TCN), and temporal fusion transformers (TFT). Moreover, we identify factors that significantly affect the demand and investigate their impact on the accuracy of each model. Our results suggest that N-BEATS consistently outperforms the rest of the examined models. MLP follows, providing further evidence towards the use of feed-forward networks over relatively more sophisticated architectures. Finally, certain calendar and weather features like the hour of the day and the temperature are identified as key accuracy drivers, providing insights regarding the forecasting approach that should be used per case.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2302.12168v2",
+      "comment": "Keywords: Short-Term Load Forecasting, Deep Learning, Ensemble, N-BEATS, Temporal Convolution, Forecasting Accuracy"
+    },
+    {
+      "id": "http://arxiv.org/abs/2303.00515v8",
+      "title": "Interpretable Water Level Forecaster with Spatiotemporal Causal Attention Mechanisms",
+      "authors": [
+        "Sungchul Hong",
+        "Yunjin Choi",
+        "Jong-June Jeon"
+      ],
+      "published": "2023-02-28T04:37:26Z",
+      "updated": "2025-04-15T01:32:05Z",
+      "summary": "Accurate forecasting of river water levels is vital for effectively managing traffic flow and mitigating the risks associated with natural disasters. This task presents challenges due to the intricate factors influencing the flow of a river. Recent advances in machine learning have introduced numerous effective forecasting methods. However, these methods lack interpretability due to their complex structure, resulting in limited reliability. Addressing this issue, this study proposes a deep learning model that quantifies interpretability, with an emphasis on water level forecasting. This model focuses on generating quantitative interpretability measurements, which align with the common knowledge embedded in the input data. This is facilitated by the utilization of a transformer architecture that is purposefully designed with masking, incorporating a multi-layer network that captures spatiotemporal causation. We perform a comparative analysis on the Han River dataset obtained from Seoul, South Korea, from 2016 to 2021. The results illustrate that our approach offers enhanced interpretability consistent with common knowledge, outperforming competing methods and also enhances robustness against distribution shift.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "stat.ME"
+      ],
+      "pdf": "https://arxiv.org/pdf/2303.00515v8",
+      "comment": "Accepted by International Journal of Forecasting (2024)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2410.05431v2",
+      "title": "Continuous Ensemble Weather Forecasting with Diffusion models",
+      "authors": [
+        "Martin Andrae",
+        "Tomas Landelius",
+        "Joel Oskarsson",
+        "Fredrik Lindsten"
+      ],
+      "published": "2024-10-07T18:51:23Z",
+      "updated": "2025-04-12T17:30:20Z",
+      "summary": "Weather forecasting has seen a shift in methods from numerical simulations to data-driven systems. While initial research in the area focused on deterministic forecasting, recent works have used diffusion models to produce skillful ensemble forecasts. These models are trained on a single forecasting step and rolled out autoregressively. However, they are computationally expensive and accumulate errors for high temporal resolution due to the many rollout steps. We address these limitations with Continuous Ensemble Forecasting, a novel and flexible method for sampling ensemble forecasts in diffusion models. The method can generate temporally consistent ensemble trajectories completely in parallel, with no autoregressive steps. Continuous Ensemble Forecasting can also be combined with autoregressive rollouts to yield forecasts at an arbitrary fine temporal resolution without sacrificing accuracy. We demonstrate that the method achieves competitive results for global weather forecasting with good probabilistic properties.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "physics.ao-ph"
+      ],
+      "pdf": "https://arxiv.org/pdf/2410.05431v2",
+      "comment": "25 pages, 17 figures. Code is available at https://github.com/martinandrae/Continuous-Ensemble-Forecasting"
+    },
+    {
+      "id": "http://arxiv.org/abs/2401.06249v4",
+      "title": "SpotV2Net: Multivariate Intraday Spot Volatility Forecasting via Vol-of-Vol-Informed Graph Attention Networks",
+      "authors": [
+        "Alessio Brini",
+        "Giacomo Toscano"
+      ],
+      "published": "2024-01-11T20:27:20Z",
+      "updated": "2025-01-13T16:58:54Z",
+      "summary": "This paper introduces SpotV2Net, a multivariate intraday spot volatility forecasting model based on a Graph Attention Network architecture. SpotV2Net represents assets as nodes within a graph and includes non-parametric high-frequency Fourier estimates of the spot volatility and co-volatility as node features. Further, it incorporates Fourier estimates of the spot volatility of volatility and co-volatility of volatility as features for node edges, to capture spillover effects. We test the forecasting accuracy of SpotV2Net in an extensive empirical exercise, conducted with the components of the Dow Jones Industrial Average index. The results we obtain suggest that SpotV2Net yields statistically significant gains in forecasting accuracy, for both single-step and multi-step forecasts, compared to a panel heterogenous auto-regressive model and alternative machine-learning models. To interpret the forecasts produced by SpotV2Net, we employ GNNExplainer \\citep{ying2019gnnexplainer}, a model-agnostic interpretability tool, and thereby uncover subgraphs that are critical to a node's predictions.",
+      "primary_category": "q-fin.ST",
+      "categories": [
+        "q-fin.ST",
+        "q-fin.CP"
+      ],
+      "pdf": "https://arxiv.org/pdf/2401.06249v4",
+      "comment": "33 pages, 5 figures. Accepted on the International Journal of Forecasting"
+    },
+    {
+      "id": "http://arxiv.org/abs/2506.12809v1",
+      "title": "A Review of the Long Horizon Forecasting Problem in Time Series Analysis",
+      "authors": [
+        "Hans Krupakar",
+        "Kandappan V A"
+      ],
+      "published": "2025-06-15T10:49:50Z",
+      "updated": "2025-06-15T10:49:50Z",
+      "summary": "The long horizon forecasting (LHF) problem has come up in the time series literature for over the last 35 years or so. This review covers aspects of LHF in this period and how deep learning has incorporated variants of trend, seasonality, fourier and wavelet transforms, misspecification bias reduction and bandpass filters while contributing using convolutions, residual connections, sparsity reduction, strided convolutions, attention masks, SSMs, normalization methods, low-rank approximations and gating mechanisms. We highlight time series decomposition techniques, input data preprocessing and dataset windowing schemes that improve performance. Multi-layer perceptron models, recurrent neural network hybrids, self-attention models that improve and/or address the performances of the LHF problem are described, with an emphasis on the feature space construction. Ablation studies are conducted over the ETTm2 dataset in the multivariate and univariate high useful load (HUFL) forecasting contexts, evaluated over the last 4 months of the dataset. The heatmaps of MSE averages per time step over test set series in the horizon show that there is a steady increase in the error proportionate to its length except with xLSTM and Triformer models and motivate LHF as an error propagation problem. The trained models are available here: https://bit.ly/LHFModelZoo",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.ET",
+        "cs.PF",
+        "stat.ML"
+      ],
+      "pdf": "https://arxiv.org/pdf/2506.12809v1",
+      "comment": "Submitted to International Journal of Forecasting"
+    }
+  ]
+}

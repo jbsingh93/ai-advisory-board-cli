@@ -26,8 +26,8 @@ import {
   updateOrchestratorState,
 } from './orchestrator.js';
 import { summarizeDiscussion } from './summarize.js';
-import { resolveWorkspace, paths } from '../../storage/paths.js';
-import { ingestDiscussionRaw } from '../knowledge/ingest.js';
+import { runFramePass } from './frame.js';
+import { finalizeConclusion } from './finalize.js';
 import { maybeEnqueueUserInput } from '../knowledge/ingest-queue.js';
 import { memberAgentSlug, memberAgentPath, emitMemberAgentFile } from '../../agents/emit-member-agent.js';
 import { ensureParticipants } from './participants.js';
@@ -68,7 +68,12 @@ export type StartProgressEvent =
       decision: import('../../storage/types.js').OrchestratorDecision;
       roundNumber: number;
     }
-  | { stage: 'finalizing'; round: number };
+  | { stage: 'finalizing'; round: number }
+  // Phase 9 Gap 1 — Board Verdict synthesis on conclude (forwarded from finalize).
+  | { stage: 'verdict_started' }
+  | { stage: 'verdict_done'; verdict: import('../../storage/types.js').BoardVerdict }
+  | { stage: 'verdict_failed'; error: string }
+  | { stage: 'decision_created'; decision: import('../../storage/types.js').Decision };
 
 export interface StartDiscussionOptions {
   question: string;
@@ -143,6 +148,23 @@ export async function startDiscussion(opts: StartDiscussionOptions): Promise<Sta
   opts.onProgress?.({ stage: 'context' });
   const businessContext = await loadBusinessContextSafe(opts.storage);
 
+  // Phase 9 Gap 1 — frame the decision before round 1 so members optimize for
+  // the real decision (not the surface wording), and so the door-type drives the
+  // stakes-gated thinking dial. Gated; default ON. runFramePass never throws —
+  // it degrades to a deterministic frame.
+  if (
+    opts.settings.decisionIntelligence?.enabled !== false &&
+    opts.settings.decisionIntelligence?.framePass !== false
+  ) {
+    discussion.frame = await runFramePass({
+      question: opts.question,
+      settings: opts.settings,
+      storage: opts.storage,
+      discussionId,
+      signal: opts.signal,
+    });
+  }
+
   // Round 1
   const round1: ConversationRound = {
     roundNumber: 1,
@@ -167,6 +189,11 @@ export async function startDiscussion(opts: StartDiscussionOptions): Promise<Sta
         member,
         roundNumber: 1,
         previousResponsesInRound: round1.responses,
+        // Phase 9 Gap 2 — round 1 members answer blind to peers (anti-anchoring).
+        // Default ON; disabled only when independentRound1 is explicitly false.
+        hidePeersInRound: opts.settings.decisionIntelligence?.independentRound1 !== false,
+        // Phase 9 Gap 1 — anchor members to the framed decision + criteria.
+        frame: discussion.frame,
         conversationHistory: [],
         businessContext,
         settings: opts.settings,
@@ -251,8 +278,17 @@ export async function startDiscussion(opts: StartDiscussionOptions): Promise<Sta
     eventId: initialUserResponse.id,
   });
 
-  // Phase 1.5: auto-ingest into the Knowledge Wiki on conclude.
-  await maybeAutoIngestOnConclude(discussion, activeMembers, opts.settings, opts.storage);
+  // Phase 9 — finalize on conclude (ensure summary → Board Verdict → auto-ingest).
+  // A no-op until the discussion is actually concluded.
+  await finalizeConclusion({
+    discussion,
+    members: activeMembers,
+    settings: opts.settings,
+    storage: opts.storage,
+    projectRoot: opts.projectRoot,
+    signal: opts.signal,
+    onProgress: (e) => opts.onProgress?.(e),
+  });
 
   return {
     discussion,
@@ -273,47 +309,6 @@ async function loadBusinessContextSafe(storage: StorageService): Promise<Busines
   } catch (error) {
     logger.debug('[conversation-flow] business context load failed (non-blocking):', error);
     return [];
-  }
-}
-
-/**
- * Auto-ingest a concluded discussion into the Knowledge Wiki. Wrapped in
- * try/catch — a failed ingest never blocks discussion completion. Logs to
- * `wiki/log.md` with `[ingest-failed]` prefix on errors.
- * Reference: `docs/development/KNOWLEDGE_WIKI.md` §16.
- */
-async function maybeAutoIngestOnConclude(
-  discussion: Discussion,
-  members: AdvisoryBoardMember[],
-  settings: AppSettings,
-  storage: StorageService,
-): Promise<void> {
-  if (!discussion.completedAt) return;
-  if (settings.knowledgeWiki?.enabled === false) return;
-  if (settings.knowledgeWiki?.autoIngestDiscussions === false) return;
-  try {
-    const root = storage.getWorkspaceRoot();
-    const p = paths(root);
-    if (!existsSync(p.wiki) || !existsSync(p.wikiKnowledge)) return; // no wiki = no auto-ingest
-
-    // 1. Generate a summary first if autoSummarization is on and missing.
-    if (settings.autoSummarization && !discussion.summary && discussion.rounds.length > 0) {
-      try {
-        discussion.summary = await summarizeDiscussion({ discussion, members, settings });
-        await storage.saveDiscussion(discussion);
-      } catch (error) {
-        logger.warn('[auto-ingest] summarize failed (non-blocking):', error);
-      }
-    }
-
-    // 2. Resolve workspace for the ingest pipeline.
-    const workspace = resolveWorkspace({ override: storage.getWorkspaceId() });
-    // Override root in case the env doesn't match (storage knows the truth).
-    workspace.root = root;
-
-    await ingestDiscussionRaw({ discussion, workspace, settings, storage });
-  } catch (error) {
-    logger.warn('[auto-ingest] discussion ingest failed (non-blocking):', error);
   }
 }
 
@@ -432,6 +427,18 @@ export async function continueDiscussion(
         const last = discussion.rounds[discussion.rounds.length - 1];
         if (last) last.orchestratorDecision = gate;
         await opts.storage.saveDiscussion(discussion);
+        // Phase 9 — finalize here too. Historically this gate-conclude path
+        // skipped auto-ingest entirely (DECISION_INTELLIGENCE.md §3.5); routing
+        // it through finalizeConclusion fixes that gap and wires the Verdict.
+        await finalizeConclusion({
+          discussion,
+          members: activeMembers,
+          settings: opts.settings,
+          storage: opts.storage,
+          projectRoot: opts.projectRoot,
+          signal: opts.signal,
+          onProgress: (e) => opts.onProgress?.(e),
+        });
         return {
           discussion,
           totalCostUsd: 0,
@@ -569,9 +576,17 @@ export async function continueDiscussion(
   opts.onProgress?.({ stage: 'finalizing', round: nextRoundNumber });
   await opts.storage.saveDiscussion(discussion);
 
-  // Phase 1.5: auto-ingest into the Knowledge Wiki on conclude.
+  // Phase 9 — finalize on conclude (ensure summary → Board Verdict → auto-ingest).
   if (concluded) {
-    await maybeAutoIngestOnConclude(discussion, activeMembers, opts.settings, opts.storage);
+    await finalizeConclusion({
+      discussion,
+      members: activeMembers,
+      settings: opts.settings,
+      storage: opts.storage,
+      projectRoot: opts.projectRoot,
+      signal: opts.signal,
+      onProgress: (e) => opts.onProgress?.(e),
+    });
   }
 
   return {
@@ -1053,9 +1068,17 @@ export async function addFollowUpQuestion(
     eventId: userResponse.id,
   });
 
-  // Phase 1.5: auto-ingest into the Knowledge Wiki on conclude.
+  // Phase 9 — finalize on conclude (ensure summary → Board Verdict → auto-ingest).
   if (concluded) {
-    await maybeAutoIngestOnConclude(discussion, activeMembers, opts.settings, opts.storage);
+    await finalizeConclusion({
+      discussion,
+      members: activeMembers,
+      settings: opts.settings,
+      storage: opts.storage,
+      projectRoot: opts.projectRoot,
+      signal: opts.signal,
+      onProgress: (e) => opts.onProgress?.(e),
+    });
   }
 
   return {

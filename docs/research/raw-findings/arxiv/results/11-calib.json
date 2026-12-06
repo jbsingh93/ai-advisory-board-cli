@@ -1,0 +1,974 @@
+{
+  "query": "abs:\"verbalized confidence\" OR abs:\"confidence calibration\" large language model",
+  "count": 45,
+  "results": [
+    {
+      "id": "http://arxiv.org/abs/2402.11651v2",
+      "title": "Learning From Failure: Integrating Negative Examples when Fine-tuning Large Language Models as Agents",
+      "authors": [
+        "Renxi Wang",
+        "Haonan Li",
+        "Xudong Han",
+        "Yixuan Zhang",
+        "Timothy Baldwin"
+      ],
+      "published": "2024-02-18T17:10:07Z",
+      "updated": "2024-04-16T11:41:13Z",
+      "summary": "Large language models (LLMs) have achieved success in acting as agents, which interact with environments through tools such as search engines. However, LLMs are optimized for language generation instead of tool use during training or alignment, limiting their effectiveness as agents. To resolve this problem, previous work has first collected interaction trajectories between LLMs and environments, using only trajectories that successfully finished the task to fine-tune smaller models, making fine-tuning data scarce and acquiring it both difficult and costly. Discarding failed trajectories also leads to significant wastage of data and resources and limits the possible optimization paths during fine-tuning. In this paper, we argue that unsuccessful trajectories offer valuable insights, and LLMs can learn from these trajectories through appropriate quality control and fine-tuning strategies. By simply adding a prefix or suffix that tells the model whether to generate a successful trajectory during training, we improve model performance by a large margin on mathematical reasoning, multi-hop question answering, and strategic question answering tasks. We further analyze the inference results and find that our method provides a better trade-off between valuable information and errors in unsuccessful trajectories. To our knowledge, we are the first to demonstrate the value of negative trajectories and their application in agent-tunning scenarios. Our findings offer guidance for developing better agent-tuning methods and low-resource data usage techniques.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2402.11651v2",
+      "comment": "Agent, LLM, Large Language Model"
+    },
+    {
+      "id": "http://arxiv.org/abs/2312.10793v3",
+      "title": "Demystifying Instruction Mixing for Fine-tuning Large Language Models",
+      "authors": [
+        "Renxi Wang",
+        "Haonan Li",
+        "Minghao Wu",
+        "Yuxia Wang",
+        "Xudong Han",
+        "Chiyu Zhang",
+        "Timothy Baldwin"
+      ],
+      "published": "2023-12-17T18:44:26Z",
+      "updated": "2024-02-18T17:13:36Z",
+      "summary": "Instruction tuning significantly enhances the performance of large language models (LLMs) across various tasks. However, the procedure to optimizing the mixing of instruction datasets for LLM fine-tuning is still poorly understood. This study categorizes instructions into three primary types: NLP downstream tasks, coding, and general chat. We explore the effects of instruction tuning on different combinations of datasets on LLM performance, and find that certain instruction types are more advantageous for specific applications but can negatively impact other areas. This work provides insights into instruction mixtures, laying the foundations for future research.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2312.10793v3",
+      "comment": "Instruction Tuning, Large Language Model, Alignment"
+    },
+    {
+      "id": "http://arxiv.org/abs/2304.12244v3",
+      "title": "WizardLM: Empowering large pre-trained language models to follow complex instructions",
+      "authors": [
+        "Can Xu",
+        "Qingfeng Sun",
+        "Kai Zheng",
+        "Xiubo Geng",
+        "Pu Zhao",
+        "Jiazhan Feng",
+        "Chongyang Tao",
+        "Qingwei Lin",
+        "Daxin Jiang"
+      ],
+      "published": "2023-04-24T16:31:06Z",
+      "updated": "2025-05-27T06:49:09Z",
+      "summary": "Training large language models (LLMs) with open-domain instruction following data brings colossal success. However, manually creating such instruction data is very time-consuming and labor-intensive. Moreover, humans may struggle to produce high-complexity instructions. In this paper, we show an avenue for creating large amounts of instruction data with varying levels of complexity using LLM instead of humans. Starting with an initial set of instructions, we use our proposed Evol-Instruct to rewrite them step by step into more complex instructions. Then, we mix all generated instruction data to fine-tune LLaMA. We call the resulting model WizardLM. Human evaluations on a complexity-balanced test bed and Vicuna's testset show that instructions from Evol-Instruct are superior to human-created ones. By analyzing the human evaluation results of the high complexity part, we demonstrate that outputs from our WizardLM are preferred to outputs from OpenAI ChatGPT. In GPT-4 automatic evaluation, WizardLM achieves more than 90\\% capacity of ChatGPT on 17 out of 29 skills. Even though WizardLM still lags behind ChatGPT in some aspects, our findings suggest that fine-tuning with AI-evolved instructions is a promising direction for enhancing LLMs. Our code and data are public at https://github.com/nlpxucan/WizardLM",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2304.12244v3",
+      "comment": "large language model, instruction fine-tune"
+    },
+    {
+      "id": "http://arxiv.org/abs/2310.00034v2",
+      "title": "PB-LLM: Partially Binarized Large Language Models",
+      "authors": [
+        "Yuzhang Shang",
+        "Zhihang Yuan",
+        "Qiang Wu",
+        "Zhen Dong"
+      ],
+      "published": "2023-09-29T14:35:27Z",
+      "updated": "2023-11-07T20:41:22Z",
+      "summary": "This paper explores network binarization, a radical form of quantization, compressing model weights to a single bit, specifically for Large Language Models (LLMs) compression. Due to previous binarization methods collapsing LLMs, we propose a novel approach, Partially-Binarized LLM (PB-LLM), which can achieve extreme low-bit quantization while maintaining the linguistic reasoning capacity of quantized LLMs. Specifically, our exploration first uncovers the ineffectiveness of naive applications of existing binarization algorithms and highlights the imperative role of salient weights in achieving low-bit quantization. Thus, PB-LLM filters a small ratio of salient weights during binarization, allocating them to higher-bit storage, i.e., partially-binarization. PB-LLM is extended to recover the capacities of quantized LMMs, by analyzing from the perspective of post-training quantization (PTQ) and quantization-aware training (QAT). Under PTQ, combining the concepts from GPTQ, we reconstruct the binarized weight matrix guided by the Hessian matrix and successfully recover the reasoning capacity of PB-LLM in low-bit. Under QAT, we freeze the salient weights during training, explore the derivation of optimal scaling factors crucial for minimizing the quantization error, and propose a scaling mechanism based on this derived scaling strategy for residual binarized weights. Those explorations and the developed methodologies significantly contribute to rejuvenating the performance of low-bit quantized LLMs and present substantial advancements in the field of network binarization for LLMs.The code is available at https://github.com/hahnyuan/BinaryLLM.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2310.00034v2",
+      "comment": "Frist work using network binarization for large language model compression"
+    },
+    {
+      "id": "http://arxiv.org/abs/2503.21676v2",
+      "title": "How do language models learn facts? Dynamics, curricula and hallucinations",
+      "authors": [
+        "Nicolas Zucchet",
+        "J\u00f6rg Bornschein",
+        "Stephanie Chan",
+        "Andrew Lampinen",
+        "Razvan Pascanu",
+        "Soham De"
+      ],
+      "published": "2025-03-27T16:43:45Z",
+      "updated": "2025-07-24T14:04:20Z",
+      "summary": "Large language models accumulate vast knowledge during pre-training, yet the dynamics governing this acquisition remain poorly understood. This work investigates the learning dynamics of language models on a synthetic factual recall task, uncovering three key findings: First, language models learn in three phases, exhibiting a performance plateau before acquiring precise factual knowledge. Mechanistically, this plateau coincides with the formation of attention-based circuits that support recall. Second, the training data distribution significantly impacts learning dynamics, as imbalanced distributions lead to shorter plateaus. Finally, hallucinations emerge simultaneously with knowledge, and integrating new knowledge into the model through fine-tuning is challenging, as it quickly corrupts its existing parametric memories. Our results emphasize the importance of data distribution in knowledge acquisition and suggest novel data scheduling strategies to accelerate neural network training.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2503.21676v2",
+      "comment": "Accepted at the 2nd Conference on Language Modeling (2025)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2308.16149v2",
+      "title": "Jais and Jais-chat: Arabic-Centric Foundation and Instruction-Tuned Open Generative Large Language Models",
+      "authors": [
+        "Neha Sengupta",
+        "Sunil Kumar Sahu",
+        "Bokang Jia",
+        "Satheesh Katipomu",
+        "Haonan Li",
+        "Fajri Koto",
+        "William Marshall",
+        "Gurpreet Gosal",
+        "Cynthia Liu",
+        "Zhiming Chen",
+        "Osama Mohammed Afzal",
+        "Samta Kamboj",
+        "Onkar Pandit",
+        "Rahul Pal",
+        "Lalit Pradhan",
+        "Zain Muhammad Mujahid",
+        "Massa Baali",
+        "Xudong Han",
+        "Sondos Mahmoud Bsharat",
+        "Alham Fikri Aji",
+        "Zhiqiang Shen",
+        "Zhengzhong Liu",
+        "Natalia Vassilieva",
+        "Joel Hestness",
+        "Andy Hock",
+        "Andrew Feldman",
+        "Jonathan Lee",
+        "Andrew Jackson",
+        "Hector Xuguang Ren",
+        "Preslav Nakov",
+        "Timothy Baldwin",
+        "Eric Xing"
+      ],
+      "published": "2023-08-30T17:07:17Z",
+      "updated": "2023-09-29T11:51:51Z",
+      "summary": "We introduce Jais and Jais-chat, new state-of-the-art Arabic-centric foundation and instruction-tuned open generative large language models (LLMs). The models are based on the GPT-3 decoder-only architecture and are pretrained on a mixture of Arabic and English texts, including source code in various programming languages. With 13 billion parameters, they demonstrate better knowledge and reasoning capabilities in Arabic than any existing open Arabic and multilingual models by a sizable margin, based on extensive evaluation. Moreover, the models are competitive in English compared to English-centric open models of similar size, despite being trained on much less English data. We provide a detailed description of the training, the tuning, the safety alignment, and the evaluation of the models. We release two open versions of the model -- the foundation Jais model, and an instruction-tuned Jais-chat variant -- with the aim of promoting research on Arabic LLMs. Available at https://huggingface.co/inception-mbzuai/jais-13b-chat",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2308.16149v2",
+      "comment": "Arabic-centric, foundation model, large-language model, LLM, generative model, instruction-tuned, Jais, Jais-chat"
+    },
+    {
+      "id": "http://arxiv.org/abs/2405.19266v4",
+      "title": "PediatricsGPT: Large Language Models as Chinese Medical Assistants for Pediatric Applications",
+      "authors": [
+        "Dingkang Yang",
+        "Jinjie Wei",
+        "Dongling Xiao",
+        "Shunli Wang",
+        "Tong Wu",
+        "Gang Li",
+        "Mingcheng Li",
+        "Shuaibing Wang",
+        "Jiawei Chen",
+        "Yue Jiang",
+        "Qingyao Xu",
+        "Ke Li",
+        "Peng Zhai",
+        "Lihua Zhang"
+      ],
+      "published": "2024-05-29T16:59:38Z",
+      "updated": "2024-11-11T14:36:35Z",
+      "summary": "Developing intelligent pediatric consultation systems offers promising prospects for improving diagnostic efficiency, especially in China, where healthcare resources are scarce. Despite recent advances in Large Language Models (LLMs) for Chinese medicine, their performance is sub-optimal in pediatric applications due to inadequate instruction data and vulnerable training procedures. To address the above issues, this paper builds PedCorpus, a high-quality dataset of over 300,000 multi-task instructions from pediatric textbooks, guidelines, and knowledge graph resources to fulfil diverse diagnostic demands. Upon well-designed PedCorpus, we propose PediatricsGPT, the first Chinese pediatric LLM assistant built on a systematic and robust training pipeline. In the continuous pre-training phase, we introduce a hybrid instruction pre-training mechanism to mitigate the internal-injected knowledge inconsistency of LLMs for medical domain adaptation. Immediately, the full-parameter Supervised Fine-Tuning (SFT) is utilized to incorporate the general medical knowledge schema into the models. After that, we devise a direct following preference optimization to enhance the generation of pediatrician-like humanistic responses. In the parameter-efficient secondary SFT phase, a mixture of universal-specific experts strategy is presented to resolve the competency conflict between medical generalist and pediatric expertise mastery. Extensive results based on the metrics, GPT-4, and doctor evaluations on distinct doctor downstream tasks show that PediatricsGPT consistently outperforms previous Chinese medical LLMs. Our model and dataset will be open-source for community development.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2405.19266v4",
+      "comment": "Accepted by NeurIPS 2024. A Technical Report on a Chinese Medical Large Language Model"
+    },
+    {
+      "id": "http://arxiv.org/abs/2405.11357v3",
+      "title": "Large Language Models Lack Understanding of Character Composition of Words",
+      "authors": [
+        "Andrew Shin",
+        "Kunitake Kaneko"
+      ],
+      "published": "2024-05-18T18:08:58Z",
+      "updated": "2024-07-23T14:39:06Z",
+      "summary": "Large language models (LLMs) have demonstrated remarkable performances on a wide range of natural language tasks. Yet, LLMs' successes have been largely restricted to tasks concerning words, sentences, or documents, and it remains questionable how much they understand the minimal units of text, namely characters. In this paper, we examine contemporary LLMs regarding their ability to understand character composition of words, and show that most of them fail to reliably carry out even the simple tasks that can be handled by humans with perfection. We analyze their behaviors with comparison to token level performances, and discuss the potential directions for future research.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2405.11357v3",
+      "comment": "ICML 2024 Workshop on Large Language Models and Cognition"
+    },
+    {
+      "id": "http://arxiv.org/abs/2402.14679v2",
+      "title": "Is Self-knowledge and Action Consistent or Not: Investigating Large Language Model's Personality",
+      "authors": [
+        "Yiming Ai",
+        "Zhiwei He",
+        "Ziyin Zhang",
+        "Wenhong Zhu",
+        "Hongkun Hao",
+        "Kai Yu",
+        "Lingjun Chen",
+        "Rui Wang"
+      ],
+      "published": "2024-02-22T16:32:08Z",
+      "updated": "2024-12-10T11:26:52Z",
+      "summary": "In this study, we delve into the validity of conventional personality questionnaires in capturing the human-like personality traits of Large Language Models (LLMs). Our objective is to assess the congruence between the personality traits LLMs claim to possess and their demonstrated tendencies in real-world scenarios. By conducting an extensive examination of LLM outputs against observed human response patterns, we aim to understand the disjunction between self-knowledge and action in LLMs.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.CY"
+      ],
+      "pdf": "https://arxiv.org/pdf/2402.14679v2",
+      "comment": "ICML 2024, Large Language Models and Cognition"
+    },
+    {
+      "id": "http://arxiv.org/abs/2306.08568v2",
+      "title": "WizardCoder: Empowering Code Large Language Models with Evol-Instruct",
+      "authors": [
+        "Ziyang Luo",
+        "Can Xu",
+        "Pu Zhao",
+        "Qingfeng Sun",
+        "Xiubo Geng",
+        "Wenxiang Hu",
+        "Chongyang Tao",
+        "Jing Ma",
+        "Qingwei Lin",
+        "Daxin Jiang"
+      ],
+      "published": "2023-06-14T15:18:48Z",
+      "updated": "2025-05-27T07:40:36Z",
+      "summary": "Code Large Language Models (Code LLMs), such as StarCoder, have demonstrated exceptional performance in code-related tasks. However, most existing models are solely pre-trained on extensive raw code data without instruction fine-tuning. In this paper, we introduce WizardCoder, which empowers Code LLMs with complex instruction fine-tuning, by adapting the Evol-Instruct method to the domain of code. Through comprehensive experiments on four prominent code generation benchmarks, namely HumanEval, HumanEval+, MBPP, and DS-1000, we unveil the exceptional capabilities of our model. It surpasses all other open-source Code LLMs by a substantial margin. Moreover, our model even outperforms the largest closed LLMs, Anthropic's Claude and Google's Bard, on HumanEval and HumanEval+. Our code, model weights, and data are public at https://github.com/nlpxucan/WizardLM",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2306.08568v2",
+      "comment": "Large Language model, Code Generation, Code LLMs.This paper has been accepted to ICLR 2024. Please cite the ICLR version"
+    },
+    {
+      "id": "http://arxiv.org/abs/2312.05434v1",
+      "title": "Beneath the Surface: Unveiling Harmful Memes with Multimodal Reasoning Distilled from Large Language Models",
+      "authors": [
+        "Hongzhan Lin",
+        "Ziyang Luo",
+        "Jing Ma",
+        "Long Chen"
+      ],
+      "published": "2023-12-09T01:59:11Z",
+      "updated": "2023-12-09T01:59:11Z",
+      "summary": "The age of social media is rife with memes. Understanding and detecting harmful memes pose a significant challenge due to their implicit meaning that is not explicitly conveyed through the surface text and image. However, existing harmful meme detection approaches only recognize superficial harm-indicative signals in an end-to-end classification manner but ignore in-depth cognition of the meme text and image. In this paper, we attempt to detect harmful memes based on advanced reasoning over the interplay of multimodal information in memes. Inspired by the success of Large Language Models (LLMs) on complex reasoning, we first conduct abductive reasoning with LLMs. Then we propose a novel generative framework to learn reasonable thoughts from LLMs for better multimodal fusion and lightweight fine-tuning, which consists of two training stages: 1) Distill multimodal reasoning knowledge from LLMs; and 2) Fine-tune the generative framework to infer harmfulness. Extensive experiments conducted on three meme datasets demonstrate that our proposed approach achieves superior performance than state-of-the-art methods on the harmful meme detection task.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2312.05434v1",
+      "comment": "The first work to alleviate the issue of superficial understanding for harmful meme detection by explicitly utilizing commonsense knowledge, from a fresh perspective on harnessing advanced Large Language Models"
+    },
+    {
+      "id": "http://arxiv.org/abs/2508.04848v1",
+      "title": "Large Language Models Reasoning Abilities Under Non-Ideal Conditions After RL-Fine-Tuning",
+      "authors": [
+        "Chang Tian",
+        "Matthew B. Blaschko",
+        "Mingzhe Xing",
+        "Xiuxing Li",
+        "Yinliang Yue",
+        "Marie-Francine Moens"
+      ],
+      "published": "2025-08-06T19:51:29Z",
+      "updated": "2025-08-06T19:51:29Z",
+      "summary": "Reinforcement learning (RL) has become a key technique for enhancing the reasoning abilities of large language models (LLMs), with policy-gradient algorithms dominating the post-training stage because of their efficiency and effectiveness. However, most existing benchmarks evaluate large-language-model reasoning under idealized settings, overlooking performance in realistic, non-ideal scenarios. We identify three representative non-ideal scenarios with practical relevance: summary inference, fine-grained noise suppression, and contextual filtering. We introduce a new research direction guided by brain-science findings that human reasoning remains reliable under imperfect inputs. We formally define and evaluate these challenging scenarios. We fine-tune three LLMs and a state-of-the-art large vision-language model (LVLM) using RL with a representative policy-gradient algorithm and then test their performance on eight public datasets. Our results reveal that while RL fine-tuning improves baseline reasoning under idealized settings, performance declines significantly across all three non-ideal scenarios, exposing critical limitations in advanced reasoning capabilities. Although we propose a scenario-specific remediation method, our results suggest current methods leave these reasoning deficits largely unresolved. This work highlights that the reasoning abilities of large models are often overstated and underscores the importance of evaluating models under non-ideal scenarios. The code and data will be released at XXXX.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2508.04848v1",
+      "comment": "large language models, large vision-language model, reasoning, non-ideal conditions, reinforcement learning"
+    },
+    {
+      "id": "http://arxiv.org/abs/2407.12036v2",
+      "title": "Exploring Advanced Large Language Models with LLMsuite",
+      "authors": [
+        "Giorgio Roffo"
+      ],
+      "published": "2024-07-01T05:37:17Z",
+      "updated": "2024-11-12T10:12:49Z",
+      "summary": "This tutorial explores the advancements and challenges in the development of Large Language Models (LLMs) such as ChatGPT and Gemini. It addresses inherent limitations like temporal knowledge cutoffs, mathematical inaccuracies, and the generation of incorrect information, proposing solutions like Retrieval Augmented Generation (RAG), Program-Aided Language Models (PAL), and frameworks such as ReAct and LangChain. The integration of these techniques enhances LLM performance and reliability, especially in multi-step reasoning and complex task execution. The paper also covers fine-tuning strategies, including instruction fine-tuning, parameter-efficient methods like LoRA, and Reinforcement Learning from Human Feedback (RLHF) as well as Reinforced Self-Training (ReST). Additionally, it provides a comprehensive survey of transformer architectures and training techniques for LLMs. The source code can be accessed by contacting the author via email for a request.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.CV"
+      ],
+      "pdf": "https://arxiv.org/pdf/2407.12036v2",
+      "comment": "Keywords: Language Model Benchmarking, Pre-Trained LLM Comparison, LLM Performance Analysis, NLP Model Evaluation Tools, Public Dataset Inference for LLMs, BLEU and ROUGE Metrics for LLM, Open Source LLM Testing Tools, Large Language Model Evaluation Software, NLP Benchmarking Suite, Comprehensive LLM Evaluation Toolkit"
+    },
+    {
+      "id": "http://arxiv.org/abs/2606.19264v1",
+      "title": "Structured Inference with Large Language Gibbs",
+      "authors": [
+        "Sanghyeok Choi",
+        "Henry Gouk",
+        "Esmeralda S. Whitammer"
+      ],
+      "published": "2026-06-17T16:40:32Z",
+      "updated": "2026-06-17T16:40:32Z",
+      "summary": "The knowledge encoded in large language models (LLMs) can serve as a substrate for structured reasoning over variables describing a complex world, but accessing this knowledge in a probabilistically coherent manner poses a difficult inference problem. We propose Large Language Gibbs, a scheme for structured probabilistic inference that uses conditional distributions of an LLM as transition operators. Rather than sampling structured objects through single-pass autoregressive generation, we iteratively resample individual variables conditioned on others using an LLM's next-token conditionals. This approach avoids order-dependent biases and produces a stationary distribution that reflects a compromise between all local conditionals. We apply this approach to sampling from synthetic distributions, consistent reasoning tasks, and Bayesian structure learning. The results suggest that the use of LLM conditionals in MCMC is a practical alternative to one-pass generation for structured probabilistic inference under a world prior accessible through noisy LLM conditionals.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2606.19264v1",
+      "comment": "Code: https://github.com/hyeok9855/large-language-gibbs"
+    },
+    {
+      "id": "http://arxiv.org/abs/2310.14025v1",
+      "title": "Large Language Models and Multimodal Retrieval for Visual Word Sense Disambiguation",
+      "authors": [
+        "Anastasia Kritharoula",
+        "Maria Lymperaiou",
+        "Giorgos Stamou"
+      ],
+      "published": "2023-10-21T14:35:42Z",
+      "updated": "2023-10-21T14:35:42Z",
+      "summary": "Visual Word Sense Disambiguation (VWSD) is a novel challenging task with the goal of retrieving an image among a set of candidates, which better represents the meaning of an ambiguous word within a given context. In this paper, we make a substantial step towards unveiling this interesting task by applying a varying set of approaches. Since VWSD is primarily a text-image retrieval task, we explore the latest transformer-based methods for multimodal retrieval. Additionally, we utilize Large Language Models (LLMs) as knowledge bases to enhance the given phrases and resolve ambiguity related to the target word. We also study VWSD as a unimodal problem by converting to text-to-text and image-to-image retrieval, as well as question-answering (QA), to fully explore the capabilities of relevant models. To tap into the implicit knowledge of LLMs, we experiment with Chain-of-Thought (CoT) prompting to guide explainable answer generation. On top of all, we train a learn to rank (LTR) model in order to combine our different modules, achieving competitive ranking results. Extensive experiments on VWSD demonstrate valuable insights to effectively drive future directions.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2310.14025v1",
+      "comment": "Conference on Empirical Methods in Natural Language Processing (EMNLP) 2023"
+    },
+    {
+      "id": "http://arxiv.org/abs/2512.08480v1",
+      "title": "Soft Inductive Bias Approach via Explicit Reasoning Perspectives in Inappropriate Utterance Detection Using Large Language Models",
+      "authors": [
+        "Ju-Young Kim",
+        "Ji-Hong Park",
+        "Se-Yeon Lee",
+        "Sujin Park",
+        "Gun-Woo Kim"
+      ],
+      "published": "2025-12-09T10:55:33Z",
+      "updated": "2025-12-09T10:55:33Z",
+      "summary": "Recent incidents in certain online games and communities, where anonymity is guaranteed, show that unchecked inappropriate remarks frequently escalate into verbal abuse and even criminal behavior, raising significant social concerns. Consequently, there is a growing need for research on techniques that can detect inappropriate utterances within conversational texts to help build a safer communication environment. Although large-scale language models trained on Korean corpora and chain-of-thought reasoning have recently gained attention, research applying these approaches to inappropriate utterance detection remains limited. In this study, we propose a soft inductive bias approach that explicitly defines reasoning perspectives to guide the inference process, thereby promoting rational decision-making and preventing errors that may arise during reasoning. We fine-tune a Korean large language model using the proposed method and conduct both quantitative performance comparisons and qualitative evaluations across different training strategies. Experimental results show that the Kanana-1.5 model achieves an average accuracy of 87.0046, improving by approximately 3.89 percent over standard supervised learning. These findings indicate that the proposed method goes beyond simple knowledge imitation by large language models and enables more precise and consistent judgments through constrained reasoning perspectives, demonstrating its effectiveness for inappropriate utterance detection.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2512.08480v1",
+      "comment": "in Korean language, Published in the Proceedings of the 37th Annual Conference on Human and Language Technology, 2025, pp. 714-719. (English translation assisted by GPT)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2403.09676v1",
+      "title": "Unmasking the Shadows of AI: Investigating Deceptive Capabilities in Large Language Models",
+      "authors": [
+        "Linge Guo"
+      ],
+      "published": "2024-02-07T00:21:46Z",
+      "updated": "2024-02-07T00:21:46Z",
+      "summary": "This research critically navigates the intricate landscape of AI deception, concentrating on deceptive behaviours of Large Language Models (LLMs). My objective is to elucidate this issue, examine the discourse surrounding it, and subsequently delve into its categorization and ramifications. The essay initiates with an evaluation of the AI Safety Summit 2023 (ASS) and introduction of LLMs, emphasising multidimensional biases that underlie their deceptive behaviours.The literature review covers four types of deception categorised: Strategic deception, Imitation, Sycophancy, and Unfaithful Reasoning, along with the social implications and risks they entail. Lastly, I take an evaluative stance on various aspects related to navigating the persistent challenges of the deceptive AI. This encompasses considerations of international collaborative governance, the reconfigured engagement of individuals with AI, proposal of practical adjustments, and specific elements of digital education.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2403.09676v1",
+      "comment": "AI deception, Large Language Models, ChatGPT"
+    },
+    {
+      "id": "http://arxiv.org/abs/2306.13549v4",
+      "title": "A Survey on Multimodal Large Language Models",
+      "authors": [
+        "Shukang Yin",
+        "Chaoyou Fu",
+        "Sirui Zhao",
+        "Ke Li",
+        "Xing Sun",
+        "Tong Xu",
+        "Enhong Chen"
+      ],
+      "published": "2023-06-23T15:21:52Z",
+      "updated": "2024-11-29T15:51:23Z",
+      "summary": "Recently, Multimodal Large Language Model (MLLM) represented by GPT-4V has been a new rising research hotspot, which uses powerful Large Language Models (LLMs) as a brain to perform multimodal tasks. The surprising emergent capabilities of MLLM, such as writing stories based on images and OCR-free math reasoning, are rare in traditional multimodal methods, suggesting a potential path to artificial general intelligence. To this end, both academia and industry have endeavored to develop MLLMs that can compete with or even better than GPT-4V, pushing the limit of research at a surprising speed. In this paper, we aim to trace and summarize the recent progress of MLLMs. First of all, we present the basic formulation of MLLM and delineate its related concepts, including architecture, training strategy and data, as well as evaluation. Then, we introduce research topics about how MLLMs can be extended to support more granularity, modalities, languages, and scenarios. We continue with multimodal hallucination and extended techniques, including Multimodal ICL (M-ICL), Multimodal CoT (M-CoT), and LLM-Aided Visual Reasoning (LAVR). To conclude the paper, we discuss existing challenges and point out promising research directions. In light of the fact that the era of MLLM has only just begun, we will keep updating this survey and hope it can inspire more research. An associated GitHub link collecting the latest papers is available at https://github.com/BradyFU/Awesome-Multimodal-Large-Language-Models.",
+      "primary_category": "cs.CV",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2306.13549v4",
+      "comment": "Accepted for publication in National Science Review. Project page:https://github.com/BradyFU/Awesome-Multimodal-Large-Language-Models"
+    },
+    {
+      "id": "http://arxiv.org/abs/2512.06483v1",
+      "title": "Classifying German Language Proficiency Levels Using Large Language Models",
+      "authors": [
+        "Elias-Leander Ahlers",
+        "Witold Brunsmann",
+        "Malte Schilling"
+      ],
+      "published": "2025-12-06T16:15:45Z",
+      "updated": "2025-12-06T16:15:45Z",
+      "summary": "Assessing language proficiency is essential for education, as it enables instruction tailored to learners needs. This paper investigates the use of Large Language Models (LLMs) for automatically classifying German texts according to the Common European Framework of Reference for Languages (CEFR) into different proficiency levels. To support robust training and evaluation, we construct a diverse dataset by combining multiple existing CEFR-annotated corpora with synthetic data. We then evaluate prompt-engineering strategies, fine-tuning of a LLaMA-3-8B-Instruct model and a probing-based approach that utilizes the internal neural state of the LLM for classification. Our results show a consistent performance improvement over prior methods, highlighting the potential of LLMs for reliable and scalable CEFR classification.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2512.06483v1",
+      "comment": "Accepted at 3rd International Conference on Foundation and Large Language Models (FLLM2025), Vienna (Austria)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2407.01505v1",
+      "title": "Self-Cognition in Large Language Models: An Exploratory Study",
+      "authors": [
+        "Dongping Chen",
+        "Jiawen Shi",
+        "Yao Wan",
+        "Pan Zhou",
+        "Neil Zhenqiang Gong",
+        "Lichao Sun"
+      ],
+      "published": "2024-07-01T17:52:05Z",
+      "updated": "2024-07-01T17:52:05Z",
+      "summary": "While Large Language Models (LLMs) have achieved remarkable success across various applications, they also raise concerns regarding self-cognition. In this paper, we perform a pioneering study to explore self-cognition in LLMs. Specifically, we first construct a pool of self-cognition instruction prompts to evaluate where an LLM exhibits self-cognition and four well-designed principles to quantify LLMs' self-cognition. Our study reveals that 4 of the 48 models on Chatbot Arena--specifically Command R, Claude3-Opus, Llama-3-70b-Instruct, and Reka-core--demonstrate some level of detectable self-cognition. We observe a positive correlation between model size, training data quality, and self-cognition level. Additionally, we also explore the utility and trustworthiness of LLM in the self-cognition state, revealing that the self-cognition state enhances some specific tasks such as creative writing and exaggeration. We believe that our work can serve as an inspiration for further research to study the self-cognition in LLMs.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2407.01505v1",
+      "comment": "Accepted at ICML 2024 Large Language Models and Cognition Workshop"
+    },
+    {
+      "id": "http://arxiv.org/abs/2310.00905v2",
+      "title": "All Languages Matter: On the Multilingual Safety of Large Language Models",
+      "authors": [
+        "Wenxuan Wang",
+        "Zhaopeng Tu",
+        "Chang Chen",
+        "Youliang Yuan",
+        "Jen-tse Huang",
+        "Wenxiang Jiao",
+        "Michael R. Lyu"
+      ],
+      "published": "2023-10-02T05:23:34Z",
+      "updated": "2024-06-20T14:15:23Z",
+      "summary": "Safety lies at the core of developing and deploying large language models (LLMs). However, previous safety benchmarks only concern the safety in one language, e.g. the majority language in the pretraining data such as English. In this work, we build the first multilingual safety benchmark for LLMs, XSafety, in response to the global deployment of LLMs in practice. XSafety covers 14 kinds of commonly used safety issues across 10 languages that span several language families. We utilize XSafety to empirically study the multilingual safety for 4 widely-used LLMs, including both close-API and open-source models. Experimental results show that all LLMs produce significantly more unsafe responses for non-English queries than English ones, indicating the necessity of developing safety alignment for non-English languages. In addition, we propose several simple and effective prompting methods to improve the multilingual safety of ChatGPT by evoking safety knowledge and improving cross-lingual generalization of safety alignment. Our prompting method can significantly reduce the ratio of unsafe responses from 19.1% to 9.7% for non-English queries. We release our data at https://github.com/Jarviswang94/Multilingual_safety_benchmark.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2310.00905v2",
+      "comment": "Accepted by ACL 2024 Findings. The first multilingual safety benchmark for large language models"
+    },
+    {
+      "id": "http://arxiv.org/abs/2407.08029v1",
+      "title": "A Critical Review of Causal Reasoning Benchmarks for Large Language Models",
+      "authors": [
+        "Linying Yang",
+        "Vik Shirvaikar",
+        "Oscar Clivio",
+        "Fabian Falck"
+      ],
+      "published": "2024-07-10T20:11:51Z",
+      "updated": "2024-07-10T20:11:51Z",
+      "summary": "Numerous benchmarks aim to evaluate the capabilities of Large Language Models (LLMs) for causal inference and reasoning. However, many of them can likely be solved through the retrieval of domain knowledge, questioning whether they achieve their purpose. In this review, we present a comprehensive overview of LLM benchmarks for causality. We highlight how recent benchmarks move towards a more thorough definition of causal reasoning by incorporating interventional or counterfactual reasoning. We derive a set of criteria that a useful benchmark or set of benchmarks should aim to satisfy. We hope this work will pave the way towards a general framework for the assessment of causal understanding in LLMs and the design of novel benchmarks.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2407.08029v1",
+      "comment": "AAAI 2024 Workshop on ''Are Large Language Models Simply Causal Parrots?''"
+    },
+    {
+      "id": "http://arxiv.org/abs/2309.02144v1",
+      "title": "Making Large Language Models Better Reasoners with Alignment",
+      "authors": [
+        "Peiyi Wang",
+        "Lei Li",
+        "Liang Chen",
+        "Feifan Song",
+        "Binghuai Lin",
+        "Yunbo Cao",
+        "Tianyu Liu",
+        "Zhifang Sui"
+      ],
+      "published": "2023-09-05T11:32:48Z",
+      "updated": "2023-09-05T11:32:48Z",
+      "summary": "Reasoning is a cognitive process of using evidence to reach a sound conclusion. The reasoning capability is essential for large language models (LLMs) to serve as the brain of the artificial general intelligence agent. Recent studies reveal that fine-tuning LLMs on data with the chain of thought (COT) reasoning process can significantly enhance their reasoning capabilities. However, we find that the fine-tuned LLMs suffer from an \\textit{Assessment Misalignment} problem, i.e., they frequently assign higher scores to subpar COTs, leading to potential limitations in their reasoning abilities. To address this problem, we introduce an \\textit{Alignment Fine-Tuning (AFT)} paradigm, which involves three steps: 1) fine-tuning LLMs with COT training data; 2) generating multiple COT responses for each question, and categorizing them into positive and negative ones based on whether they achieve the correct answer; 3) calibrating the scores of positive and negative responses given by LLMs with a novel constraint alignment loss. Specifically, the constraint alignment loss has two objectives: a) Alignment, which guarantees that positive scores surpass negative scores to encourage answers with high-quality COTs; b) Constraint, which keeps the negative scores confined to a reasonable range to prevent the model degradation. Beyond just the binary positive and negative feedback, the constraint alignment loss can be seamlessly adapted to the ranking situations when ranking feedback is accessible. Furthermore, we also delve deeply into recent ranking-based alignment methods, such as DPO, RRHF, and PRO, and discover that the constraint, which has been overlooked by these approaches, is also crucial for their performance. Extensive experiments on four reasoning benchmarks with both binary and ranking feedback demonstrate the effectiveness of AFT.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2309.02144v1",
+      "comment": "Large Language Models; Reasoning; Alignment"
+    },
+    {
+      "id": "http://arxiv.org/abs/2401.10034v3",
+      "title": "Evolutionary Computation in the Era of Large Language Model: Survey and Roadmap",
+      "authors": [
+        "Xingyu Wu",
+        "Sheng-hao Wu",
+        "Jibin Wu",
+        "Liang Feng",
+        "Kay Chen Tan"
+      ],
+      "published": "2024-01-18T14:58:17Z",
+      "updated": "2024-05-29T09:00:25Z",
+      "summary": "Large language models (LLMs) have not only revolutionized natural language processing but also extended their prowess to various domains, marking a significant stride towards artificial general intelligence. The interplay between LLMs and evolutionary algorithms (EAs), despite differing in objectives and methodologies, share a common pursuit of applicability in complex problems. Meanwhile, EA can provide an optimization framework for LLM's further enhancement under black-box settings, empowering LLM with flexible global search capacities. On the other hand, the abundant domain knowledge inherent in LLMs could enable EA to conduct more intelligent searches. Furthermore, the text processing and generative capabilities of LLMs would aid in deploying EAs across a wide range of tasks. Based on these complementary advantages, this paper provides a thorough review and a forward-looking roadmap, categorizing the reciprocal inspiration into two main avenues: LLM-enhanced EA and EA-enhanced LLM. Some integrated synergy methods are further introduced to exemplify the complementarity between LLMs and EAs in diverse scenarios, including code generation, software engineering, neural architecture search, and various generation tasks. As the first comprehensive review focused on the EA research in the era of LLMs, this paper provides a foundational stepping stone for understanding the collaborative potential of LLMs and EAs. The identified challenges and future directions offer guidance for researchers and practitioners to unlock the full potential of this innovative collaboration in propelling advancements in optimization and artificial intelligence. We have created a GitHub repository to index the relevant papers: https://github.com/wuxingyu-ai/LLM4EC.",
+      "primary_category": "cs.NE",
+      "categories": [
+        "cs.NE",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2401.10034v3",
+      "comment": "evolutionary algorithm (EA), large language model (LLM), optimization problem, prompt engineering, algorithm generation, neural architecture search"
+    },
+    {
+      "id": "http://arxiv.org/abs/2409.11353v3",
+      "title": "THaMES: An End-to-End Tool for Hallucination Mitigation and Evaluation in Large Language Models",
+      "authors": [
+        "Mengfei Liang",
+        "Archish Arun",
+        "Zekun Wu",
+        "Cristian Munoz",
+        "Jonathan Lutch",
+        "Emre Kazim",
+        "Adriano Koshiyama",
+        "Philip Treleaven"
+      ],
+      "published": "2024-09-17T16:55:25Z",
+      "updated": "2024-11-30T02:27:09Z",
+      "summary": "Hallucination, the generation of factually incorrect content, is a growing challenge in Large Language Models (LLMs). Existing detection and mitigation methods are often isolated and insufficient for domain-specific needs, lacking a standardized pipeline. This paper introduces THaMES (Tool for Hallucination Mitigations and EvaluationS), an integrated framework and library addressing this gap. THaMES offers an end-to-end solution for evaluating and mitigating hallucinations in LLMs, featuring automated test set generation, multifaceted benchmarking, and adaptable mitigation strategies. It automates test set creation from any corpus, ensuring high data quality, diversity, and cost-efficiency through techniques like batch processing, weighted sampling, and counterfactual validation. THaMES assesses a model's ability to detect and reduce hallucinations across various tasks, including text generation and binary classification, applying optimal mitigation strategies like In-Context Learning (ICL), Retrieval Augmented Generation (RAG), and Parameter-Efficient Fine-tuning (PEFT). Evaluations of state-of-the-art LLMs using a knowledge base of academic papers, political news, and Wikipedia reveal that commercial models like GPT-4o benefit more from RAG than ICL, while open-weight models like Llama-3.1-8B-Instruct and Mistral-Nemo gain more from ICL. Additionally, PEFT significantly enhances the performance of Llama-3.1-8B-Instruct in both evaluation tasks.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2409.11353v3",
+      "comment": "NeurIPS 2024 SoLaR (Socially Responsible Language Modelling Research ) Workshop"
+    },
+    {
+      "id": "http://arxiv.org/abs/2404.16891v1",
+      "title": "Attacks on Third-Party APIs of Large Language Models",
+      "authors": [
+        "Wanru Zhao",
+        "Vidit Khazanchi",
+        "Haodi Xing",
+        "Xuanli He",
+        "Qiongkai Xu",
+        "Nicholas Donald Lane"
+      ],
+      "published": "2024-04-24T19:27:02Z",
+      "updated": "2024-04-24T19:27:02Z",
+      "summary": "Large language model (LLM) services have recently begun offering a plugin ecosystem to interact with third-party API services. This innovation enhances the capabilities of LLMs, but it also introduces risks, as these plugins developed by various third parties cannot be easily trusted. This paper proposes a new attacking framework to examine security and safety vulnerabilities within LLM platforms that incorporate third-party services. Applying our framework specifically to widely used LLMs, we identify real-world malicious attacks across various domains on third-party APIs that can imperceptibly modify LLM outputs. The paper discusses the unique challenges posed by third-party API integration and offers strategic possibilities to improve the security and safety of LLM ecosystems moving forward. Our code is released at https://github.com/vk0812/Third-Party-Attacks-on-LLMs.",
+      "primary_category": "cs.CR",
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.CL",
+        "cs.CY"
+      ],
+      "pdf": "https://arxiv.org/pdf/2404.16891v1",
+      "comment": "ICLR 2024 Workshop on Secure and Trustworthy Large Language Models"
+    },
+    {
+      "id": "http://arxiv.org/abs/2403.17811v1",
+      "title": "Are Compressed Language Models Less Subgroup Robust?",
+      "authors": [
+        "Leonidas Gee",
+        "Andrea Zugarini",
+        "Novi Quadrianto"
+      ],
+      "published": "2024-03-26T15:50:37Z",
+      "updated": "2024-03-26T15:50:37Z",
+      "summary": "To reduce the inference cost of large language models, model compression is increasingly used to create smaller scalable models. However, little is known about their robustness to minority subgroups defined by the labels and attributes of a dataset. In this paper, we investigate the effects of 18 different compression methods and settings on the subgroup robustness of BERT language models. We show that worst-group performance does not depend on model size alone, but also on the compression method used. Additionally, we find that model compression does not always worsen the performance on minority subgroups. Altogether, our analysis serves to further research into the subgroup robustness of model compression.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2403.17811v1",
+      "comment": "The 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP 2023)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2311.04589v3",
+      "title": "TEAL: Tokenize and Embed ALL for Multi-modal Large Language Models",
+      "authors": [
+        "Zhen Yang",
+        "Yingxue Zhang",
+        "Fandong Meng",
+        "Jie Zhou"
+      ],
+      "published": "2023-11-08T10:34:16Z",
+      "updated": "2024-01-04T07:31:07Z",
+      "summary": "Despite Multi-modal Large Language Models (MM-LLMs) have made exciting strides recently, they are still struggling to efficiently model the interactions among multi-modal inputs and the generation in non-textual modalities. In this work, we propose TEAL (Tokenize and Embed ALl)}, an approach to treat the input from any modality as a token sequence and learn a joint embedding space for all modalities. Specifically, for the input from any modality, TEAL first discretizes it into a token sequence with the off-the-shelf tokenizer and embeds the token sequence into a joint embedding space with a learnable embedding matrix. MM-LLMs just need to predict the multi-modal tokens autoregressively as the textual LLMs do. Finally, the corresponding de-tokenizer is applied to generate the output in each modality based on the predicted token sequence. With the joint embedding space, TEAL enables the frozen LLMs to perform both understanding and generation tasks involving non-textual modalities, such as image and audio. Thus, the textual LLM can just work as an interface and maintain its high performance in textual understanding and generation. Experiments show that TEAL achieves substantial improvements in multi-modal understanding, and implements a simple scheme for multi-modal generations.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2311.04589v3",
+      "comment": "Multi-modal, Large Language Models, Tokenizer, Understanding and Generation"
+    },
+    {
+      "id": "http://arxiv.org/abs/2409.02228v1",
+      "title": "Unforgettable Generalization in Language Models",
+      "authors": [
+        "Eric Zhang",
+        "Leshem Chosen",
+        "Jacob Andreas"
+      ],
+      "published": "2024-09-03T18:55:54Z",
+      "updated": "2024-09-03T18:55:54Z",
+      "summary": "When language models (LMs) are trained to forget (or \"unlearn'') a skill, how precisely does their behavior change? We study the behavior of transformer LMs in which tasks have been forgotten via fine-tuning on randomized labels. Such LMs learn to generate near-random predictions for individual examples in the \"training'' set used for forgetting. Across tasks, however, LMs exhibit extreme variability in whether LM predictions change on examples outside the training set. In some tasks (like entailment classification), forgetting generalizes robustly, and causes models to produce uninformative predictions on new task instances; in other tasks (like physical commonsense reasoning and scientific question answering) forgetting affects only the training examples, and models continue to perform the \"forgotten'' task accurately even for examples very similar to those that appeared in the training set. Dataset difficulty is not predictive of whether a behavior can be forgotten; instead, generalization in forgetting is (weakly) predicted by the confidence of LMs' initial task predictions and the variability of LM representations of training data, with low confidence and low variability both associated with greater generalization. Perhaps most surprisingly, random-label forgetting appears to be somewhat insensitive to the contents of the training set: for example, models trained on science questions with random labels continue to answer other science questions accurately, but begin to produce random labels on entailment classification tasks. Finally, we show that even generalizable forgetting is shallow: linear probes trained on LMs' representations can still perform tasks reliably after forgetting. Our results highlight the difficulty and unpredictability of performing targeted skill removal from models via fine-tuning.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2409.02228v1",
+      "comment": "18 pages, 9 figures, published in First Conference on Language Modeling 2024"
+    },
+    {
+      "id": "http://arxiv.org/abs/2402.14800v2",
+      "title": "Not All Experts are Equal: Efficient Expert Pruning and Skipping for Mixture-of-Experts Large Language Models",
+      "authors": [
+        "Xudong Lu",
+        "Qi Liu",
+        "Yuhui Xu",
+        "Aojun Zhou",
+        "Siyuan Huang",
+        "Bo Zhang",
+        "Junchi Yan",
+        "Hongsheng Li"
+      ],
+      "published": "2024-02-22T18:56:07Z",
+      "updated": "2024-05-30T16:24:16Z",
+      "summary": "A pivotal advancement in the progress of large language models (LLMs) is the emergence of the Mixture-of-Experts (MoE) LLMs. Compared to traditional LLMs, MoE LLMs can achieve higher performance with fewer parameters, but it is still hard to deploy them due to their immense parameter sizes. Different from previous weight pruning methods that rely on specifically designed hardware, this paper mainly aims to enhance the deployment efficiency of MoE LLMs by introducing plug-and-play expert-level sparsification techniques. Specifically, we propose, for the first time to our best knowledge, post-training approaches for task-agnostic and task-specific expert pruning and skipping of MoE LLMs, tailored to improve deployment efficiency while maintaining model performance across a wide range of tasks. Extensive experiments show that our proposed methods can simultaneously reduce model sizes and increase the inference speed, while maintaining satisfactory performance. Data and code will be available at https://github.com/Lucky-Lance/Expert_Sparsity.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2402.14800v2",
+      "comment": "Mixture-of-Experts Large Language Models, ACL2024"
+    },
+    {
+      "id": "http://arxiv.org/abs/2501.05032v2",
+      "title": "Enhancing Human-Like Responses in Large Language Models",
+      "authors": [
+        "Ethem Ya\u011f\u0131z \u00c7al\u0131k",
+        "Talha R\u00fczgar Akku\u015f"
+      ],
+      "published": "2025-01-09T07:44:06Z",
+      "updated": "2026-02-01T13:32:03Z",
+      "summary": "This paper explores the advancements in making large language models (LLMs) more human-like. We focus on techniques that enhance natural language understanding, conversational coherence, and emotional intelligence in AI systems. The study evaluates various approaches, including fine-tuning with diverse datasets, incorporating psychological principles, and designing models that better mimic human reasoning patterns. Our findings demonstrate that these enhancements not only improve user interactions but also open new possibilities for AI applications across different domains. Future work will address the ethical implications and potential biases introduced by these human-like attributes.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2501.05032v2",
+      "comment": "Presented at the AAAI-26 Workshop on Personalization in the Era of Large Foundation Models (PerFM), Singapore, January 2026"
+    },
+    {
+      "id": "http://arxiv.org/abs/2312.00249v2",
+      "title": "Acoustic Prompt Tuning: Empowering Large Language Models with Audition Capabilities",
+      "authors": [
+        "Jinhua Liang",
+        "Xubo Liu",
+        "Wenwu Wang",
+        "Mark D. Plumbley",
+        "Huy Phan",
+        "Emmanouil Benetos"
+      ],
+      "published": "2023-11-30T23:43:59Z",
+      "updated": "2025-02-18T09:42:14Z",
+      "summary": "The auditory system plays a substantial role in shaping the overall human perceptual experience. While prevailing large language models (LLMs) and visual language models (VLMs) have shown their promise in solving a wide variety of language and vision understanding tasks, only a few of them can be generalised to the audio domain without compromising their domain-specific capability. In this work, we introduce Acoustic Prompt Tuning (APT), a new adapter extending LLMs and VLMs to the audio domain by injecting audio embeddings to the input of LLMs, namely soft prompting. Specifically, APT applies an instruction-aware audio aligner to generate soft prompts, conditioned on both input text and sounds, as the inputs to the language model. To mitigate data scarcity in the audio domain, a curriculum learning strategy is proposed by formulating diverse audio tasks in a sequential manner. Moreover, we improve the audio language model by using interleaved audio-text embeddings as the input sequence. In this improved model, zero constraints are imposed on the input format, thus it is capable of tackling diverse modelling tasks, such as few-shot audio classification and audio comparison. To further evaluate the advanced ability of the audio networks, we introduce natural language audio reasoning (NLAR), a new task that analyses two audio clips by comparison and summarisation. Experiments show that APT-enhanced LLMs (namely APT-LLMs) achieve competitive results compared to the expert models (i.e., the networks trained on the target datasets) across various tasks. We finally demonstrate APT's ability in extending frozen VLMs to the audio domain without fine-tuning, achieving promising results in audio-visual question and answering. Our code and model weights will be released at https://github.com/JinhuaLiang/APT",
+      "primary_category": "eess.AS",
+      "categories": [
+        "eess.AS"
+      ],
+      "pdf": "https://arxiv.org/pdf/2312.00249v2",
+      "comment": "Published at IEEE Transactions on Audio, Speech and Language Processing"
+    },
+    {
+      "id": "http://arxiv.org/abs/1610.00031v1",
+      "title": "Discriminating Similar Languages: Evaluations and Explorations",
+      "authors": [
+        "Cyril Goutte",
+        "Serge L\u00e9ger",
+        "Shervin Malmasi",
+        "Marcos Zampieri"
+      ],
+      "published": "2016-09-30T20:57:52Z",
+      "updated": "2016-09-30T20:57:52Z",
+      "summary": "We present an analysis of the performance of machine learning classifiers on discriminating between similar languages and language varieties. We carried out a number of experiments using the results of the two editions of the Discriminating between Similar Languages (DSL) shared task. We investigate the progress made between the two tasks, estimate an upper bound on possible performance using ensemble and oracle combination, and provide learning curves to help us understand which languages are more challenging. A number of difficult sentences are identified and investigated further with human annotation.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/1610.00031v1",
+      "comment": "Proceedings of Language Resources and Evaluation (LREC)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2309.09902v2",
+      "title": "Speaker attribution in German parliamentary debates with QLoRA-adapted large language models",
+      "authors": [
+        "Tobias Bornheim",
+        "Niklas Grieger",
+        "Patrick Gustav Blaneck",
+        "Stephan Bialonski"
+      ],
+      "published": "2023-09-18T16:06:16Z",
+      "updated": "2024-03-01T10:39:29Z",
+      "summary": "The growing body of political texts opens up new opportunities for rich insights into political dynamics and ideologies but also increases the workload for manual analysis. Automated speaker attribution, which detects who said what to whom in a speech event and is closely related to semantic role labeling, is an important processing step for computational text analysis. We study the potential of the large language model family Llama 2 to automate speaker attribution in German parliamentary debates from 2017-2021. We fine-tune Llama 2 with QLoRA, an efficient training strategy, and observe our approach to achieve competitive performance in the GermEval 2023 Shared Task On Speaker Attribution in German News Articles and Parliamentary Debates. Our results shed light on the capabilities of large language models in automating speaker attribution, revealing a promising avenue for computational analysis of political discourse and the development of semantic role labeling systems.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2309.09902v2",
+      "comment": "8 pages, 3 figures; peer-reviewed and published in the Journal for Language Technology and Computational Linguistics, available at https://jlcl.org/article/view/244"
+    },
+    {
+      "id": "http://arxiv.org/abs/2307.12114v3",
+      "title": "A Zero-shot and Few-shot Study of Instruction-Finetuned Large Language Models Applied to Clinical and Biomedical Tasks",
+      "authors": [
+        "Yanis Labrak",
+        "Mickael Rouvier",
+        "Richard Dufour"
+      ],
+      "published": "2023-07-22T15:58:17Z",
+      "updated": "2024-06-09T15:06:57Z",
+      "summary": "We evaluate four state-of-the-art instruction-tuned large language models (LLMs) -- ChatGPT, Flan-T5 UL2, Tk-Instruct, and Alpaca -- on a set of 13 real-world clinical and biomedical natural language processing (NLP) tasks in English, such as named-entity recognition (NER), question-answering (QA), relation extraction (RE), etc. Our overall results demonstrate that the evaluated LLMs begin to approach performance of state-of-the-art models in zero- and few-shot scenarios for most tasks, and particularly well for the QA task, even though they have never seen examples from these tasks before. However, we observed that the classification and RE tasks perform below what can be achieved with a specifically trained model for the medical field, such as PubMedBERT. Finally, we noted that no LLM outperforms all the others on all the studied tasks, with some models being better suited for certain tasks than others.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2307.12114v3",
+      "comment": "LREC-COLING 2024 - Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation"
+    },
+    {
+      "id": "http://arxiv.org/abs/2403.09832v1",
+      "title": "Scaling Behavior of Machine Translation with Large Language Models under Prompt Injection Attacks",
+      "authors": [
+        "Zhifan Sun",
+        "Antonio Valerio Miceli-Barone"
+      ],
+      "published": "2024-03-14T19:39:10Z",
+      "updated": "2024-03-14T19:39:10Z",
+      "summary": "Large Language Models (LLMs) are increasingly becoming the preferred foundation platforms for many Natural Language Processing tasks such as Machine Translation, owing to their quality often comparable to or better than task-specific models, and the simplicity of specifying the task through natural language instructions or in-context examples. Their generality, however, opens them up to subversion by end users who may embed into their requests instructions that cause the model to behave in unauthorized and possibly unsafe ways. In this work we study these Prompt Injection Attacks (PIAs) on multiple families of LLMs on a Machine Translation task, focusing on the effects of model size on the attack success rates. We introduce a new benchmark data set and we discover that on multiple language pairs and injected prompts written in English, larger models under certain conditions may become more susceptible to successful attacks, an instance of the Inverse Scaling phenomenon (McKenzie et al., 2023). To our knowledge, this is the first work to study non-trivial LLM scaling behaviour in a multi-lingual setting.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2403.09832v1",
+      "comment": "15 pages, 18 figures, First Workshop on the Scaling Behavior of Large Language Models (SCALE-LLM 2024)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2404.01023v1",
+      "title": "Large Language Model Evaluation Via Multi AI Agents: Preliminary results",
+      "authors": [
+        "Zeeshan Rasheed",
+        "Muhammad Waseem",
+        "Kari Syst\u00e4",
+        "Pekka Abrahamsson"
+      ],
+      "published": "2024-04-01T10:06:04Z",
+      "updated": "2024-04-01T10:06:04Z",
+      "summary": "As Large Language Models (LLMs) have become integral to both research and daily operations, rigorous evaluation is crucial. This assessment is important not only for individual tasks but also for understanding their societal impact and potential risks. Despite extensive efforts to examine LLMs from various perspectives, there is a noticeable lack of multi-agent AI models specifically designed to evaluate the performance of different LLMs. To address this gap, we introduce a novel multi-agent AI model that aims to assess and compare the performance of various LLMs. Our model consists of eight distinct AI agents, each responsible for retrieving code based on a common description from different advanced language models, including GPT-3.5, GPT-3.5 Turbo, GPT-4, GPT-4 Turbo, Google Bard, LLAMA, and Hugging Face. Our developed model utilizes the API of each language model to retrieve code for a given high-level description. Additionally, we developed a verification agent, tasked with the critical role of evaluating the code generated by its counterparts. We integrate the HumanEval benchmark into our verification agent to assess the generated code's performance, providing insights into their respective capabilities and efficiencies. Our initial results indicate that the GPT-3.5 Turbo model's performance is comparatively better than the other models. This preliminary analysis serves as a benchmark, comparing their performances side by side. Our future goal is to enhance the evaluation process by incorporating the Massively Multitask Benchmark for Python (MBPP) benchmark, which is expected to further refine our assessment. Additionally, we plan to share our developed model with twenty practitioners from various backgrounds to test our model and collect their feedback for further improvement.",
+      "primary_category": "cs.SE",
+      "categories": [
+        "cs.SE"
+      ],
+      "pdf": "https://arxiv.org/pdf/2404.01023v1",
+      "comment": "10 pages, 1 figure"
+    },
+    {
+      "id": "http://arxiv.org/abs/2412.05830v1",
+      "title": "Large Language Models Merging for Enhancing the Link Stealing Attack on Graph Neural Networks",
+      "authors": [
+        "Faqian Guan",
+        "Tianqing Zhu",
+        "Wenhan Chang",
+        "Wei Ren",
+        "Wanlei Zhou"
+      ],
+      "published": "2024-12-08T06:37:05Z",
+      "updated": "2024-12-08T06:37:05Z",
+      "summary": "Graph Neural Networks (GNNs), specifically designed to process the graph data, have achieved remarkable success in various applications. Link stealing attacks on graph data pose a significant privacy threat, as attackers aim to extract sensitive relationships between nodes (entities), potentially leading to academic misconduct, fraudulent transactions, or other malicious activities. Previous studies have primarily focused on single datasets and did not explore cross-dataset attacks, let alone attacks that leverage the combined knowledge of multiple attackers. However, we find that an attacker can combine the data knowledge of multiple attackers to create a more effective attack model, which can be referred to cross-dataset attacks. Moreover, if knowledge can be extracted with the help of Large Language Models (LLMs), the attack capability will be more significant. In this paper, we propose a novel link stealing attack method that takes advantage of cross-dataset and Large Language Models (LLMs). The LLM is applied to process datasets with different data structures in cross-dataset attacks. Each attacker fine-tunes the LLM on their specific dataset to generate a tailored attack model. We then introduce a novel model merging method to integrate the parameters of these attacker-specific models effectively. The result is a merged attack model with superior generalization capabilities, enabling effective attacks not only on the attackers' datasets but also on previously unseen (out-of-domain) datasets. We conducted extensive experiments in four datasets to demonstrate the effectiveness of our method. Additional experiments with three different GNN and LLM architectures further illustrate the generality of our approach.",
+      "primary_category": "cs.CR",
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2412.05830v1",
+      "comment": "Link Stealing Attacks, Large Language Models, Graph Neural Networks, Privacy Attacks, Model Merging"
+    },
+    {
+      "id": "http://arxiv.org/abs/2305.03715v1",
+      "title": "Large Language Models in Ambulatory Devices for Home Health Diagnostics: A case study of Sickle Cell Anemia Management",
+      "authors": [
+        "Oluwatosin Ogundare",
+        "Subuola Sofolahan"
+      ],
+      "published": "2023-05-05T17:55:49Z",
+      "updated": "2023-05-05T17:55:49Z",
+      "summary": "This study investigates the potential of an ambulatory device that incorporates Large Language Models (LLMs) in cadence with other specialized ML models to assess anemia severity in sickle cell patients in real time. The device would rely on sensor data that measures angiogenic material levels to assess anemia severity, providing real-time information to patients and clinicians to reduce the frequency of vaso-occlusive crises because of the early detection of anemia severity, allowing for timely interventions and potentially reducing the likelihood of serious complications. The main challenges in developing such a device are the creation of a reliable non-invasive tool for angiogenic level assessment, a biophysics model and the practical consideration of an LLM communicating with emergency personnel on behalf of an incapacitated patient. A possible system is proposed, and the limitations of this approach are discussed.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2305.03715v1",
+      "comment": "Large Language Models in Biomedical Engineering, Health Diagnostics"
+    },
+    {
+      "id": "http://arxiv.org/abs/1610.00030v1",
+      "title": "Modeling Language Change in Historical Corpora: The Case of Portuguese",
+      "authors": [
+        "Marcos Zampieri",
+        "Shervin Malmasi",
+        "Mark Dras"
+      ],
+      "published": "2016-09-30T20:57:01Z",
+      "updated": "2016-09-30T20:57:01Z",
+      "summary": "This paper presents a number of experiments to model changes in a historical Portuguese corpus composed of literary texts for the purpose of temporal text classification. Algorithms were trained to classify texts with respect to their publication date taking into account lexical variation represented as word n-grams, and morphosyntactic variation represented by part-of-speech (POS) distribution. We report results of 99.8% accuracy using word unigram features with a Support Vector Machines classifier to predict the publication date of documents in time intervals of both one century and half a century. A feature analysis is performed to investigate the most informative features for this task and how they are linked to language change.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/1610.00030v1",
+      "comment": "Proceedings of Language Resources and Evaluation (LREC)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2509.16679v1",
+      "title": "Reinforcement Learning Meets Large Language Models: A Survey of Advancements and Applications Across the LLM Lifecycle",
+      "authors": [
+        "Keliang Liu",
+        "Dingkang Yang",
+        "Ziyun Qian",
+        "Weijie Yin",
+        "Yuchi Wang",
+        "Hongsheng Li",
+        "Jun Liu",
+        "Peng Zhai",
+        "Yang Liu",
+        "Lihua Zhang"
+      ],
+      "published": "2025-09-20T13:11:28Z",
+      "updated": "2025-09-20T13:11:28Z",
+      "summary": "In recent years, training methods centered on Reinforcement Learning (RL) have markedly enhanced the reasoning and alignment performance of Large Language Models (LLMs), particularly in understanding human intents, following user instructions, and bolstering inferential strength. Although existing surveys offer overviews of RL augmented LLMs, their scope is often limited, failing to provide a comprehensive summary of how RL operates across the full lifecycle of LLMs. We systematically review the theoretical and practical advancements whereby RL empowers LLMs, especially Reinforcement Learning with Verifiable Rewards (RLVR). First, we briefly introduce the basic theory of RL. Second, we thoroughly detail application strategies for RL across various phases of the LLM lifecycle, including pre-training, alignment fine-tuning, and reinforced reasoning. In particular, we emphasize that RL methods in the reinforced reasoning phase serve as a pivotal driving force for advancing model reasoning to its limits. Next, we collate existing datasets and evaluation benchmarks currently used for RL fine-tuning, spanning human-annotated datasets, AI-assisted preference data, and program-verification-style corpora. Subsequently, we review the mainstream open-source tools and training frameworks available, providing clear practical references for subsequent research. Finally, we analyse the future challenges and trends in the field of RL-enhanced LLMs. This survey aims to present researchers and practitioners with the latest developments and frontier trends at the intersection of RL and LLMs, with the goal of fostering the evolution of LLMs that are more intelligent, generalizable, and secure.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2509.16679v1",
+      "comment": "A Survey of Reinforcement Learning for Large Language Models"
+    },
+    {
+      "id": "http://arxiv.org/abs/2601.08844v1",
+      "title": "Emissions and Performance Trade-off Between Small and Large Language Models",
+      "authors": [
+        "Anandita Garg",
+        "Uma Gaba",
+        "Deepan Muthirayan",
+        "Anish Roy Chowdhury"
+      ],
+      "published": "2025-12-21T07:00:22Z",
+      "updated": "2025-12-21T07:00:22Z",
+      "summary": "The advent of Large Language Models (LLMs) has raised concerns about their enormous carbon footprint, starting with energy-intensive training and continuing through repeated inference. This study investigates the potential of using fine-tuned Small Language Models (SLMs) as a sustainable alternative for predefined tasks. Here, we present a comparative analysis of the performance-emissions trade-off between LLMs and fine-tuned SLMs across selected tasks under Natural Language Processing, Reasoning and Programming. Our results show that in four out of the six selected tasks, SLMs maintained comparable performances for a significant reduction in carbon emissions during inference. Our findings demonstrate the viability of smaller models in mitigating the environmental impact of resource-heavy LLMs, thus advancing towards sustainable, green AI.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.CY",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2601.08844v1",
+      "comment": "6 pages. Accepted as a full paper to the 3rd International Conference on Foundation and Large Language Models (IEEE FLLM) 2025"
+    },
+    {
+      "id": "http://arxiv.org/abs/1501.03191v1",
+      "title": "Annotating Cognates and Etymological Origin in Turkic Languages",
+      "authors": [
+        "Benjamin S. Mericli",
+        "Michael Bloodgood"
+      ],
+      "published": "2015-01-13T22:14:57Z",
+      "updated": "2015-01-13T22:14:57Z",
+      "summary": "Turkic languages exhibit extensive and diverse etymological relationships among lexical items. These relationships make the Turkic languages promising for exploring automated translation lexicon induction by leveraging cognate and other etymological information. However, due to the extent and diversity of the types of relationships between words, it is not clear how to annotate such information. In this paper, we present a methodology for annotating cognates and etymological origin in Turkic languages. Our method strives to balance the amount of research effort the annotator expends with the utility of the annotations for supporting research on improving automated translation lexicon induction.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/1501.03191v1",
+      "comment": "5 pages, 8 tables; appeared in Proceedings of the First Workshop on Language Resources and Technologies for Turkic Languages at the Eighth International Conference on Language Resources and Evaluation (LREC'12), pages 47-51, Istanbul, Turkey, May 2012. European Language Resources Association"
+    },
+    {
+      "id": "http://arxiv.org/abs/2412.16117v1",
+      "title": "PruneVid: Visual Token Pruning for Efficient Video Large Language Models",
+      "authors": [
+        "Xiaohu Huang",
+        "Hao Zhou",
+        "Kai Han"
+      ],
+      "published": "2024-12-20T18:01:58Z",
+      "updated": "2024-12-20T18:01:58Z",
+      "summary": "In this paper, we introduce PruneVid, a visual token pruning method designed to enhance the efficiency of multi-modal video understanding. Large Language Models (LLMs) have shown promising performance in video tasks due to their extended capabilities in comprehending visual modalities. However, the substantial redundancy in video data presents significant computational challenges for LLMs. To address this issue, we introduce a training-free method that 1) minimizes video redundancy by merging spatial-temporal tokens, and 2) leverages LLMs' reasoning capabilities to selectively prune visual features relevant to question tokens, enhancing model efficiency. We validate our method across multiple video benchmarks, which demonstrate that PruneVid can prune over 80% of tokens while maintaining competitive performance combined with different model networks. This highlights its superior effectiveness and efficiency compared to existing pruning methods. Code: https://github.com/Visual-AI/PruneVid.",
+      "primary_category": "cs.CV",
+      "categories": [
+        "cs.CV"
+      ],
+      "pdf": "https://arxiv.org/pdf/2412.16117v1",
+      "comment": "Efficient Video Large Language Models"
+    },
+    {
+      "id": "http://arxiv.org/abs/2311.01825v2",
+      "title": "Large Language Models to the Rescue: Reducing the Complexity in Scientific Workflow Development Using ChatGPT",
+      "authors": [
+        "Mario S\u00e4nger",
+        "Ninon De Mecquenem",
+        "Katarzyna Ewa Lewi\u0144ska",
+        "Vasilis Bountris",
+        "Fabian Lehmann",
+        "Ulf Leser",
+        "Thomas Kosch"
+      ],
+      "published": "2023-11-03T10:28:53Z",
+      "updated": "2023-11-06T11:43:33Z",
+      "summary": "Scientific workflow systems are increasingly popular for expressing and executing complex data analysis pipelines over large datasets, as they offer reproducibility, dependability, and scalability of analyses by automatic parallelization on large compute clusters. However, implementing workflows is difficult due to the involvement of many black-box tools and the deep infrastructure stack necessary for their execution. Simultaneously, user-supporting tools are rare, and the number of available examples is much lower than in classical programming languages. To address these challenges, we investigate the efficiency of Large Language Models (LLMs), specifically ChatGPT, to support users when dealing with scientific workflows. We performed three user studies in two scientific domains to evaluate ChatGPT for comprehending, adapting, and extending workflows. Our results indicate that LLMs efficiently interpret workflows but achieve lower performance for exchanging components or purposeful workflow extensions. We characterize their limitations in these challenging scenarios and suggest future research directions.",
+      "primary_category": "cs.DC",
+      "categories": [
+        "cs.DC",
+        "cs.CL",
+        "cs.HC"
+      ],
+      "pdf": "https://arxiv.org/pdf/2311.01825v2",
+      "comment": ""
+    }
+  ]
+}

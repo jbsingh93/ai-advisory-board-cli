@@ -192,6 +192,21 @@ aab discuss follow-up <id> "<q>"       Ask a targeted follow-up question
 aab discuss list                       List saved discussions
 aab discuss show <id> [--round N]      Pretty-print
 aab discuss delete <id>
+aab discuss verdict <id> [--force]     Board Verdict: recommendation, calibrated confidence,
+                                       dissent, pre-mortem, what would change the call
+
+aab decide from-discussion <id>        Turn a verdict into a tracked decision (with its forecast)
+aab decide list | show <id> | review   Decision portfolio; review lists decisions past their review date
+aab decide record <id> "<what I did>"  Mark a decision as acted on
+aab decide outcome <id> <outcome>      succeeded | partial | failed | learning (once per decision)
+aab decide calibration                 Brier score, reliability buckets, per-member calibration
+
+aab principles list | show <id>        Principles, with the fields each one is missing
+aab principles add | edit <id>         Every field, incl. --trigger / --example (repeatable)
+aab principles explore [<id>]          AI-guided wizard with a review step (needs a terminal)
+aab principles enrich                  Fill only the empty fields, principle by principle
+aab principles session start|reply|accept|skip|edit|save
+                                       The explorer one command at a time (for agents/scripts)
 
 aab ui [--port 3737] [--bind 127.0.0.1] [--no-open]
                                        Start the local web dashboard
@@ -216,6 +231,8 @@ Everything supports `--workspace <id>`, `--json`, `--debug`, `--log-level <lvl>`
   prompts.json                                 user prompt overrides
   discussions/<discussion-id>.json             one file per discussion
   decision-sessions/<id>.json                  decision-coach sessions
+  decisions/<decision-id>.json                 tracked decisions + outcomes (Decision Intelligence)
+  calibration/YYYY-MM-DD.jsonl                 per-day Brier/log calibration ledger
   sparring/<discussion-id>/<session-id>.json   1:1 deep dives
   skill-runs/<action-item-id>/<run-id>.json    skill-generation runs
   token-usage/YYYY-MM-DD.jsonl                 per-day token + cost log

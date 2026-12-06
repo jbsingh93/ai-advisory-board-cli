@@ -8,7 +8,7 @@
  * the frontmatter).
  */
 import slugify from 'slugify';
-import type { ConversationSummary, Discussion, Response } from '../storage/types.js';
+import type { BoardVerdict, ConversationSummary, Discussion, Response } from '../storage/types.js';
 
 export function renderDiscussionMarkdown(d: Discussion): string {
   const lines: string[] = [];
@@ -51,6 +51,11 @@ export function renderDiscussionMarkdown(d: Discussion): string {
   // user's words (their framing, follow-ups, and HITL answers) for durable
   // facts about them and their business — distinct from advisor opinion.
   lines.push(...renderUserInputSection(d));
+
+  // ---------- Board Verdict (if present) — pinned above the rounds ----------
+  if (d.verdict) {
+    lines.push(...renderVerdictSection(d.verdict));
+  }
 
   // ---------- Summary (if present) ----------
   if (d.summary) {
@@ -153,6 +158,74 @@ function renderUserInputSection(d: Discussion): string[] {
     out.push(`- **User said:** ${reply.replace(/\n+/g, ' ')}`);
   }
 
+  out.push('');
+  return out;
+}
+
+function renderVerdictSection(v: BoardVerdict): string[] {
+  const out: string[] = [];
+  out.push('## Board Verdict');
+  out.push('');
+  const split = v.confidence.dispersion >= 20 && v.confidence.panelProbability >= 70 ? ' _(confident but split)_' : '';
+  out.push(`> **Recommendation:** ${v.recommendation}`);
+  out.push('');
+  out.push(
+    `**Confidence:** ${v.confidence.verbalBand} (${v.confidence.panelProbability}%) · dispersion ${v.confidence.dispersion}${split}`,
+  );
+  if (v.confidence.basis) out.push(`*${v.confidence.basis}*`);
+  out.push('');
+  if (v.rationale) {
+    out.push(v.rationale);
+    out.push('');
+  }
+  if (v.alternatives.length > 0) {
+    out.push('### Alternatives');
+    for (const a of v.alternatives) out.push(`- **${a.label}** — what must be true: ${a.whatMustBeTrue || '—'}`);
+    out.push('');
+  }
+  if (v.dissent.length > 0) {
+    out.push('### Dissent');
+    for (const d of v.dissent) {
+      const survived = d.survivedCrossExam ? ' (survived cross-exam)' : '';
+      out.push(`- **${d.memberName || 'Dissent'}:** ${d.position || d.grounds || '—'}${survived}`);
+    }
+    out.push('');
+  }
+  if (v.premortem.failureModes.length > 0) {
+    out.push('### Pre-mortem');
+    for (const f of v.premortem.failureModes) {
+      out.push(`- **${f.mode}**`);
+      if (f.mitigation) out.push(`  - Mitigation: ${f.mitigation}`);
+      if (f.earlyWarningSignpost) out.push(`  - Early warning: ${f.earlyWarningSignpost}`);
+    }
+    out.push('');
+  }
+  if (v.whatWouldChangeThis.length > 0) {
+    out.push('### What would change this');
+    for (const s of v.whatWouldChangeThis) out.push(`- ${s}`);
+    out.push('');
+  }
+  if (v.evaluation && v.evaluation.criteria.length > 0) {
+    out.push('### Options × criteria');
+    out.push('');
+    const header = ['Option', ...v.evaluation.criteria.map((cr) => `${cr.name} (${cr.weight})`), 'Total'];
+    out.push(`| ${header.join(' | ')} |`);
+    out.push(`|${header.map(() => '---').join('|')}|`);
+    const totals = v.evaluation.weightedTotals;
+    const optionNames = Object.keys(totals);
+    v.evaluation.matrix.forEach((row, i) => {
+      const name = optionNames[i] ?? `Option ${i + 1}`;
+      out.push(`| ${escapeTableCell(name)} | ${row.join(' | ')} | ${totals[name] ?? '—'} |`);
+    });
+    if (v.evaluation.weightSensitivityNote) {
+      out.push('');
+      out.push(`*${v.evaluation.weightSensitivityNote}*`);
+    }
+    out.push('');
+  }
+  out.push(`**Weakest link:** ${v.weakestLink.element}${v.weakestLink.note ? ` — ${v.weakestLink.note}` : ''}`);
+  out.push('');
+  out.push(`*Decision-quality (process, not outcome): ${v.decisionQualitySelfRating}/100 · generated ${v.generatedAt}*`);
   out.push('');
   return out;
 }

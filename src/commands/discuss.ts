@@ -28,6 +28,7 @@ import {
   type StartProgressEvent,
 } from '../core/discussion/conversation-flow.js';
 import { summarizeDiscussion } from '../core/discussion/summarize.js';
+import { generateAndPersistVerdict } from '../core/discussion/finalize.js';
 import { resolveBoardMembers } from '../core/boards/resolve-board-members.js';
 import {
   openSparringSession,
@@ -37,6 +38,7 @@ import { injectSparringInsight } from '../core/sparring/inject-insight.js';
 import { memberAgentPath, memberAgentSlug } from '../agents/emit-member-agent.js';
 import type {
   AdvisoryBoardMember,
+  BoardVerdict,
   ConversationSummary,
   Discussion,
   SparringSession,
@@ -57,6 +59,7 @@ export function registerDiscussCommand(program: Command): void {
   registerArchive(discuss);
   registerUnarchive(discuss);
   registerSummarize(discuss);
+  registerVerdict(discuss);
   registerExport(discuss);
   registerSpar(discuss);
   registerInject(discuss);
@@ -717,6 +720,66 @@ function registerSummarize(parent: Command): void {
     });
 }
 
+function registerVerdict(parent: Command): void {
+  parent
+    .command('verdict <idOrShort>')
+    .description('generate or refresh the Board Verdict (decision brief) for a discussion')
+    .option('--force', 'regenerate even if a verdict already exists')
+    .action(async (idOrShort: string, opts: { force?: boolean }) => {
+      const ctx = await openContext(parent);
+      try {
+        const discussion = await resolveDiscussion(ctx.storage, idOrShort);
+        if (discussion.rounds.length === 0) {
+          throw new UserError(
+            'Cannot synthesize a verdict: discussion has no rounds yet.',
+            'Run `aab discuss continue` first.',
+          );
+        }
+        if (discussion.verdict && !opts.force) {
+          if (ctx.json) {
+            process.stdout.write(JSON.stringify({ verdict: discussion.verdict, regenerated: false }, null, 2) + '\n');
+          } else {
+            process.stdout.write(`${c.hint('—')} verdict already exists. Re-run with --force to regenerate.\n`);
+            process.stdout.write(renderVerdict(discussion.verdict));
+          }
+          return;
+        }
+
+        const settings = await ctx.storage.loadSettings();
+        const allMembers = await ctx.storage.loadBoardMembers();
+        const memberMap = new Map(allMembers.map((m) => [m.id, m]));
+        const memberIds =
+          discussion.selectedMemberIds ?? Array.from(new Set(discussion.responses.map((r) => r.memberId)));
+        const members = memberIds
+          .map((id) => memberMap.get(id))
+          .filter((m): m is AdvisoryBoardMember => !!m);
+
+        const sp = spinner('synthesizing board verdict (aggregate → red-team → verdict)...');
+        sp.start();
+        const verdict = await generateAndPersistVerdict({
+          discussion,
+          members,
+          settings,
+          storage: ctx.storage,
+          forceVerdict: true,
+        });
+        if (!verdict) {
+          sp.fail('Verdict generation failed — see logs (run with --debug).');
+          return;
+        }
+        sp.succeed(`Verdict written — ${verdict.confidence.verbalBand} (${verdict.confidence.panelProbability}%).`);
+
+        if (ctx.json) {
+          process.stdout.write(JSON.stringify({ verdict, regenerated: !!opts.force }, null, 2) + '\n');
+        } else {
+          process.stdout.write(renderVerdict(verdict));
+        }
+      } finally {
+        await closeContext(ctx);
+      }
+    });
+}
+
 function registerExport(parent: Command): void {
   parent
     .command('export <idOrShort>')
@@ -1256,6 +1319,47 @@ function renderSummary(s: ConversationSummary): void {
     out.write(`\n${c.bold('Actionable insights:')}\n`);
     for (const p of s.actionableInsights) out.write(`  → ${p}\n`);
   }
+}
+
+function renderVerdict(v: BoardVerdict): string {
+  const out: string[] = [];
+  out.push(`\n${c.brand('● Board Verdict')} ${c.hint(`· ${v.generatedAt.slice(0, 10)}`)}`);
+  out.push(`\n${c.bold('Recommendation:')}`);
+  out.push(`  ${v.recommendation}`);
+  const flag = v.confidence.dispersion >= 20 && v.confidence.panelProbability >= 70 ? c.warn(' · confident but split') : '';
+  out.push(
+    `\n${c.bold('Confidence:')} ${c.cyan(v.confidence.verbalBand)} (${v.confidence.panelProbability}%) ${c.hint(`· dispersion ${v.confidence.dispersion}`)}${flag}`,
+  );
+  if (v.confidence.basis) out.push(c.hint(`  basis: ${v.confidence.basis}`));
+  if (v.rationale) {
+    out.push(`\n${c.bold('Why:')}`);
+    out.push(`  ${v.rationale}`);
+  }
+  if (v.dissent.length > 0) {
+    out.push(`\n${c.bold('Dissent:')}`);
+    for (const d of v.dissent) {
+      const survived = d.survivedCrossExam ? c.warn(' (survived cross-exam)') : '';
+      out.push(`  ${c.warn('!')} ${d.memberName}: ${d.position || d.grounds || '—'}${survived}`);
+    }
+  }
+  if (v.premortem.failureModes.length > 0) {
+    out.push(`\n${c.bold('Pre-mortem:')}`);
+    for (const f of v.premortem.failureModes) {
+      out.push(`  ✗ ${f.mode}`);
+      if (f.mitigation) out.push(c.hint(`      mitigation: ${f.mitigation}`));
+      if (f.earlyWarningSignpost) out.push(c.hint(`      signpost: ${f.earlyWarningSignpost}`));
+    }
+  }
+  if (v.whatWouldChangeThis.length > 0) {
+    out.push(`\n${c.bold('What would change this:')}`);
+    for (const s of v.whatWouldChangeThis) out.push(`  → ${s}`);
+  }
+  out.push(
+    `\n${c.bold('Weakest link:')} ${c.magenta(v.weakestLink.element)}${v.weakestLink.note ? ` — ${v.weakestLink.note}` : ''}`,
+  );
+  out.push(c.hint(`\nDecision-quality (process, not outcome): ${v.decisionQualitySelfRating}/100`));
+  out.push('');
+  return out.join('\n');
 }
 
 function renderListRow(d: Discussion): string {

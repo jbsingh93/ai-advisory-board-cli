@@ -4,6 +4,8 @@ import {
   applyStep,
   buildExplorerSystemPrompt,
   extractSuggested,
+  missingSteps,
+  parseStepList,
   __test,
 } from '../principle-explorer.js';
 
@@ -119,6 +121,47 @@ describe('extractSuggested', () => {
   });
   it('returns undefined when no synthesis line present', () => {
     expect(extractSuggested('Just a question, no synthesis here.', 'behavior')).toBeUndefined();
+  });
+  it('keeps every numbered item when the model puts blank lines between them', () => {
+    const reply =
+      '**Suggested Trigger Questions:**\n\n1. Am I avoiding the data?\n\n2. Would I bet money on this?\n\n3. Who disagrees?\n\nDo these fit?';
+    expect(extractSuggested(reply, 'triggers')).toBe(
+      '1. Am I avoiding the data?\n\n2. Would I bet money on this?\n\n3. Who disagrees?',
+    );
+    expect(parseNumberedList(extractSuggested(reply, 'triggers') ?? '')).toEqual([
+      'Am I avoiding the data?',
+      'Would I bet money on this?',
+      'Who disagrees?',
+    ]);
+  });
+  it('handles CRLF line endings and bullet lists', () => {
+    const reply = '**Suggested Examples:**\r\n- Hired too fast in May\r\n\r\n- Kept a client too long\r\n\r\nRight?';
+    expect(parseNumberedList(extractSuggested(reply, 'examples') ?? '')).toEqual([
+      'Hired too fast in May',
+      'Kept a client too long',
+    ]);
+  });
+  it('stops at the next bold header', () => {
+    const reply = '**Suggested Behavior:** Act on facts.\n**Why:** because.';
+    expect(extractSuggested(reply, 'behavior')).toBe('Act on facts.');
+  });
+});
+
+describe('missingSteps', () => {
+  it('lists empty fields and never priority', () => {
+    expect(missingSteps({ behavior: '', priority: 5 })).toEqual(['behavior', 'antipattern', 'triggers', 'examples']);
+    expect(
+      missingSteps({ behavior: 'x', antiPattern: 'y', triggerQuestions: ['q'], examples: [] }),
+    ).toEqual(['examples']);
+  });
+});
+
+describe('parseStepList', () => {
+  it('accepts aliases and returns canonical order', () => {
+    expect(parseStepList('examples, anti-pattern,trigger')).toEqual(['antipattern', 'triggers', 'examples']);
+  });
+  it('rejects unknown steps', () => {
+    expect(() => parseStepList('behavior,vibes')).toThrow(/vibes/);
   });
 });
 

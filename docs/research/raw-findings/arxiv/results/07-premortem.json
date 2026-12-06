@@ -1,0 +1,400 @@
+{
+  "query": "abs:\"pre-mortem\" OR abs:\"prospective hindsight\" OR abs:\"second-order\" OR abs:\"real options\" OR abs:\"game-theoretic\" AND abs:\"decision\"",
+  "count": 20,
+  "results": [
+    {
+      "id": "http://arxiv.org/abs/2106.00214v3",
+      "title": "Game-Theoretic Frameworks for Epidemic Spreading and Human Decision Making: A Review",
+      "authors": [
+        "Yunhan Huang",
+        "Quanyan Zhu"
+      ],
+      "published": "2021-06-01T04:05:27Z",
+      "updated": "2021-12-09T18:23:36Z",
+      "summary": "This review presents and reviews various solved and open problems in developing, analyzing, and mitigating epidemic spreading processes under human decision-making. We provide a review of a range of epidemic models and explain the pros and cons of different epidemic models. We exhibit the art of coupling epidemic models and decision models in the existing literature. {More specifically, we provide answers to fundamental questions in human decision-making amid epidemics, including what interventions to take to combat the disease, who are decision-makers, when to take interventions, and how to make interventions.} Among many decision models, game-theoretic models have become increasingly crucial in modeling human responses/behavior amid epidemics in the last decade. In this review, we motivate the game-theoretic approach to human decision-making amid epidemics. This review provides an overview of the existing literature by developing a multi-dimensional taxonomy, which categorizes existing literature based on multiple dimensions, including 1) types of games, such as differential games, stochastic games, evolutionary games, and static games; 2) types of interventions, such as social distancing, vaccination, quarantine, taking antidotes, etc.; 3) the types of decision-makers, such as individuals, adversaries, and central authorities at different hierarchical levels. A fine-grained dynamic game framework is proposed to capture the essence of game-theoretic decision-making amid epidemics. We showcase three representative {frameworks} with unique ways of integrating game-theoretic decision-making into the epidemic models from a vast body of literature. {Each of the three framework has a unique way of modeling, conducting analytical analysis, and deriving results.} In the end, we identify several main open problems and research gaps left to be addressed and filled.",
+      "primary_category": "eess.SY",
+      "categories": [
+        "eess.SY",
+        "cs.GT"
+      ],
+      "pdf": "https://arxiv.org/pdf/2106.00214v3",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/1812.01267v3",
+      "title": "A Game-Theoretic Learning Framework for Multi-Agent Intelligent Wireless Networks",
+      "authors": [
+        "Ximing Wang",
+        "Jinlong Wang",
+        "Jin Chen",
+        "Yijun Yang",
+        "Lijun Kong",
+        "Xin Liu",
+        "Luliang Jia",
+        "Yuhua Xu"
+      ],
+      "published": "2018-12-04T08:20:15Z",
+      "updated": "2019-04-17T00:28:49Z",
+      "summary": "In this article, we introduce a game-theoretic learning framework for the multi-agent wireless network. By combining learning in artificial intelligence (AI) with game theory, several promising properties emerge such as obtaining high payoff in the unknown and dynamic environment, coordinating the actions of agents and making the adversarial decisions with the existence of malicious users. Unfortunately, there is no free lunch. To begin with, we discuss the connections between learning in AI and game theory mainly in three levels, i.e., pattern recognition, prediction and decision making. Then, we discuss the challenges and requirements of the combination for the intelligent wireless network, such as constrained capabilities of agents, incomplete information obtained from the environment and the distributed, dynamically scalable and heterogeneous characteristics of wireless network. To cope with these, we propose a game-theoretic learning framework for the wireless network, including the internal coordination (resource optimization) and external adversarial decision-making (anti-jamming). Based on the framework, we introduce several attractive game-theoretic learning methods combining with the typical applications that we have proposed. What's more, we developed a real-life testbed for the multi-agent anti-jamming problem based on the game-theoretic learning framework. The experiment results verify the effectiveness of the proposed game-theoretic learning method.",
+      "primary_category": "cs.GT",
+      "categories": [
+        "cs.GT"
+      ],
+      "pdf": "https://arxiv.org/pdf/1812.01267v3",
+      "comment": "Because the authors have a conflict of interest, the manuscript is withdrawal"
+    },
+    {
+      "id": "http://arxiv.org/abs/1702.06189v2",
+      "title": "A Graphical Evolutionary Game Approach to Social Learning",
+      "authors": [
+        "Xuanyu Cao",
+        "K. J. Ray Liu"
+      ],
+      "published": "2017-02-20T21:54:26Z",
+      "updated": "2017-04-10T17:32:29Z",
+      "summary": "In this work, we study the social learning problem, in which agents of a networked system collaborate to detect the state of the nature based on their private signals. A novel distributed graphical evolutionary game theoretic learning method is proposed. In the proposed game-theoretic method, agents only need to communicate their binary decisions rather than the real-valued beliefs with their neighbors, which endows the method with low communication complexity. Under mean field approximations, we theoretically analyze the steady state equilibria of the game and show that the evolutionarily stable states (ESSs) coincide with the decisions of the benchmark centralized detector. Numerical experiments are implemented to confirm the effectiveness of the proposed game-theoretic learning method.",
+      "primary_category": "cs.GT",
+      "categories": [
+        "cs.GT"
+      ],
+      "pdf": "https://arxiv.org/pdf/1702.06189v2",
+      "comment": "accepted by IEEE SPL"
+    },
+    {
+      "id": "http://arxiv.org/abs/2410.13587v1",
+      "title": "A Sequential Game Framework for Target Tracking",
+      "authors": [
+        "Daniel Leal",
+        "Ngoc Hung Nguyen",
+        "Alex Skvortsov",
+        "Sanjeev Arulampalam",
+        "Mahendra Piraveenan"
+      ],
+      "published": "2024-10-17T14:22:51Z",
+      "updated": "2024-10-17T14:22:51Z",
+      "summary": "This paper investigates the application of game-theoretic principles combined with advanced Kalman filtering techniques to enhance maritime target tracking systems. Specifically, the paper presents a two-player, imperfect information, non-cooperative, sequential game framework for optimal decision making for a tracker and an evader. The paper also investigates the effectiveness of this game-theoretic decision making framework by comparing it with single-objective optimisation methods based on minimising tracking uncertainty. Rather than modelling a zero-sum game between the tracker and the evader, which presupposes the availability of perfect information, in this paper we model both the tracker and the evader as playing separate zero-sum games at each time step with an internal (and imperfect) model of the other player. The study defines multi-faceted winning criteria for both tracker and evader, and computes winning percentages for both by simulating their interaction for a range of speed ratios. The results indicate that game theoretic decision making improves the win percentage of the tracker compared to traditional covariance minimization procedures in all cases, regardless of the speed ratios and the actions of the evader. In the case of the evader, we find that a simpler linear escape action is most effective for the evader in most scenarios. Overall, the results indicate that the presented sequential-game based decision making framework significantly improves win percentages for a player in scenarios where that player does not have inherent advantages in terms of starting position, speed ratio, or available time (to track / escape), highlighting that game theoretic decision making is particularly useful in scenarios where winning by using more traditional decision making procedures is highly unlikely.",
+      "primary_category": "cs.GT",
+      "categories": [
+        "cs.GT"
+      ],
+      "pdf": "https://arxiv.org/pdf/2410.13587v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2502.21248v1",
+      "title": "Digital Doppelgangers: Ethical and Societal Implications of Pre-Mortem AI Clones",
+      "authors": [
+        "Vijayalaxmi Methuku",
+        "Praveen Kumar Myakala"
+      ],
+      "published": "2025-02-28T17:18:38Z",
+      "updated": "2025-02-28T17:18:38Z",
+      "summary": "The rapid advancement of generative AI has enabled the creation of pre-mortem digital twins, AI-driven replicas that mimic the behavior, personality, and knowledge of living individuals. These digital doppelgangers serve various functions, including enhancing productivity, enabling creative collaboration, and preserving personal legacies. However, their development raises critical ethical, legal, and societal concerns. Issues such as identity fragmentation, psychological effects on individuals and their social circles, and the risks of unauthorized cloning and data exploitation demand careful examination. Additionally, as these AI clones evolve into more autonomous entities, concerns about consent, ownership, and accountability become increasingly complex. This paper differentiates pre-mortem AI clones from post-mortem generative ghosts, examining their unique ethical and legal implications. We explore key challenges, including the erosion of personal identity, the implications of AI agency, and the regulatory gaps in digital rights and privacy laws. Through a research-driven approach, we propose a framework for responsible AI governance, emphasizing identity preservation, consent mechanisms, and autonomy safeguards. By aligning technological advancements with societal values, this study contributes to the growing discourse on AI ethics and provides policy recommendations for the ethical deployment of pre-mortem AI clones.",
+      "primary_category": "cs.CY",
+      "categories": [
+        "cs.CY"
+      ],
+      "pdf": "https://arxiv.org/pdf/2502.21248v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/1011.1172v1",
+      "title": "Logics and Games for True Concurrency",
+      "authors": [
+        "Julian Gutierrez"
+      ],
+      "published": "2010-11-04T14:31:46Z",
+      "updated": "2010-11-04T14:31:46Z",
+      "summary": "We study the underlying mathematical properties of various partial order models of concurrency based on transition systems, Petri nets, and event structures, and show that the concurrent behaviour of these systems can be captured in a uniform way by two simple and general dualities of local behaviour. Such dualities are used to define new mu-calculi and logic games for the analysis of concurrent systems with partial order semantics. Some results of this work are: the definition of a number of mu-calculi which, in some classes of systems, induce the same identifications as some of the best known bisimulation equivalences for concurrency; and the definition of (infinite) higher-order logic games for bisimulation and model-checking, where the players of the games are given (local) monadic second-order power on the sets of elements they are allowed to play. More specifically, we show that our games are sound and complete, and therefore, determined; moreover, they are decidable in the finite case and underpin novel decision procedures for bisimulation and model-checking. Since these mu-calculi and logic games generalise well-known fixpoint logics and game-theoretic decision procedures for concurrent systems with interleaving semantics, the results herein give some of the groundwork for the design of a logic-based, game-theoretic framework for studying, in a uniform way, several concurrent systems regardless of whether they have an interleaving or a partial order semantics.",
+      "primary_category": "cs.LO",
+      "categories": [
+        "cs.LO"
+      ],
+      "pdf": "https://arxiv.org/pdf/1011.1172v1",
+      "comment": "Technical report (LFCS, School of Informatics, University of Edinburgh)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2603.28286v2",
+      "title": "Competitor-aware Race Management for Electric Endurance Racing",
+      "authors": [
+        "Wytze de Vries",
+        "Erik van den Eshof",
+        "Jorn van Kampen",
+        "Mauro Salazar"
+      ],
+      "published": "2026-03-30T11:08:32Z",
+      "updated": "2026-05-12T14:09:48Z",
+      "summary": "Electric endurance racing is characterized by severe energy constraints and strong aerodynamic interactions. Determining race-winning policies therefore becomes a fundamentally multi-agent, game-theoretic problem. These policies must jointly govern low-level driver inputs as well as high-level strategic decisions, including energy management and charging. This paper proposes a bi-level framework for competitor-aware race management that combines game-theoretic optimal control with reinforcement learning. At the lower level, a multi-agent game-theoretic optimal control problem is solved to capture aerodynamic effects and asymmetric collision-avoidance constraints inspired by motorsport rules. Using this single-lap problem as the environment, reinforcement learning agents are trained to allocate battery energy and schedule pit stops over an entire race. The framework is demonstrated in a two-agent, 45-lap simulated race. The results show that effective exploitation of aerodynamic interactions is decisive for race outcome, with strategies that prioritize finishing position differing fundamentally from single-agent, minimum-time approaches.",
+      "primary_category": "eess.SY",
+      "categories": [
+        "eess.SY"
+      ],
+      "pdf": "https://arxiv.org/pdf/2603.28286v2",
+      "comment": "8 pages, 6 figures, accepted for presentation at ITSC 2026"
+    },
+    {
+      "id": "http://arxiv.org/abs/2603.19556v1",
+      "title": "Planning Autonomous Vehicle Maneuvering in Work Zones Through Game-Theoretic Trajectory Generation",
+      "authors": [
+        "Mayar Nour",
+        "Atrisha Sarkar",
+        "Mohamed H. Zaki"
+      ],
+      "published": "2026-03-20T01:48:14Z",
+      "updated": "2026-03-20T01:48:14Z",
+      "summary": "Work zone navigation remains one of the most challenging manoeuvres for autonomous vehicles (AVs), where constrained geometries and unpredictable traffic patterns create a high-risk environment. Despite extensive research on AV trajectory planning, few studies address the decision-making required to navigate work zones safely. This paper proposes a novel game-theoretic framework for trajectory generation and control to enhance the safety of lane changes in a work zone environment. By modelling the lane change manoeuvre as a non-cooperative game between vehicles, we use a game-theoretic planner to generate trajectories that balance safety, progress, and traffic stability. The simulation results show that the proposed game-theoretic model reduces the frequency of conflicts by 35 percent and decreases the probability of high risk safety events compared to traditional vehicle behaviour planning models in safety-critical highway work-zone scenarios.",
+      "primary_category": "cs.MA",
+      "categories": [
+        "cs.MA"
+      ],
+      "pdf": "https://arxiv.org/pdf/2603.19556v1",
+      "comment": "This work has been submitted to the IEEE for possible publication"
+    },
+    {
+      "id": "http://arxiv.org/abs/1805.09686v1",
+      "title": "Forecasting the sustainable status of the labor market in agriculture",
+      "authors": [
+        "O. A. Malafeyev",
+        "V. E. Onishenko",
+        "I. V. Zaytseva"
+      ],
+      "published": "2018-05-23T10:18:45Z",
+      "updated": "2018-05-23T10:18:45Z",
+      "summary": "In this article, a game-theoretic model is constructed that is related to the problem of optimal assignments. Examples are considered. A compromise point is found, the Nash equilibriums and the decision of the Nash arbitration scheme are constructed.",
+      "primary_category": "econ.GN",
+      "categories": [
+        "econ.GN"
+      ],
+      "pdf": "https://arxiv.org/pdf/1805.09686v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2103.07910v2",
+      "title": "Decision Making of Connected Automated Vehicles at An Unsignalized Roundabout Considering Personalized Driving Behaviours",
+      "authors": [
+        "Peng Hang",
+        "Chao Huang",
+        "Zhongxu Hu",
+        "Yang Xing",
+        "Chen Lv"
+      ],
+      "published": "2021-03-14T12:35:04Z",
+      "updated": "2021-04-09T08:53:02Z",
+      "summary": "To improve the safety and efficiency of the intelligent transportation system, particularly in complex urban scenarios, in this paper a game theoretic decision-making framework is designed for connected automated vehicles (CAVs) at unsignalized roundabouts considering their personalized driving behaviours. Within the decision-making framework, a motion prediction module is designed and optimized using model predictive control (MPC) to enhance the effectiveness and accuracy of the decision-making algorithm. Besides, the payoff function of decision making is defined with the consideration of vehicle safety, ride comfort and travel efficiency. Additionally, the constraints of the decision-making problem are constructed. Based on the established decision-making model, Stackelberg game and grand coalition game approaches are adopted to address the decision making of CAVs at an unsignalized roundabout. Three testing cases considering personalized driving behaviours are carried out to verify the performance of the developed decision-making algorithms. The testing results show that the proposed game theoretic decision-making framework is able to make safe and reasonable decisions for CAVs in the complex urban scenarios, validating its feasibility and effectiveness. Stackelberg game approach shows its advantage in guaranteeing personalized driving objectives of individuals, while the grand coalition game approach is advantageous regarding the efficiency improvement of the transportation system.",
+      "primary_category": "eess.SY",
+      "categories": [
+        "eess.SY"
+      ],
+      "pdf": "https://arxiv.org/pdf/2103.07910v2",
+      "comment": "This paper has been accepetd by IEEE Transactions on Vehicular Technology"
+    },
+    {
+      "id": "http://arxiv.org/abs/1703.08636v1",
+      "title": "Informational Substitutes",
+      "authors": [
+        "Yiling Chen",
+        "Bo Waggoner"
+      ],
+      "published": "2017-03-25T01:37:23Z",
+      "updated": "2017-03-25T01:37:23Z",
+      "summary": "We propose definitions of substitutes and complements for pieces of information (\"signals\") in the context of a decision or optimization problem, with game-theoretic and algorithmic applications. In a game-theoretic context, substitutes capture diminishing marginal value of information to a rational decision maker. We use the definitions to address the question of how and when information is aggregated in prediction markets. Substitutes characterize \"best-possible\" equilibria with immediate information aggregation, while complements characterize \"worst-possible\", delayed aggregation. Game-theoretic applications also include settings such as crowdsourcing contests and Q\\&A forums. In an algorithmic context, where substitutes capture diminishing marginal improvement of information to an optimization problem, substitutes imply efficient approximation algorithms for a very general class of (adaptive) information acquisition problems. In tandem with these broad applications, we examine the structure and design of informational substitutes and complements. They have equivalent, intuitive definitions from disparate perspectives: submodularity, geometry, and information theory. We also consider the design of scoring rules or optimization problems so as to encourage substitutability or complementarity, with positive and negative results. Taken as a whole, the results give some evidence that, in parallel with substitutable items, informational substitutes play a natural conceptual and formal role in game theory and algorithms.",
+      "primary_category": "cs.GT",
+      "categories": [
+        "cs.GT"
+      ],
+      "pdf": "https://arxiv.org/pdf/1703.08636v1",
+      "comment": "Full version of FOCS 2016 paper. Single-column, 61 pages (48 main text, 13 references and appendix)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2606.05002v1",
+      "title": "GARL: Game-Theoretic Reinforcement Learning for Multi-Agent Strategic Prioritisation",
+      "authors": [
+        "Yuxiao Ye",
+        "Yiwen Zhang",
+        "Huiyuan Xie",
+        "Yuqin Huang",
+        "Zhiyuan Liu"
+      ],
+      "published": "2026-06-03T15:19:55Z",
+      "updated": "2026-06-03T15:19:55Z",
+      "summary": "LLM-based multi-agent systems are increasingly used for strategic decision-making tasks. In such settings, performance depends not only on individual model capabilities, but also on the policies by which agents interact and adapt. Multi-agent reinforcement learning can optimise these interaction policies, but its reward design often remains task-specific and weakly grounded in interaction structure. To address this gap, we propose GARL, a GAme-theoretic Reinforcement Learning framework for multi-agent strategic prioritisation. GARL formalises strategic prioritisation as a two-stage game: competing agents first allocate strategic resources over a shared candidate set, and a higher-level arbiter then produces the final ranking. The resulting game-theoretic utilities are converted into role-specific reinforcement signals, allowing policy optimisation to be guided by structured interaction. We instantiate GARL on issues-in-dispute ranking, where the goal is to prioritise core issues in legal proceedings. Experiments show that GARL improves ranking performance, enables small open-source LLMs to become competitive with a strong closed-source LLM under the same candidate-ranking setting, and yields gains in legal-domain competence and broader strategic decision-making. Overall, GARL demonstrates how game-theoretic interaction structure can be turned into reinforcement-learning objectives, providing a principled approach to policy optimisation in multi-agent strategic prioritisation.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2606.05002v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2411.05990v2",
+      "title": "Game-theoretic LLM: Agent Workflow for Negotiation Games",
+      "authors": [
+        "Wenyue Hua",
+        "Ollie Liu",
+        "Lingyao Li",
+        "Alfonso Amayuelas",
+        "Julie Chen",
+        "Lucas Jiang",
+        "Mingyu Jin",
+        "Lizhou Fan",
+        "Fei Sun",
+        "William Wang",
+        "Xintong Wang",
+        "Yongfeng Zhang"
+      ],
+      "published": "2024-11-08T22:02:22Z",
+      "updated": "2024-11-12T05:46:46Z",
+      "summary": "This paper investigates the rationality of large language models (LLMs) in strategic decision-making contexts, specifically within the framework of game theory. We evaluate several state-of-the-art LLMs across a spectrum of complete-information and incomplete-information games. Our findings reveal that LLMs frequently deviate from rational strategies, particularly as the complexity of the game increases with larger payoff matrices or deeper sequential trees. To address these limitations, we design multiple game-theoretic workflows that guide the reasoning and decision-making processes of LLMs. These workflows aim to enhance the models' ability to compute Nash Equilibria and make rational choices, even under conditions of uncertainty and incomplete information. Experimental results demonstrate that the adoption of these workflows significantly improves the rationality and robustness of LLMs in game-theoretic tasks. Specifically, with the workflow, LLMs exhibit marked improvements in identifying optimal strategies, achieving near-optimal allocations in negotiation scenarios, and reducing susceptibility to exploitation during negotiations. Furthermore, we explore the meta-strategic considerations of whether it is rational for agents to adopt such workflows, recognizing that the decision to use or forgo the workflow constitutes a game-theoretic issue in itself. Our research contributes to a deeper understanding of LLMs' decision-making capabilities in strategic contexts and provides insights into enhancing their rationality through structured workflows. The findings have implications for the development of more robust and strategically sound AI agents capable of navigating complex interactive environments. Code and data supporting this study are available at \\url{https://github.com/Wenyueh/game_theory}.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.GT",
+        "cs.LG",
+        "cs.MA"
+      ],
+      "pdf": "https://arxiv.org/pdf/2411.05990v2",
+      "comment": "45 pages, 12 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2207.00159v1",
+      "title": "Game-theoretic Learning Anti-jamming Approaches in Wireless Networks",
+      "authors": [
+        "Luliang Jia",
+        "Nan Qi",
+        "Feihuang Chu",
+        "Shengliang Fang",
+        "Ximing Wang",
+        "Shuli Ma",
+        "Shuo Feng"
+      ],
+      "published": "2022-06-20T14:35:31Z",
+      "updated": "2022-06-20T14:35:31Z",
+      "summary": "In this article, the anti-jamming communication problem is investigated from a game-theoretic learning perspective. By exploring and analyzing intelligent anti-jamming communication, we present the characteristics of jammers and the requirements of an intelligent anti-jamming approach. Such approach is required of self-sensing, self-decision making, self-coordination, self-evaluation, and learning ability. Then, a game-theoretic learning anti-jamming (GTLAJ) paradigm is proposed, and its framework and challenges of GTLAJ are introduced. Moreover, through three cases, i.e., Stackelberg anti-jamming game, Markov anti-jamming game and hypergraph-based anti-jamming game, different anti-jamming game models and applications are discussed, and some future directions are presented.",
+      "primary_category": "cs.NI",
+      "categories": [
+        "cs.NI",
+        "cs.GT"
+      ],
+      "pdf": "https://arxiv.org/pdf/2207.00159v1",
+      "comment": "Published in IEEE Communcations Magazine"
+    },
+    {
+      "id": "http://arxiv.org/abs/2004.10950v3",
+      "title": "A Game-Theoretic Utility Network for Cooperative Multi-Agent Decisions in Adversarial Environments",
+      "authors": [
+        "Qin Yang",
+        "Ramviyas Parasuraman"
+      ],
+      "published": "2020-04-23T03:02:28Z",
+      "updated": "2021-07-31T17:37:51Z",
+      "summary": "Underlying relationships among multi-agent systems (MAS) in hazardous scenarios can be represented as Game-theoretic models. We measure the performance of MAS achieving tasks from the perspective of balancing success probability and system costs. This paper proposes a new network-based model called Game-theoretic Utility Tree (GUT), which decomposes high-level strategies into executable low-level actions for cooperative MAS decisions. This is combined with a new payoff measure based on agent needs for real-time strategy games. We present an Explore game domain to evaluate GUT against the state-of-the-art QMIX decision-making method. Conclusive results on extensive numerical simulations indicate that GUT can organize more complex relationships among MAS cooperation, helping the group achieve challenging tasks with lower costs and a higher winning rate.",
+      "primary_category": "cs.MA",
+      "categories": [
+        "cs.MA"
+      ],
+      "pdf": "https://arxiv.org/pdf/2004.10950v3",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2510.08872v3",
+      "title": "GTAlign: Game-Theoretic Alignment of LLM Assistants for Social Welfare",
+      "authors": [
+        "Siqi Zhu",
+        "David Zhang",
+        "Pedro Cisneros-Velarde",
+        "Jiaxuan You"
+      ],
+      "published": "2025-10-10T00:05:14Z",
+      "updated": "2025-11-03T18:54:17Z",
+      "summary": "Large Language Models (LLMs) have achieved remarkable progress in reasoning, yet sometimes produce responses that are suboptimal for users in tasks such as writing, information seeking, or providing practical guidance. Conventional alignment practices typically assume that maximizing model reward also maximizes user welfare, but this assumption frequently fails in practice: models may over-clarify or generate overly verbose reasoning when users prefer concise answers. Such behaviors resemble the prisoner's dilemma, where individually rational choices lead to socially suboptimal outcomes. The fundamental challenge is the lack of a principled decision making mechanism that mutually benefits both the LLM and the user. We propose Game-Theoretic Alignment (GTAlign), an alignment framework that integrates game-theoretic decision making into both reasoning and training. During reasoning, the model explicitly treats user-LLM interaction as a strategic game: it constructs payoff matrices within its reasoning chain to estimate welfare for both itself and the user, and then selects actions that are mutually beneficial. During training, we introduce a social welfare reward that reinforces cooperative responses, aligning model behavior with socially efficient outcomes. In addition, we introduce an inference technique that leverages game-theoretic reasoning to dynamically adapt LLM's response when pricing policies of LLM service change. Extensive experiments demonstrate that GTAlign substantially improves reasoning efficiency, answer quality, and social welfare compared to baselines across diverse tasks. The code is available at https://github.com/ulab-uiuc/GTAlign .",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.GT",
+        "cs.HC",
+        "cs.LG",
+        "cs.MA"
+      ],
+      "pdf": "https://arxiv.org/pdf/2510.08872v3",
+      "comment": "31 pages, 6 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2509.04537v3",
+      "title": "Emergent Social Dynamics of LLM Agents in the El Farol Bar Problem",
+      "authors": [
+        "Ryosuke Takata",
+        "Atsushi Masumori",
+        "Takashi Ikegami"
+      ],
+      "published": "2025-09-04T08:09:42Z",
+      "updated": "2025-09-17T13:45:52Z",
+      "summary": "We investigate the emergent social dynamics of Large Language Model (LLM) agents in a spatially extended El Farol Bar problem, observing how they autonomously navigate this classic social dilemma. As a result, the LLM agents generated a spontaneous motivation to go to the bar and changed their decision making by becoming a collective. We also observed that the LLM agents did not solve the problem completely, but rather behaved more like humans. These findings reveal a complex interplay between external incentives (prompt-specified constraints such as the 60% threshold) and internal incentives (culturally-encoded social preferences derived from pre-training), demonstrating that LLM agents naturally balance formal game-theoretic rationality with social motivations that characterize human behavior. These findings suggest that a new model of group decision making, which could not be handled in the previous game-theoretic problem setting, can be realized by LLM agents.",
+      "primary_category": "cs.MA",
+      "categories": [
+        "cs.MA",
+        "cs.AI",
+        "cs.CY"
+      ],
+      "pdf": "https://arxiv.org/pdf/2509.04537v3",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/1409.4878v5",
+      "title": "On the equivalence between non-factorizable mixed-strategy classical games and quantum games",
+      "authors": [
+        "Azhar Iqbal",
+        "James M. Chappell",
+        "Derek Abbott"
+      ],
+      "published": "2014-09-17T06:44:14Z",
+      "updated": "2015-09-11T06:20:58Z",
+      "summary": "A game-theoretic setting provides a mathematical basis for analysis of strategic interaction among competing agents and provides insights into both classical and quantum decision theory and questions of strategic choice. An outstanding mathematical question, is to understand the conditions under which a classical game-theoretic setting can be transformed to a quantum game, and under which conditions there is an equivalence. In this paper, we consider quantum games as those that allow non-factorizable probabilities. We discuss two approaches for obtaining a non-factorizable game and study the outcome of such games. We demonstrate how the standard version of a quantum game can be analyzed as a non-factorizable game and determine the limitations of our approach.",
+      "primary_category": "quant-ph",
+      "categories": [
+        "quant-ph"
+      ],
+      "pdf": "https://arxiv.org/pdf/1409.4878v5",
+      "comment": "Revised, 15 pages"
+    },
+    {
+      "id": "http://arxiv.org/abs/2202.07691v3",
+      "title": "The Design and Analysis of a Mobility Game",
+      "authors": [
+        "Ioannis Vasileios Chremos",
+        "Andreas A. Malikopoulos"
+      ],
+      "published": "2022-02-15T19:45:49Z",
+      "updated": "2022-12-14T08:05:55Z",
+      "summary": "In this paper, we study a routing and travel-mode choice problem for mobility systems with a multimodal transportation network as a ``mobility game\" with coupled action sets. We develop a game-theoretic framework to study the impact on efficiency of the travelers' behavioral decision-making. In our framework, we introduce a mobility ``pricing mechanism,\" in which we model traffic congestion using linear cost functions while also considering the waiting times at different transport hubs. We show that the travelers' selfish actions lead to a pure-strategy Nash equilibrium. We then perform a Price of Anarchy analysis to establish that the mobility system's inefficiencies remain relatively low as the number of travelers increases. We deviate from the standard game-theoretic analysis of decision-making by extending our modeling framework to capture the subjective behavior of travelers using prospect theory. Finally, we provide a simulation study as a proof of concept for our proposed mobility game.",
+      "primary_category": "cs.GT",
+      "categories": [
+        "cs.GT",
+        "eess.SY"
+      ],
+      "pdf": "https://arxiv.org/pdf/2202.07691v3",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2005.11064v2",
+      "title": "Human-Like Decision Making for Autonomous Driving: A Noncooperative Game Theoretic Approach",
+      "authors": [
+        "Peng Hang",
+        "Chen Lv",
+        "Yang Xing",
+        "Chao Huang",
+        "Zhongxu Hu"
+      ],
+      "published": "2020-05-22T09:00:00Z",
+      "updated": "2020-09-23T03:58:55Z",
+      "summary": "Considering that human-driven vehicles and autonomous vehicles (AVs) will coexist on roads in the future for a long time, how to merge AVs into human drivers traffic ecology and minimize the effect of AVs and their misfit with human drivers, are issues worthy of consideration. Moreover, different passengers have different needs for AVs, thus, how to provide personalized choices for different passengers is another issue for AVs. Therefore, a human-like decision making framework is designed for AVs in this paper. Different driving styles and social interaction characteristics are formulated for AVs regarding driving safety, ride comfort and travel efficiency, which are considered in the modeling process of decision making. Then, Nash equilibrium and Stackelberg game theory are applied to the noncooperative decision making. In addition, potential field method and model predictive control (MPC) are combined to deal with the motion prediction and planning for AVs, which provides predicted motion information for the decision-making module. Finally, two typical testing scenarios of lane change, i.e., merging and overtaking, are carried out to evaluate the feasibility and effectiveness of the proposed decision-making framework considering different human-like behaviors. Testing results indicate that both the two game theoretic approaches can provide reasonable human-like decision making for AVs. Compared with the Nash equilibrium approach, under the normal driving style, the cost value of decision making using the Stackelberg game theoretic approach is reduced by over 20%.",
+      "primary_category": "cs.RO",
+      "categories": [
+        "cs.RO",
+        "eess.SY"
+      ],
+      "pdf": "https://arxiv.org/pdf/2005.11064v2",
+      "comment": "Accepted by IEEE T-ITS"
+    }
+  ]
+}

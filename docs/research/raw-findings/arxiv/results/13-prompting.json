@@ -1,0 +1,446 @@
+{
+  "query": "abs:%22self-refine%22 critique revise language model",
+  "count": 20,
+  "results": [
+    {
+      "id": "http://arxiv.org/abs/2510.24320v1",
+      "title": "Critique-RL: Training Language Models for Critiquing through Two-Stage Reinforcement Learning",
+      "authors": [
+        "Zhiheng Xi",
+        "Jixuan Huang",
+        "Xin Guo",
+        "Boyang Hong",
+        "Dingwen Yang",
+        "Xiaoran Fan",
+        "Shuo Li",
+        "Zehui Chen",
+        "Junjie Ye",
+        "Siyu Yuan",
+        "Zhengyin Du",
+        "Xuesong Yao",
+        "Yufei Xu",
+        "Jiecao Chen",
+        "Rui Zheng",
+        "Tao Gui",
+        "Qi Zhang",
+        "Xuanjing Huang"
+      ],
+      "published": "2025-10-28T11:37:01Z",
+      "updated": "2025-10-28T11:37:01Z",
+      "summary": "Training critiquing language models to assess and provide feedback on model outputs is a promising way to improve LLMs for complex reasoning tasks. However, existing approaches typically rely on stronger supervisors for annotating critique data. To address this, we propose Critique-RL, an online RL approach for developing critiquing language models without stronger supervision. Our approach operates on a two-player paradigm: the actor generates a response, the critic provides feedback, and the actor refines the response accordingly. We first reveal that relying solely on indirect reward signals from the actor's outputs for RL optimization often leads to unsatisfactory critics: while their helpfulness (i.e., providing constructive feedback) improves, the discriminability (i.e., determining whether a response is high-quality or not) remains poor, resulting in marginal performance gains. To overcome this, Critique-RL adopts a two-stage optimization strategy. In stage I, it reinforces the discriminability of the critic with direct rule-based reward signals; in stage II, it introduces indirect rewards based on actor refinement to improve the critic's helpfulness, while maintaining its discriminability via appropriate regularization. Extensive experiments across various tasks and models show that Critique-RL delivers substantial performance improvements. For example, it achieves a 9.02% gain on in-domain tasks and a 5.70% gain on out-of-domain tasks for Qwen2.5-7B, highlighting its potential.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2510.24320v1",
+      "comment": "Preprint, 25 pages, 9 figures. Code: https://github.com/WooooDyy/Critique-RL"
+    },
+    {
+      "id": "http://arxiv.org/abs/2602.00041v2",
+      "title": "Student Perceptions of Large Language Models Use in Self-Reflection and Design Critique in Architecture Studio",
+      "authors": [
+        "Juan David Salazar Rodriguez",
+        "Sam Conrad Joyce",
+        "Nachamma Sockalingam",
+        "Khoo Eng Tat",
+        "Julfendi"
+      ],
+      "published": "2026-01-19T06:38:03Z",
+      "updated": "2026-02-03T01:28:03Z",
+      "summary": "This study investigates the integration of Large Language Models (LLMs) into the feedback mechanisms of the architectural design studio, shifting the focus from generative production to reflective pedagogy. Employing a mixed-methods approach with surveys and semi structured interviews with 22 architecture students at the Singapore University of Technology and De-sign, the research analyzes student perceptions across three distinct feed-back domains: self-reflection, peer critique, and professor-led reviews. The findings reveal that students engage with LLMs not as authoritative in-structors, but as collaborative \"cognitive mirrors\" that scaffold critical thinking. In self-directed learning, LLMs help structure thoughts and over-come the \"blank page\" problem, though they are limited by a lack of contex-tual nuance. In peer critiques, the technology serves as a neutral mediator, mitigating social anxiety and the \"fear of offending\". Furthermore, in high-stakes professor-led juries, students utilize LLMs primarily as post-critique synthesis engines to manage cognitive overload and translate ab-stract academic discourse into actionable design iterations.",
+      "primary_category": "cs.CY",
+      "categories": [
+        "cs.CY",
+        "cs.AI",
+        "cs.HC"
+      ],
+      "pdf": "https://arxiv.org/pdf/2602.00041v2",
+      "comment": "Keywords: Architectural Education, Design Studio Pedagogy, Large Lan-guage Models, Generative AI in Education, Design Critique"
+    },
+    {
+      "id": "http://arxiv.org/abs/2503.21676v2",
+      "title": "How do language models learn facts? Dynamics, curricula and hallucinations",
+      "authors": [
+        "Nicolas Zucchet",
+        "J\u00f6rg Bornschein",
+        "Stephanie Chan",
+        "Andrew Lampinen",
+        "Razvan Pascanu",
+        "Soham De"
+      ],
+      "published": "2025-03-27T16:43:45Z",
+      "updated": "2025-07-24T14:04:20Z",
+      "summary": "Large language models accumulate vast knowledge during pre-training, yet the dynamics governing this acquisition remain poorly understood. This work investigates the learning dynamics of language models on a synthetic factual recall task, uncovering three key findings: First, language models learn in three phases, exhibiting a performance plateau before acquiring precise factual knowledge. Mechanistically, this plateau coincides with the formation of attention-based circuits that support recall. Second, the training data distribution significantly impacts learning dynamics, as imbalanced distributions lead to shorter plateaus. Finally, hallucinations emerge simultaneously with knowledge, and integrating new knowledge into the model through fine-tuning is challenging, as it quickly corrupts its existing parametric memories. Our results emphasize the importance of data distribution in knowledge acquisition and suggest novel data scheduling strategies to accelerate neural network training.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2503.21676v2",
+      "comment": "Accepted at the 2nd Conference on Language Modeling (2025)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2409.02228v1",
+      "title": "Unforgettable Generalization in Language Models",
+      "authors": [
+        "Eric Zhang",
+        "Leshem Chosen",
+        "Jacob Andreas"
+      ],
+      "published": "2024-09-03T18:55:54Z",
+      "updated": "2024-09-03T18:55:54Z",
+      "summary": "When language models (LMs) are trained to forget (or \"unlearn'') a skill, how precisely does their behavior change? We study the behavior of transformer LMs in which tasks have been forgotten via fine-tuning on randomized labels. Such LMs learn to generate near-random predictions for individual examples in the \"training'' set used for forgetting. Across tasks, however, LMs exhibit extreme variability in whether LM predictions change on examples outside the training set. In some tasks (like entailment classification), forgetting generalizes robustly, and causes models to produce uninformative predictions on new task instances; in other tasks (like physical commonsense reasoning and scientific question answering) forgetting affects only the training examples, and models continue to perform the \"forgotten'' task accurately even for examples very similar to those that appeared in the training set. Dataset difficulty is not predictive of whether a behavior can be forgotten; instead, generalization in forgetting is (weakly) predicted by the confidence of LMs' initial task predictions and the variability of LM representations of training data, with low confidence and low variability both associated with greater generalization. Perhaps most surprisingly, random-label forgetting appears to be somewhat insensitive to the contents of the training set: for example, models trained on science questions with random labels continue to answer other science questions accurately, but begin to produce random labels on entailment classification tasks. Finally, we show that even generalizable forgetting is shallow: linear probes trained on LMs' representations can still perform tasks reliably after forgetting. Our results highlight the difficulty and unpredictability of performing targeted skill removal from models via fine-tuning.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2409.02228v1",
+      "comment": "18 pages, 9 figures, published in First Conference on Language Modeling 2024"
+    },
+    {
+      "id": "http://arxiv.org/abs/1610.00031v1",
+      "title": "Discriminating Similar Languages: Evaluations and Explorations",
+      "authors": [
+        "Cyril Goutte",
+        "Serge L\u00e9ger",
+        "Shervin Malmasi",
+        "Marcos Zampieri"
+      ],
+      "published": "2016-09-30T20:57:52Z",
+      "updated": "2016-09-30T20:57:52Z",
+      "summary": "We present an analysis of the performance of machine learning classifiers on discriminating between similar languages and language varieties. We carried out a number of experiments using the results of the two editions of the Discriminating between Similar Languages (DSL) shared task. We investigate the progress made between the two tasks, estimate an upper bound on possible performance using ensemble and oracle combination, and provide learning curves to help us understand which languages are more challenging. A number of difficult sentences are identified and investigated further with human annotation.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/1610.00031v1",
+      "comment": "Proceedings of Language Resources and Evaluation (LREC)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2403.17811v1",
+      "title": "Are Compressed Language Models Less Subgroup Robust?",
+      "authors": [
+        "Leonidas Gee",
+        "Andrea Zugarini",
+        "Novi Quadrianto"
+      ],
+      "published": "2024-03-26T15:50:37Z",
+      "updated": "2024-03-26T15:50:37Z",
+      "summary": "To reduce the inference cost of large language models, model compression is increasingly used to create smaller scalable models. However, little is known about their robustness to minority subgroups defined by the labels and attributes of a dataset. In this paper, we investigate the effects of 18 different compression methods and settings on the subgroup robustness of BERT language models. We show that worst-group performance does not depend on model size alone, but also on the compression method used. Additionally, we find that model compression does not always worsen the performance on minority subgroups. Altogether, our analysis serves to further research into the subgroup robustness of model compression.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2403.17811v1",
+      "comment": "The 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP 2023)"
+    },
+    {
+      "id": "http://arxiv.org/abs/1610.00030v1",
+      "title": "Modeling Language Change in Historical Corpora: The Case of Portuguese",
+      "authors": [
+        "Marcos Zampieri",
+        "Shervin Malmasi",
+        "Mark Dras"
+      ],
+      "published": "2016-09-30T20:57:01Z",
+      "updated": "2016-09-30T20:57:01Z",
+      "summary": "This paper presents a number of experiments to model changes in a historical Portuguese corpus composed of literary texts for the purpose of temporal text classification. Algorithms were trained to classify texts with respect to their publication date taking into account lexical variation represented as word n-grams, and morphosyntactic variation represented by part-of-speech (POS) distribution. We report results of 99.8% accuracy using word unigram features with a Support Vector Machines classifier to predict the publication date of documents in time intervals of both one century and half a century. A feature analysis is performed to investigate the most informative features for this task and how they are linked to language change.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/1610.00030v1",
+      "comment": "Proceedings of Language Resources and Evaluation (LREC)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2506.22157v1",
+      "title": "Training Language Model to Critique for Better Refinement",
+      "authors": [
+        "Tianshu Yu",
+        "Chao Xiang",
+        "Mingchuan Yang",
+        "Pei Ke",
+        "Bosi Wen",
+        "Cunxiang Wang",
+        "Jiale Cheng",
+        "Li Zhang",
+        "Xinyu Mu",
+        "Chuxiong Sun",
+        "Minlie Huang"
+      ],
+      "published": "2025-06-27T12:10:57Z",
+      "updated": "2025-06-27T12:10:57Z",
+      "summary": "Large language models (LLMs) have demonstrated remarkable evaluation and critique capabilities, providing insightful feedback and identifying flaws in various tasks. However, limited research has explored which types of critiques are most effective for improving model responses or how to generate such critiques. To address this gap, we introduce \\textbf{R}efinement-oriented \\textbf{C}ritique \\textbf{O}ptimization (RCO), a novel framework designed to train critic models using refinement signals. RCO uses a feedback loop where critiques, generated by the critic model, guide the actor model in refining its responses. The critique utility (CU) quantifies the effectiveness of these refinements, serving as the reward signal for training the critic model. By focusing on critiques that lead to better refinements, RCO eliminates the need for direct critique preference assessment, ensuring that critiques driving meaningful improvements are rewarded. We evaluate RCO across five tasks, i.e., dialog generation, summarization, question answering, mathematical reasoning, and code generation, and show that it significantly outperforms traditional methods and open-source models in terms of critique quality and refinement outcomes. Our contributions include the introduction of RCO, a novel supervision scheme based on refined response preferences, and comprehensive experimental results that highlight the method's effectiveness in enhancing LLM critique-refinement loops.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2506.22157v1",
+      "comment": "Accepted to ACL 2025 Findings"
+    },
+    {
+      "id": "http://arxiv.org/abs/1501.03191v1",
+      "title": "Annotating Cognates and Etymological Origin in Turkic Languages",
+      "authors": [
+        "Benjamin S. Mericli",
+        "Michael Bloodgood"
+      ],
+      "published": "2015-01-13T22:14:57Z",
+      "updated": "2015-01-13T22:14:57Z",
+      "summary": "Turkic languages exhibit extensive and diverse etymological relationships among lexical items. These relationships make the Turkic languages promising for exploring automated translation lexicon induction by leveraging cognate and other etymological information. However, due to the extent and diversity of the types of relationships between words, it is not clear how to annotate such information. In this paper, we present a methodology for annotating cognates and etymological origin in Turkic languages. Our method strives to balance the amount of research effort the annotator expends with the utility of the annotations for supporting research on improving automated translation lexicon induction.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/1501.03191v1",
+      "comment": "5 pages, 8 tables; appeared in Proceedings of the First Workshop on Language Resources and Technologies for Turkic Languages at the Eighth International Conference on Language Resources and Evaluation (LREC'12), pages 47-51, Istanbul, Turkey, May 2012. European Language Resources Association"
+    },
+    {
+      "id": "http://arxiv.org/abs/2603.27043v2",
+      "title": "Introducing MELI: the Mandarin-English Language Interview Corpus",
+      "authors": [
+        "Suyuan Liu",
+        "Molly Babel"
+      ],
+      "published": "2026-03-27T23:15:30Z",
+      "updated": "2026-05-15T08:08:15Z",
+      "summary": "We introduce the Mandarin-English Language Interview (MELI) Corpus, an open-source resource of 29.8 hours of speech from 51 Mandarin-English bilingual speakers. MELI combines matched sessions in Mandarin and English with two speaking styles: read sentences and spontaneous interviews about language varieties, standardness, and learning experiences. Audio was recorded at 44.1 kHz (16-bit, stereo). Interviews were fully transcribed, force-aligned at word and phone levels, and anonymized. Descriptively, the Mandarin component totals ~14.7 hours (mean duration 17.3 minutes) and the English component ~15.1 hours (mean duration 17.8 minutes). We report token/type statistics for each language and document code-switching patterns (frequent in Mandarin sessions; more limited in English sessions). The corpus design supports within-/cross-speaker, within/cross-language acoustic comparison and links acoustics to speakers' stated language attitudes, enabling both quantitative and qualitative analyses. The MELI Corpus will be released with transcriptions, alignments, metadata, scans of labelled maps and documentation under a CC BY-NC 4.0 license.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2603.27043v2",
+      "comment": "Accepted at LREC 2026 (14th International Conference on Language Resources and Evaluation), to appear in the conference proceedings"
+    },
+    {
+      "id": "http://arxiv.org/abs/2403.13369v2",
+      "title": "Clinical information extraction for Low-resource languages with Few-shot learning using Pre-trained language models and Prompting",
+      "authors": [
+        "Phillip Richter-Pechanski",
+        "Philipp Wiesenbach",
+        "Dominic M. Schwab",
+        "Christina Kiriakou",
+        "Nicolas Geis",
+        "Christoph Dieterich",
+        "Anette Frank"
+      ],
+      "published": "2024-03-20T08:01:33Z",
+      "updated": "2024-08-13T07:35:31Z",
+      "summary": "Automatic extraction of medical information from clinical documents poses several challenges: high costs of required clinical expertise, limited interpretability of model predictions, restricted computational resources and privacy regulations. Recent advances in domain-adaptation and prompting methods showed promising results with minimal training data using lightweight masked language models, which are suited for well-established interpretability methods. We are first to present a systematic evaluation of these methods in a low-resource setting, by performing multi-class section classification on German doctor's letters. We conduct extensive class-wise evaluations supported by Shapley values, to validate the quality of our small training data set and to ensure the interpretability of model predictions. We demonstrate that a lightweight, domain-adapted pretrained model, prompted with just 20 shots, outperforms a traditional classification model by 30.5% accuracy. Our results serve as a process-oriented guideline for clinical information extraction projects working with low-resource.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2403.13369v2",
+      "comment": "Paper accepted for publication in the journal: Natural Language Engineering (Cambridge Core)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2402.15010v2",
+      "title": "How Important Is Tokenization in French Medical Masked Language Models?",
+      "authors": [
+        "Yanis Labrak",
+        "Adrien Bazoge",
+        "Beatrice Daille",
+        "Mickael Rouvier",
+        "Richard Dufour"
+      ],
+      "published": "2024-02-22T23:11:08Z",
+      "updated": "2024-06-09T15:11:31Z",
+      "summary": "Subword tokenization has become the prevailing standard in the field of natural language processing (NLP) over recent years, primarily due to the widespread utilization of pre-trained language models. This shift began with Byte-Pair Encoding (BPE) and was later followed by the adoption of SentencePiece and WordPiece. While subword tokenization consistently outperforms character and word-level tokenization, the precise factors contributing to its success remain unclear. Key aspects such as the optimal segmentation granularity for diverse tasks and languages, the influence of data sources on tokenizers, and the role of morphological information in Indo-European languages remain insufficiently explored. This is particularly pertinent for biomedical terminology, characterized by specific rules governing morpheme combinations. Despite the agglutinative nature of biomedical terminology, existing language models do not explicitly incorporate this knowledge, leading to inconsistent tokenization strategies for common terms. In this paper, we seek to delve into the complexities of subword tokenization in French biomedical domain across a variety of NLP tasks and pinpoint areas where further enhancements can be made. We analyze classical tokenization algorithms, including BPE and SentencePiece, and introduce an original tokenization strategy that integrates morpheme-enriched word segmentation into existing tokenization methods.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2402.15010v2",
+      "comment": "Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2310.14025v1",
+      "title": "Large Language Models and Multimodal Retrieval for Visual Word Sense Disambiguation",
+      "authors": [
+        "Anastasia Kritharoula",
+        "Maria Lymperaiou",
+        "Giorgos Stamou"
+      ],
+      "published": "2023-10-21T14:35:42Z",
+      "updated": "2023-10-21T14:35:42Z",
+      "summary": "Visual Word Sense Disambiguation (VWSD) is a novel challenging task with the goal of retrieving an image among a set of candidates, which better represents the meaning of an ambiguous word within a given context. In this paper, we make a substantial step towards unveiling this interesting task by applying a varying set of approaches. Since VWSD is primarily a text-image retrieval task, we explore the latest transformer-based methods for multimodal retrieval. Additionally, we utilize Large Language Models (LLMs) as knowledge bases to enhance the given phrases and resolve ambiguity related to the target word. We also study VWSD as a unimodal problem by converting to text-to-text and image-to-image retrieval, as well as question-answering (QA), to fully explore the capabilities of relevant models. To tap into the implicit knowledge of LLMs, we experiment with Chain-of-Thought (CoT) prompting to guide explainable answer generation. On top of all, we train a learn to rank (LTR) model in order to combine our different modules, achieving competitive ranking results. Extensive experiments on VWSD demonstrate valuable insights to effectively drive future directions.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2310.14025v1",
+      "comment": "Conference on Empirical Methods in Natural Language Processing (EMNLP) 2023"
+    },
+    {
+      "id": "http://arxiv.org/abs/2402.09977v1",
+      "title": "Fast Vocabulary Transfer for Language Model Compression",
+      "authors": [
+        "Leonidas Gee",
+        "Andrea Zugarini",
+        "Leonardo Rigutini",
+        "Paolo Torroni"
+      ],
+      "published": "2024-02-15T14:37:07Z",
+      "updated": "2024-02-15T14:37:07Z",
+      "summary": "Real-world business applications require a trade-off between language model performance and size. We propose a new method for model compression that relies on vocabulary transfer. We evaluate the method on various vertical domains and downstream tasks. Our results indicate that vocabulary transfer can be effectively used in combination with other compression techniques, yielding a significant reduction in model size and inference time while marginally compromising on performance.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2402.09977v1",
+      "comment": "The 2022 Conference on Empirical Methods in Natural Language Processing (EMNLP 2022)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2311.18702v2",
+      "title": "CritiqueLLM: Towards an Informative Critique Generation Model for Evaluation of Large Language Model Generation",
+      "authors": [
+        "Pei Ke",
+        "Bosi Wen",
+        "Zhuoer Feng",
+        "Xiao Liu",
+        "Xuanyu Lei",
+        "Jiale Cheng",
+        "Shengyuan Wang",
+        "Aohan Zeng",
+        "Yuxiao Dong",
+        "Hongning Wang",
+        "Jie Tang",
+        "Minlie Huang"
+      ],
+      "published": "2023-11-30T16:52:42Z",
+      "updated": "2024-06-26T07:44:11Z",
+      "summary": "Since the natural language processing (NLP) community started to make large language models (LLMs) act as a critic to evaluate the quality of generated texts, most of the existing works train a critique generation model on the evaluation data labeled by GPT-4's direct prompting. We observe that these models lack the ability to generate informative critiques in both pointwise grading and pairwise comparison especially without references. As a result, their generated critiques cannot provide fine-grained distinguishability on generated texts, causing unsatisfactory evaluation performance. In this paper, we propose a simple yet effective method called Eval-Instruct, which can first acquire pointwise grading critiques with pseudo references and then revise these critiques via multi-path prompting to obtain informative evaluation data in different tasks and settings, including pointwise grading and pairwise comparison with / without references. After fine-tuning on these data, the resulting model CritiqueLLM is empirically shown to outperform ChatGPT and all the open-source baselines and even achieve comparable evaluation performance to GPT-4 in system-level correlations of pointwise grading. We also demonstrate that our generated critiques can act as scalable feedback to further improve the generation quality of strong LLMs like ChatGPT.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2311.18702v2",
+      "comment": "Accepted by ACL 2024 (Main Conference)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2603.15969v2",
+      "title": "Robust Language Identification for Romansh Varieties",
+      "authors": [
+        "Charlotte Model",
+        "Sina Ahmadi",
+        "Jannis Vamvas"
+      ],
+      "published": "2026-03-16T22:42:10Z",
+      "updated": "2026-05-05T16:50:27Z",
+      "summary": "The Romansh language has several regional varieties, called idioms, which sometimes have limited mutual intelligibility. Despite this linguistic diversity, there has been a lack of documented efforts to build a language identification (LID) system that can distinguish between these idioms. Since Romansh LID should also be able to recognize Rumantsch Grischun, a supra-regional variety that combines elements of several idioms, this makes for a novel and interesting classification problem. In this paper, we present a LID system for Romansh idioms based on an SVM approach. We evaluate our model on a newly curated benchmark across two domains and find that it reaches an average in-domain accuracy of 97%, enabling applications such as idiom-aware spell checking or machine translation. Our classifier is publicly available.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2603.15969v2",
+      "comment": "To appear at the 11th edition of SwissText"
+    },
+    {
+      "id": "http://arxiv.org/abs/2512.08480v1",
+      "title": "Soft Inductive Bias Approach via Explicit Reasoning Perspectives in Inappropriate Utterance Detection Using Large Language Models",
+      "authors": [
+        "Ju-Young Kim",
+        "Ji-Hong Park",
+        "Se-Yeon Lee",
+        "Sujin Park",
+        "Gun-Woo Kim"
+      ],
+      "published": "2025-12-09T10:55:33Z",
+      "updated": "2025-12-09T10:55:33Z",
+      "summary": "Recent incidents in certain online games and communities, where anonymity is guaranteed, show that unchecked inappropriate remarks frequently escalate into verbal abuse and even criminal behavior, raising significant social concerns. Consequently, there is a growing need for research on techniques that can detect inappropriate utterances within conversational texts to help build a safer communication environment. Although large-scale language models trained on Korean corpora and chain-of-thought reasoning have recently gained attention, research applying these approaches to inappropriate utterance detection remains limited. In this study, we propose a soft inductive bias approach that explicitly defines reasoning perspectives to guide the inference process, thereby promoting rational decision-making and preventing errors that may arise during reasoning. We fine-tune a Korean large language model using the proposed method and conduct both quantitative performance comparisons and qualitative evaluations across different training strategies. Experimental results show that the Kanana-1.5 model achieves an average accuracy of 87.0046, improving by approximately 3.89 percent over standard supervised learning. These findings indicate that the proposed method goes beyond simple knowledge imitation by large language models and enables more precise and consistent judgments through constrained reasoning perspectives, demonstrating its effectiveness for inappropriate utterance detection.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf": "https://arxiv.org/pdf/2512.08480v1",
+      "comment": "in Korean language, Published in the Proceedings of the 37th Annual Conference on Human and Language Technology, 2025, pp. 714-719. (English translation assisted by GPT)"
+    },
+    {
+      "id": "http://arxiv.org/abs/2505.00662v1",
+      "title": "DeepCritic: Deliberate Critique with Large Language Models",
+      "authors": [
+        "Wenkai Yang",
+        "Jingwen Chen",
+        "Yankai Lin",
+        "Ji-Rong Wen"
+      ],
+      "published": "2025-05-01T17:03:17Z",
+      "updated": "2025-05-01T17:03:17Z",
+      "summary": "As Large Language Models (LLMs) are rapidly evolving, providing accurate feedback and scalable oversight on their outputs becomes an urgent and critical problem. Leveraging LLMs as critique models to achieve automated supervision is a promising solution. In this work, we focus on studying and enhancing the math critique ability of LLMs. Current LLM critics provide critiques that are too shallow and superficial on each step, leading to low judgment accuracy and struggling to offer sufficient feedback for the LLM generator to correct mistakes. To tackle this issue, we propose a novel and effective two-stage framework to develop LLM critics that are capable of deliberately critiquing on each reasoning step of math solutions. In the first stage, we utilize Qwen2.5-72B-Instruct to generate 4.5K long-form critiques as seed data for supervised fine-tuning. Each seed critique consists of deliberate step-wise critiques that includes multi-perspective verifications as well as in-depth critiques of initial critiques for each reasoning step. Then, we perform reinforcement learning on the fine-tuned model with either existing human-labeled data from PRM800K or our automatically annotated data obtained via Monte Carlo sampling-based correctness estimation, to further incentivize its critique ability. Our developed critique model built on Qwen2.5-7B-Instruct not only significantly outperforms existing LLM critics (including the same-sized DeepSeek-R1-distill models and GPT-4o) on various error identification benchmarks, but also more effectively helps the LLM generator refine erroneous steps through more detailed feedback.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2505.00662v1",
+      "comment": "Work in progress. Data and models are available at https://github.com/RUCBM/DeepCritic"
+    },
+    {
+      "id": "http://arxiv.org/abs/2501.14492v1",
+      "title": "RealCritic: Towards Effectiveness-Driven Evaluation of Language Model Critiques",
+      "authors": [
+        "Zhengyang Tang",
+        "Ziniu Li",
+        "Zhenyang Xiao",
+        "Tian Ding",
+        "Ruoyu Sun",
+        "Benyou Wang",
+        "Dayiheng Liu",
+        "Fei Huang",
+        "Tianyu Liu",
+        "Bowen Yu",
+        "Junyang Lin"
+      ],
+      "published": "2025-01-24T13:48:10Z",
+      "updated": "2025-01-24T13:48:10Z",
+      "summary": "Critiques are important for enhancing the performance of Large Language Models (LLMs), enabling both self-improvement and constructive feedback for others by identifying flaws and suggesting improvements. However, evaluating the critique capabilities of LLMs presents a significant challenge due to the open-ended nature of the task. In this work, we introduce a new benchmark designed to assess the critique capabilities of LLMs. Unlike existing benchmarks, which typically function in an open-loop fashion, our approach employs a closed-loop methodology that evaluates the quality of corrections generated from critiques. Moreover, the benchmark incorporates features such as self-critique, cross-critique, and iterative critique, which are crucial for distinguishing the abilities of advanced reasoning models from more classical ones. We implement this benchmark using eight challenging reasoning tasks. We have several interesting findings. First, despite demonstrating comparable performance in direct chain-of-thought generation, classical LLMs significantly lag behind the advanced reasoning-based model o1-mini across all critique scenarios. Second, in self-critique and iterative critique settings, classical LLMs may even underperform relative to their baseline capabilities. We hope that this benchmark will serve as a valuable resource to guide future advancements. The code and data are available at \\url{https://github.com/tangzhy/RealCritic}.",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2501.14492v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2408.13040v1",
+      "title": "SpeechPrompt: Prompting Speech Language Models for Speech Processing Tasks",
+      "authors": [
+        "Kai-Wei Chang",
+        "Haibin Wu",
+        "Yu-Kai Wang",
+        "Yuan-Kuei Wu",
+        "Hua Shen",
+        "Wei-Cheng Tseng",
+        "Iu-thing Kang",
+        "Shang-Wen Li",
+        "Hung-yi Lee"
+      ],
+      "published": "2024-08-23T13:00:10Z",
+      "updated": "2024-08-23T13:00:10Z",
+      "summary": "Prompting has become a practical method for utilizing pre-trained language models (LMs). This approach offers several advantages. It allows an LM to adapt to new tasks with minimal training and parameter updates, thus achieving efficiency in both storage and computation. Additionally, prompting modifies only the LM's inputs and harnesses the generative capabilities of language models to address various downstream tasks in a unified manner. This significantly reduces the need for human labor in designing task-specific models. These advantages become even more evident as the number of tasks served by the LM scales up. Motivated by the strengths of prompting, we are the first to explore the potential of prompting speech LMs in the domain of speech processing. Recently, there has been a growing interest in converting speech into discrete units for language modeling. Our pioneer research demonstrates that these quantized speech units are highly versatile within our unified prompting framework. Not only can they serve as class labels, but they also contain rich phonetic information that can be re-synthesized back into speech signals for speech generation tasks. Specifically, we reformulate speech processing tasks into speech-to-unit generation tasks. As a result, we can seamlessly integrate tasks such as speech classification, sequence generation, and speech generation within a single, unified prompting framework. The experiment results show that the prompting method can achieve competitive performance compared to the strong fine-tuning method based on self-supervised learning models with a similar number of trainable parameters. The prompting method also shows promising results in the few-shot setting. Moreover, with the advanced speech LMs coming into the stage, the proposed prompting framework attains great potential.",
+      "primary_category": "eess.AS",
+      "categories": [
+        "eess.AS",
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "pdf": "https://arxiv.org/pdf/2408.13040v1",
+      "comment": "Published in IEEE/ACM Transactions on Audio, Speech, and Language Processing (TASLP)"
+    }
+  ]
+}

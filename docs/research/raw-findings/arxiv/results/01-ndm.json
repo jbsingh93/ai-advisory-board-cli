@@ -1,0 +1,129 @@
+{
+  "query": "all:\"recognition-primed decision\" OR abs:\"naturalistic decision making\"",
+  "count": 6,
+  "results": [
+    {
+      "id": "http://arxiv.org/abs/2507.09637v1",
+      "title": "Code Review as Decision-Making -- Building a Cognitive Model from the Questions Asked During Code Review",
+      "authors": [
+        "Lo Gullstrand Heander",
+        "Emma S\u00f6derberg",
+        "Christofer Rydenf\u00e4lt"
+      ],
+      "published": "2025-07-13T14:04:16Z",
+      "updated": "2025-07-13T14:04:16Z",
+      "summary": "Code review is a well-established and valued practice in the software engineering community contributing to both code quality and interpersonal benefits. However, there are challenges in both tools and processes that give rise to misalignments and frustrations. Recent research seeks to address this by automating code review entirely, but we believe that this risks losing the majority of the interpersonal benefits such as knowledge transfer and shared ownership. We believe that by better understanding the cognitive processes involved in code review, it would be possible to improve tool support, with out without AI, and make code review both more efficient, more enjoyable, while increasing or maintaining all of its benefits. In this paper, we conduct an ethnographic think-aloud study involving 10 participants and 34 code reviews. We build a cognitive model of code review bottom up through thematic, statistical, temporal, and sequential analysis of the transcribed material. Through the data, the similarities between the cognitive process in code review and decision-making processes, especially recognition-primed decision-making, become apparent. The result is the Code Review as Decision-Making (CRDM) model that shows how the developers move through two phases during the code review; first an orientation phase to establish context and rationale and then an analytical phase to understand, assess, and plan the rest of the review. Throughout the process several decisions must be taken, on writing comments, finding more information, voting, running the code locally, verifying continuous integration results, etc. Analysis software and process-coded data publicly available at: https://doi.org/10.5281/zenodo.15758266",
+      "primary_category": "cs.SE",
+      "categories": [
+        "cs.SE",
+        "cs.HC"
+      ],
+      "pdf": "https://arxiv.org/pdf/2507.09637v1",
+      "comment": "39 pages, 14 figures Submitted to Empirical Software Engineering, Springer Nature"
+    },
+    {
+      "id": "http://arxiv.org/abs/2512.09097v1",
+      "title": "Characterizing Human Feedback-Based Control in Naturalistic Driving Interactions via Gaussian Process Regression with Linear Feedback",
+      "authors": [
+        "Rachel DiPirro",
+        "Rosalyn Devonport",
+        "Dan Calderone",
+        "Chishang \"Mario'' Yang",
+        "Wendy Ju",
+        "Meeko Oishi"
+      ],
+      "published": "2025-12-09T20:21:22Z",
+      "updated": "2025-12-09T20:21:22Z",
+      "summary": "Understanding driver interactions is critical to designing autonomous vehicles to interoperate safely with human-driven cars. We consider the impact of these interactions on the policies drivers employ when navigating unsigned intersections in a driving simulator. The simulator allows the collection of naturalistic decision-making and behavior data in a controlled environment. Using these data, we model the human driver responses as state-based feedback controllers learned via Gaussian Process regression methods. We compute the feedback gain of the controller using a weighted combination of linear and nonlinear priors. We then analyze how the individual gains are reflected in driver behavior. We also assess differences in these controllers across populations of drivers. Our work in data-driven analyses of how drivers determine their policies can facilitate future work in the design of socially responsive autonomy for vehicles.",
+      "primary_category": "eess.SY",
+      "categories": [
+        "eess.SY",
+        "cs.RO"
+      ],
+      "pdf": "https://arxiv.org/pdf/2512.09097v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2510.00266v1",
+      "title": "Visualization Was Here: Reorienting Research When Visualizations Fade into the Background",
+      "authors": [
+        "Paul C. Parsons"
+      ],
+      "published": "2025-09-30T20:37:38Z",
+      "updated": "2025-09-30T20:37:38Z",
+      "summary": "Visualization research often centers on how visual representations generate insight, guide interpretation, or support decision-making. But in many real-world domains, visualizations do not stand out--they recede into the background, stabilized and trusted as part of the everyday infrastructure of work. This paper explores what it means to take such quiet roles seriously. Drawing on theoretical traditions from joint cognitive systems, naturalistic decision making, and infrastructure studies, I examine how visualization can become embedded in the rhythms of expert practice--less a site of intervention than a scaffold for attention, coordination, and judgment. I illustrate this reorientation with examples from mission control operations at NASA, where visualizations are deeply integrated but rarely interrogated. Rather than treat invisibility as a failure of design or innovation, I argue that visualization's infrastructural presence demands new concepts, methods, and critical sensibilities. The goal is not to diminish visualization's importance, but to broaden the field's theoretical repertoire--to recognize and support visualization-in-use even when it fades from view.",
+      "primary_category": "cs.HC",
+      "categories": [
+        "cs.HC"
+      ],
+      "pdf": "https://arxiv.org/pdf/2510.00266v1",
+      "comment": "accepted to alt.VIS 2025 at IEEE VIS"
+    },
+    {
+      "id": "http://arxiv.org/abs/1606.07841v1",
+      "title": "Proactive Decision Support using Automated Planning",
+      "authors": [
+        "Satya Gautam Vadlamudi",
+        "Tathagata Chakraborti",
+        "Yu Zhang",
+        "Subbarao Kambhampati"
+      ],
+      "published": "2016-06-24T21:54:28Z",
+      "updated": "2016-06-24T21:54:28Z",
+      "summary": "Proactive decision support (PDS) helps in improving the decision making experience of human decision makers in human-in-the-loop planning environments. Here both the quality of the decisions and the ease of making them are enhanced. In this regard, we propose a PDS framework, named RADAR, based on the research in Automated Planning in AI, that aids the human decision maker with her plan to achieve her goals by providing alerts on: whether such a plan can succeed at all, whether there exist any resource constraints that may foil her plan, etc. This is achieved by generating and analyzing the landmarks that must be accomplished by any successful plan on the way to achieving the goals. Note that, this approach also supports naturalistic decision making which is being acknowledged as a necessary element in proactive decision support, since it only aids the human decision maker through suggestions and alerts rather than enforcing fixed plans or decisions. We demonstrate the utility of the proposed framework through search-and-rescue examples in a fire-fighting domain.",
+      "primary_category": "cs.HC",
+      "categories": [
+        "cs.HC",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/1606.07841v1",
+      "comment": "6 pages, 3 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2501.12633v3",
+      "title": "Inverse Reinforcement Learning with Switching Rewards and History Dependency for Characterizing Animal Behaviors",
+      "authors": [
+        "Jingyang Ke",
+        "Feiyang Wu",
+        "Jiyi Wang",
+        "Jeffrey Markowitz",
+        "Anqi Wu"
+      ],
+      "published": "2025-01-22T04:38:33Z",
+      "updated": "2025-07-15T15:08:23Z",
+      "summary": "Traditional approaches to studying decision-making in neuroscience focus on simplified behavioral tasks where animals perform repetitive, stereotyped actions to receive explicit rewards. While informative, these methods constrain our understanding of decision-making to short timescale behaviors driven by explicit goals. In natural environments, animals exhibit more complex, long-term behaviors driven by intrinsic motivations that are often unobservable. Recent works in time-varying inverse reinforcement learning (IRL) aim to capture shifting motivations in long-term, freely moving behaviors. However, a crucial challenge remains: animals make decisions based on their history, not just their current state. To address this, we introduce SWIRL (SWitching IRL), a novel framework that extends traditional IRL by incorporating time-varying, history-dependent reward functions. SWIRL models long behavioral sequences as transitions between short-term decision-making processes, each governed by a unique reward function. SWIRL incorporates biologically plausible history dependency to capture how past decisions and environmental contexts shape behavior, offering a more accurate description of animal decision-making. We apply SWIRL to simulated and real-world animal behavior datasets and show that it outperforms models lacking history dependency, both quantitatively and qualitatively. This work presents the first IRL model to incorporate history-dependent policies and rewards to advance our understanding of complex, naturalistic decision-making in animals.",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2501.12633v3",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2510.06093v1",
+      "title": "Classical AI vs. LLMs for Decision-Maker Alignment in Health Insurance Choices",
+      "authors": [
+        "Mallika Mainali",
+        "Harsha Sureshbabu",
+        "Anik Sen",
+        "Christopher B. Rauch",
+        "Noah D. Reifsnyder",
+        "John Meyer",
+        "J. T. Turner",
+        "Michael W. Floyd",
+        "Matthew Molineaux",
+        "Rosina O. Weber"
+      ],
+      "published": "2025-10-07T16:21:52Z",
+      "updated": "2025-10-07T16:21:52Z",
+      "summary": "As algorithmic decision-makers are increasingly applied to high-stakes domains, AI alignment research has evolved from a focus on universal value alignment to context-specific approaches that account for decision-maker attributes. Prior work on Decision-Maker Alignment (DMA) has explored two primary strategies: (1) classical AI methods integrating case-based reasoning, Bayesian reasoning, and naturalistic decision-making, and (2) large language model (LLM)-based methods leveraging prompt engineering. While both approaches have shown promise in limited domains such as medical triage, their generalizability to novel contexts remains underexplored. In this work, we implement a prior classical AI model and develop an LLM-based algorithmic decision-maker evaluated using a large reasoning model (GPT-5) and a non-reasoning model (GPT-4) with weighted self-consistency under a zero-shot prompting framework, as proposed in recent literature. We evaluate both approaches on a health insurance decision-making dataset annotated for three target decision-makers with varying levels of risk tolerance (0.0, 0.5, 1.0). In the experiments reported herein, classical AI and LLM-based models achieved comparable alignment with attribute-based targets, with classical AI exhibiting slightly better alignment for a moderate risk profile. The dataset and open-source implementation are publicly available at: https://github.com/TeX-Base/ClassicalAIvsLLMsforDMAlignment and https://github.com/Parallax-Advanced-Research/ITM/tree/feature_insurance.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2510.06093v1",
+      "comment": "15 pages, 3 figures. Accepted at the Twelfth Annual Conference on Advances in Cognitive Systems (ACS 2025)"
+    }
+  ]
+}

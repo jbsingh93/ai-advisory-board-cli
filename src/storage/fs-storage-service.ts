@@ -14,6 +14,8 @@ import {
   BusinessContext,
   BusinessProfile,
   ActionItem,
+  CalibrationRecord,
+  Decision,
   DecisionSession,
   DEFAULT_SETTINGS,
   Discussion,
@@ -423,6 +425,69 @@ export class FsStorageService implements StorageService {
   async deleteActionItem(id: string): Promise<void> {
     const all = await this.loadActionItems();
     writeJsonAtomic(this.p.actionItems, all.filter((i) => i.id !== id));
+  }
+
+  // ============================================================
+  // Decisions (Phase 9 — one JSON file per decision under decisions/)
+  // ============================================================
+
+  async loadDecisions(): Promise<Decision[]> {
+    if (!existsSync(this.p.decisions)) return [];
+    const files = readdirSync(this.p.decisions)
+      .filter((f) => f.endsWith('.json'))
+      .sort();
+    const out: Decision[] = [];
+    for (const f of files) {
+      const d = readJson<Decision | null>(join(this.p.decisions, f), null);
+      if (d) out.push(d);
+    }
+    out.sort((a, b) => String(b.createdAt ?? '').localeCompare(String(a.createdAt ?? '')));
+    return out;
+  }
+
+  async loadDecisionById(id: string): Promise<Decision | null> {
+    // Ids are UUIDs; anything else (e.g. "../settings") must not reach the filesystem.
+    if (!/^[A-Za-z0-9-]+$/.test(id)) return null;
+    const path = join(this.p.decisions, `${id}.json`);
+    if (!existsSync(path)) return null;
+    return readJson<Decision | null>(path, null);
+  }
+
+  async saveDecision(d: Decision): Promise<void> {
+    if (!existsSync(this.p.decisions)) mkdirSync(this.p.decisions, { recursive: true });
+    writeJsonAtomic(join(this.p.decisions, `${d.id}.json`), d);
+  }
+
+  async updateDecision(d: Decision): Promise<void> {
+    return this.saveDecision({ ...d, updatedAt: nowIso() });
+  }
+
+  async deleteDecision(id: string): Promise<void> {
+    const path = join(this.p.decisions, `${id}.json`);
+    if (existsSync(path)) unlinkSync(path);
+  }
+
+  // ============================================================
+  // Calibration ledger (Phase 9 — append-only JSONL, per-day file)
+  // ============================================================
+
+  async appendCalibrationRecord(rec: CalibrationRecord): Promise<void> {
+    const date = rec.createdAt.slice(0, 10);
+    appendJsonl(join(this.p.calibration, `${date}.jsonl`), rec);
+  }
+
+  async loadCalibrationRecords(options: { since?: string } = {}): Promise<CalibrationRecord[]> {
+    if (!existsSync(this.p.calibration)) return [];
+    const since = options.since ?? '0000-00-00';
+    const files = readdirSync(this.p.calibration)
+      .filter((f) => f.endsWith('.jsonl') && f.replace('.jsonl', '') >= since)
+      .sort();
+    const out: CalibrationRecord[] = [];
+    for (const f of files) {
+      out.push(...readJsonlAll<CalibrationRecord>(join(this.p.calibration, f)));
+    }
+    out.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    return out;
   }
 
   // ============================================================

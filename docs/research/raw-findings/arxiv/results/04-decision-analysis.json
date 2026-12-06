@@ -1,0 +1,634 @@
+{
+  "query": "abs:\"multi-criteria decision\" OR abs:\"decision analysis\" OR abs:\"analytic hierarchy process\"",
+  "count": 35,
+  "results": [
+    {
+      "id": "http://arxiv.org/abs/1310.5220v1",
+      "title": "Multi criteria decision making approach for selecting effort estimation model",
+      "authors": [
+        "Sumeet Kaur Sehra",
+        "Dr. Yadwinder Singh Brar",
+        "Dr. Navdeep Kaur"
+      ],
+      "published": "2013-10-19T12:12:21Z",
+      "updated": "2013-10-19T12:12:21Z",
+      "summary": "Effort Estimation has always been a challenging task for the Project managers. Many researchers have tried to help them by creating different types of models. This has been already proved that none is successful for all types of projects and every type of environment. Analytic Hierarchy Process has been identified as the tool that would help in Multi Criteria Decision Making. Researchers have identified that Analytic Hierarchy Process can be used for the comparison of effort estimation of different models and techniques. But the problem with traditional Analytic Hierarchy Process is its inability to deal with the imprecision and subjectivity in the pairwise comparison process. The motive of this paper is to propose Fuzzy Analytic Hierarchy Process, which can be used to rectify the subjectivity and imprecision of Analytic Hierarchy Process and can be used for selecting the type of Model best suited for estimating the effort for a given problem type or environment. Instead of single crisp value, Fuzzy Analytic Hierarchy Process uses a range of values to incorporate decision maker uncertainty. From this range, decision maker can select the value that reflects his confidence and also he can specify his attitude like optimistic, pessimistic or moderate. In this work, the comparison of Analytic Hierarchy Process and Fuzzy Analytic Hierarchy Process is concluded using a case study of selection of effort estimation model.",
+      "primary_category": "cs.SE",
+      "categories": [
+        "cs.SE"
+      ],
+      "pdf": "https://arxiv.org/pdf/1310.5220v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2606.05220v1",
+      "title": "The \u03b1 -Discounting (\u03b1-DMCDM) as an extension of AHP, TOPSIS, VIKOR, PROMETHEE, and Weighted Sum",
+      "authors": [
+        "Florentin Smarandache"
+      ],
+      "published": "2026-05-29T17:51:02Z",
+      "updated": "2026-05-29T17:51:02Z",
+      "summary": "The Analytic Hierarchy Process (AHP) and other classic Multi-Criteria Decision Making (MCDM) techniques excel when decision makers can provide consistent pair wise judgments. Real world problems, however, often involve inconsistent, n-wise, or non-linear preference structures that render traditional methods inadequate. The \u03b1-Discounting MCDM (\u03b1-D MCDM) extends AHP by embedding a global discounting parameter \u03b1 that transforms an inconsistent system of preference equations into a solvable algebraic system.",
+      "primary_category": "math.GM",
+      "categories": [
+        "math.GM"
+      ],
+      "pdf": "https://arxiv.org/pdf/2606.05220v1",
+      "comment": "16 pages"
+    },
+    {
+      "id": "http://arxiv.org/abs/1402.1976v1",
+      "title": "Decision Making via AHP",
+      "authors": [
+        "M. Andrecut"
+      ],
+      "published": "2014-02-09T18:23:51Z",
+      "updated": "2014-02-09T18:23:51Z",
+      "summary": "The Analytic Hierarchy Process (AHP) is a procedure for establishing priorities in multi-criteria decision making problems. Here we discuss the Logarithmic Least Squares (LLS) method for the AHP and group-AHP, which provides an exact and unique solution for the priority vector. Also, we show that for the group-AHP, the LLS method is equivalent with the minimization of the weighted sum of generalized Kullback-Leibler divergences, between the group-priority vector and the priority vector of each expert.",
+      "primary_category": "stat.ME",
+      "categories": [
+        "stat.ME",
+        "physics.data-an"
+      ],
+      "pdf": "https://arxiv.org/pdf/1402.1976v1",
+      "comment": "4 pages"
+    },
+    {
+      "id": "http://arxiv.org/abs/2512.04035v2",
+      "title": "Assessing Financial Statement Risks among $\\mathrm{MCDM}$ Techniques",
+      "authors": [
+        "Marwa Abdullah",
+        "Revzon Oksana Anatolyevna",
+        "Duaa Abdullah"
+      ],
+      "published": "2025-12-03T18:19:53Z",
+      "updated": "2025-12-06T11:14:09Z",
+      "summary": "In this paper, to determine the financial risks faced by an industrial company, assessing the relative importance of these risks and identifying the years most exposed to financial risk using modern multi-criteria decision-making techniques. Applied to AL-Ahliah Vegetable Oil Company, the research utilizes the Analytical Hierarchy Process and Simple Additive Weighting to analyze financial ratios from 2008 to 2017.",
+      "primary_category": "econ.TH",
+      "categories": [
+        "econ.TH"
+      ],
+      "pdf": "https://arxiv.org/pdf/2512.04035v2",
+      "comment": "21 pages, 5 figures, 13 tables, Comments welcome"
+    },
+    {
+      "id": "http://arxiv.org/abs/1105.0390v1",
+      "title": "MCA Based Performance Evaluation of Project Selection",
+      "authors": [
+        "Tuli Bakshi",
+        "Bijan Sarkar"
+      ],
+      "published": "2011-05-02T18:06:48Z",
+      "updated": "2011-05-02T18:06:48Z",
+      "summary": "Multi-criteria decision support systems are used in various fields of human activities. In every alternative multi-criteria decision making problem can be represented by a set of properties or constraints. The properties can be qualitative & quantitative. For measurement of these properties, there are different unit, as well as there are different optimization techniques. Depending upon the desired goal, the normalization aims for obtaining reference scales of values of these properties. This paper deals with a new additive ratio assessment method. In order to make the appropriate decision and to make a proper comparison among the available alternatives Analytic Hierarchy Process (AHP) and ARAS have been used. The uses of AHP is for analysis the structure of the project selection problem and to assign the weights of the properties and the ARAS method is used to obtain the final ranking and select the best one among the projects. To illustrate the above mention methods survey data on the expansion of optical fibre for a telecommunication sector is used. The decision maker can also used different weight combination in the decision making process according to the demand of the system.",
+      "primary_category": "cs.SE",
+      "categories": [
+        "cs.SE"
+      ],
+      "pdf": "https://arxiv.org/pdf/1105.0390v1",
+      "comment": "9 Pages,1 Figure, 7 Tables"
+    },
+    {
+      "id": "http://arxiv.org/abs/2205.10428v1",
+      "title": "Multiple-criteria Heuristic Rating Estimation",
+      "authors": [
+        "Anna K\u0119dzior",
+        "Konrad Ku\u0142akowski"
+      ],
+      "published": "2022-05-20T20:12:04Z",
+      "updated": "2022-05-20T20:12:04Z",
+      "summary": "One of the most widespread multi-criteria decision-making methods is the Analytic Hierarchy Process (AHP). AHP successfully combines the pairwise comparisons method and the hierarchical approach. It allows the decision-maker to set priorities for all ranked alternatives. But what if, for some of them, their ranking value is known (e.g., it can be determined differently)? The Heuristic Rating Estimation (HRE) method proposed in 2014 tried to bring the answer to this question. However, the considerations were limited to a model that did not consider many criteria. In this work, we go a step further and analyze how HRE can be used as part of the AHP hierarchical framework. The theoretical considerations are accompanied by illustrative examples showing HRE as a multiple-criteria decision-making method.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.DM"
+      ],
+      "pdf": "https://arxiv.org/pdf/2205.10428v1",
+      "comment": "24 pages, 2 figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2505.10236v1",
+      "title": "Lost in Models? Structuring Managerial Decision Support in Process Mining with Multi-criteria Decision Making",
+      "authors": [
+        "Rob H. Bemthuis"
+      ],
+      "published": "2025-05-15T12:49:56Z",
+      "updated": "2025-05-15T12:49:56Z",
+      "summary": "Process mining is increasingly adopted in modern organizations, producing numerous process models that, while valuable, can lead to model overload and decision-making complexity. This paper explores a multi-criteria decision-making (MCDM) approach to evaluate and prioritize process models by incorporating both quantitative metrics (e.g., fitness, precision) and qualitative factors (e.g., cultural fit). An illustrative logistics example demonstrates how MCDM, specifically the Analytic Hierarchy Process (AHP), facilitates trade-off analysis and promotes alignment with managerial objectives. Initial insights suggest that the MCDM approach enhances context-sensitive decision-making, as selected models address both operational metrics and broader managerial needs. While this study is an early-stage exploration, it provides an initial foundation for deeper exploration of MCDM-driven strategies to enhance the role of process mining in complex organizational settings.",
+      "primary_category": "cs.CY",
+      "categories": [
+        "cs.CY",
+        "cs.DB"
+      ],
+      "pdf": "https://arxiv.org/pdf/2505.10236v1",
+      "comment": "8 pages, 2 figures, 2 tables; to appear in Intelligent Information Systems, Lecture Notes in Business Information Processing (LNBIP) Vol. 557, Springer, 2025. Part of 37th International Conference on Advanced Information Systems Engineering"
+    },
+    {
+      "id": "http://arxiv.org/abs/2508.00129v1",
+      "title": "Algorithmic Detection of Rank Reversals, Transitivity Violations, and Decomposition Inconsistencies in Multi-Criteria Decision Analysis",
+      "authors": [
+        "Agust\u00edn Borda",
+        "Juan Bautista Cabral",
+        "Gonzalo Giarda",
+        "Diego Nicol\u00e1s Gimenez Irusta",
+        "Paula Pacheco",
+        "Alvaro Roy Schachner"
+      ],
+      "published": "2025-07-31T19:31:41Z",
+      "updated": "2025-07-31T19:31:41Z",
+      "summary": "In Multi-Criteria Decision Analysis, Rank Reversals are a serious problem that can greatly affect the results of a Multi-Criteria Decision Method against a particular set of alternatives. It is therefore useful to have a mechanism that allows one to measure the performance of a method on a set of alternatives. This idea could be taken further to build a global ranking of the effectiveness of different methods to solve a problem. In this paper, we present three tests that detect the presence of Rank Reversals, along with their implementation in the Scikit-Criteria library. We also address the complications that arise when implementing these tests for general scenarios and the design considerations we made to handle them. We close with a discussion about how these additions could play a major role in the judgment of multi-criteria decision methods for problem solving.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "math.OC"
+      ],
+      "pdf": "https://arxiv.org/pdf/2508.00129v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2206.10440v5",
+      "title": "A lexicographically optimal completion for pairwise comparison matrices with missing entries",
+      "authors": [
+        "Kolos Csaba \u00c1goston",
+        "L\u00e1szl\u00f3 Csat\u00f3"
+      ],
+      "published": "2022-06-21T14:44:09Z",
+      "updated": "2023-07-17T12:23:35Z",
+      "summary": "Estimating missing judgements is a key component in many multi-criteria decision making techniques, especially in the Analytic Hierarchy Process. Inspired by the Koczkodaj inconsistency index and a widely used solution concept of cooperative game theory called the nucleolus, the current study proposes a new algorithm for this purpose. In particular, the missing values are substituted by variables, and the inconsistency of the most inconsistent triad is reduced first, followed by the inconsistency of the second most inconsistent triad, and so on. The necessary and sufficient condition for the uniqueness of the suggested lexicographically optimal completion is proved to be a simple graph-theoretic notion: the undirected graph associated with the pairwise comparisons, where the edges represent the known elements, should be connected. Crucially, our method does not depend on an arbitrarily chosen measure of inconsistency as there exists essentially one reasonable triad inconsistency index.",
+      "primary_category": "math.OC",
+      "categories": [
+        "math.OC"
+      ],
+      "pdf": "https://arxiv.org/pdf/2206.10440v5",
+      "comment": "20 pages, 3 figures, 1 table"
+    },
+    {
+      "id": "http://arxiv.org/abs/1404.4067v1",
+      "title": "An effective AHP-based metaheuristic approach to solve supplier selection problem",
+      "authors": [
+        "Tamal Ghosh",
+        "Tanmoy Chakraborty",
+        "Pranab K Dan"
+      ],
+      "published": "2014-04-15T20:21:31Z",
+      "updated": "2014-04-15T20:21:31Z",
+      "summary": "The supplier selection problem is based on electing the best supplier from a group of pre-specified candidates, is identified as a Multi Criteria Decision Making (MCDM), is proportionately significant in terms of qualitative and quantitative attributes. It is a fundamental issue to achieve a trade-off between such quantifiable and unquantifiable attributes with an aim to accomplish the best solution to the abovementioned problem. This article portrays a metaheuristic based optimization model to solve this NP-Complete problem. Initially the Analytic Hierarchy Process (AHP) is implemented to generate an initial feasible solution of the problem. Thereafter a Simulated Annealing (SA) algorithm is exploited to improve the quality of the obtained solution. The Taguchi robust design method is exploited to solve the critical issues on the subject of the parameter selection of the SA technique. In order to verify the proposed methodology the numerical results are demonstrated based on tangible industry data.",
+      "primary_category": "cs.NE",
+      "categories": [
+        "cs.NE"
+      ],
+      "pdf": "https://arxiv.org/pdf/1404.4067v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/1112.3880v2",
+      "title": "CloudGenius: Automated Decision Support for Migrating Multi-Component Enterprise Applications to Clouds",
+      "authors": [
+        "Michael Menzel",
+        "Rajiv Ranjan"
+      ],
+      "published": "2011-12-16T16:24:34Z",
+      "updated": "2012-02-06T12:30:38Z",
+      "summary": "One of the key problems in migrating multi-component enterprise applications to Clouds is selecting the best mix of VM images and Cloud infrastructure services. A migration process has to ensure that Quality of Service (QoS) requirements are met, while satisfying conflicting selection criteria, e.g. throughput and cost. When selecting Cloud services, application engineers must consider heterogeneous sets of criteria and complex dependencies across multiple layers impossible to resolve manually. To overcome this challenge, we present the generic recommender framework CloudGenius and an implementation that leverage well known multi-criteria decision making technique Analytic Hierarchy Process to automate the selection process based on a model, factors, and QoS requirements related to enterprise applications. In particular, we introduce a structured migration process for multi-component enterprise applications, clearly identify the most important criteria relevant to the selection problem and present a multi-criteria-based selection algorithm. Experiments with the software prototype CumulusGenius show time complexities.",
+      "primary_category": "cs.DC",
+      "categories": [
+        "cs.DC"
+      ],
+      "pdf": "https://arxiv.org/pdf/1112.3880v2",
+      "comment": "technical report"
+    },
+    {
+      "id": "http://arxiv.org/abs/2509.06388v1",
+      "title": "Chapter 8 Multi-Criteria Decision-Making: Aggregation-Type Methods",
+      "authors": [
+        "Zhiyuan Wang",
+        "Gade Pandu Rangaiah"
+      ],
+      "published": "2025-09-08T07:14:55Z",
+      "updated": "2025-09-08T07:14:55Z",
+      "summary": "This chapter describes selected aggregation-type multi-criteria decision-making (MCDM) methods that convert an alternatives-criteria matrix (ACM) into a single performance score per alternative through additive, multiplicative or hybrid manipulations, for ranking the alternatives. The 8 methods are: Simple Additive Weighting (SAW), Multiplicative Exponent Weighting (MEW), Analytic Hierarchy Process (AHP), Analytic Network Process (ANP), Complex Proportional Assessment (COPRAS), Multi-Objective Optimization on the basis of Ratio Analysis (MOORA), Faire Un Choix Adequat (FUCA) and Weighted Aggregated Sum Product Assessment (WASPAS). This chapter details the algorithm of each method step-by-step, illustrating every procedure with a common ACM example and full numerical calculations. Practical strengths and weaknesses of every method are outlined. A consolidated summary shows how different methods can lead to variations in the final rankings. This chapter enables the readers to: (1) explain the principles and algorithms of aggregation-type methods covered, (2) implement them on an ACM, and (3) select one or more suitable aggregation-type MCDM methods for their applications.",
+      "primary_category": "math.OC",
+      "categories": [
+        "math.OC"
+      ],
+      "pdf": "https://arxiv.org/pdf/2509.06388v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2508.10516v1",
+      "title": "Emerging Skycube",
+      "authors": [
+        "Micka\u00ebl Martin Nevot"
+      ],
+      "published": "2025-08-14T10:40:57Z",
+      "updated": "2025-08-14T10:40:57Z",
+      "summary": "Combining multi-criteria decision analysis and trend reversal discovery make it possible to extract globally optimal, or non-dominated, data in relation to several criteria, and then to observe their evolution according to a decision-making property. Thus, we introduce Emerging Skycube, a concept associating Skycube and emerging datacube. As far as we know, no DBMS-integrated solution exists to compute an emerging Skycube, and hence taking advantage of ROLAP analysis tools. An emerging datacube has only one measure: we propose to use several to comply to multi-criteria decision analysis constraints which requires multiple attributes. A datacube is expensive to compute. An emerging datacube is about twice as expensive. On the other hand, an emerging Skycube is cheaper as the trend reversal is computed after two Skycube calculations, which considerably reduces the relation volume in comparison with the initial one. It is possible to save even more computing time and storage space. To this end, we propose two successive reductions. First, a Skycube lossless partial materialisation using Skylines concepts lattice, based on the agree concepts lattice and partitions lattice. Then, either the closed emerging Skycube for an information-loss reduction, or the closed emerging L-Skycube for a smaller but lossless reduction.",
+      "primary_category": "cs.DB",
+      "categories": [
+        "cs.DB"
+      ],
+      "pdf": "https://arxiv.org/pdf/2508.10516v1",
+      "comment": "Knowledge and Information Systems (KAIS), 2025"
+    },
+    {
+      "id": "http://arxiv.org/abs/2606.20495v1",
+      "title": "Increasing Resilience of Continuum Robots via Motion Planning Algorithms",
+      "authors": [
+        "Oxana Shamilyan",
+        "Ievgen Kabin",
+        "Zoya Dyka",
+        "Oleksandr Sudakov",
+        "Peter Langendoerfer"
+      ],
+      "published": "2026-06-18T17:10:13Z",
+      "updated": "2026-06-18T17:10:13Z",
+      "summary": "This paper presents an experimental study of motion planning for resilient continuum robots. In this study we mainly focused on multi-criteria decision-making, its application for path-planning algorithms, impact on the generated path and execution time. To do this, we used two well-known algorithms for path planning, namely Genetic algorithm and A star algorithm, and modified them by adding the Analytical Hierarchy Process algorithm to evaluate the quality of the paths generated. In our experiment the Analytical Hierarchy Process considers four different criteria, i.e. distance, motors damage, mechanical damage of the robot's arm and accuracy, each considered to contribute to the resilience of a continuum robot. The use of different criteria is necessary to increase the time to maintenance operations of the continuum robot. We conducted the experiments using two different simulated environments of the robot. Although we significantly simplified the robot's model and its environment, we still implemented some of the features of the environment based on the real robot prototype. In particular, one of the environments has single- as well as multi-path points, and other consists of the multi-path points only. The results show that, in contrast to A star, the performance time of Genetic algorithm does not depend on the environment's cardinality. It generates more diverse paths, which increases the robot's resilience.",
+      "primary_category": "cs.RO",
+      "categories": [
+        "cs.RO"
+      ],
+      "pdf": "https://arxiv.org/pdf/2606.20495v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2301.08992v1",
+      "title": "A Hybrid Data-Driven Web-Based UI-UX Assessment Model",
+      "authors": [
+        "Ebenezer Agbozo"
+      ],
+      "published": "2023-01-21T19:07:31Z",
+      "updated": "2023-01-21T19:07:31Z",
+      "summary": "Today, a large proportion of end user information systems have their Graphical User Interfaces (GUI) built with web-based technology (JavaScript, CSS, and HTML). Some of these web-based systems include: Internet of Things (IOT), Infotainment (in vehicles), Interactive Display Screens (for digital menu boards, information kiosks, digital signage displays at bus stops or airports, bank ATMs, etc.), and web applications/services (on smart devices). As such, web-based UI must be evaluated in order to improve upon its ability to perform the technical task for which it was designed. This study develops a framework and a processes for evaluating and improving the quality of web-based user interface (UI) as well as at a stratified level. The study develops a comprehensive framework which is a conglomeration of algorithms such as the multi-criteria decision making method of analytical hierarchy process (AHP) in coefficient generation, sentiment analysis, K-means clustering algorithms and explainable AI (XAI).",
+      "primary_category": "cs.HC",
+      "categories": [
+        "cs.HC"
+      ],
+      "pdf": "https://arxiv.org/pdf/2301.08992v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2512.10487v1",
+      "title": "LLM-Assisted AHP for Explainable Cyber Range Evaluation",
+      "authors": [
+        "Vyron Kampourakis",
+        "Georgios Kavallieratos",
+        "Georgios Spathoulas",
+        "Vasileios Gkioulos",
+        "Sokratis Katsikas"
+      ],
+      "published": "2025-12-11T10:07:15Z",
+      "updated": "2025-12-11T10:07:15Z",
+      "summary": "Cyber Ranges (CRs) have emerged as prominent platforms for cybersecurity training and education, especially for Critical Infrastructure (CI) sectors that face rising cyber threats. One way to address these threats is through hands-on exercises that bridge IT and OT domains to improve defensive readiness. However, consistently evaluating whether a CR platform is suitable and effective remains a challenge. This paper proposes an evaluation framework for CRs, emphasizing mission-critical settings by using a multi-criteria decision-making approach. We define a set of evaluation criteria that capture technical fidelity, training and assessment capabilities, scalability, usability, and other relevant factors. To weight and aggregate these criteria, we employ the Analytic Hierarchy Process (AHP), supported by a simulated panel of multidisciplinary experts implemented through a Large Language Model (LLM). This LLM-assisted expert reasoning enables consistent and reproducible pairwise comparisons across criteria without requiring direct expert convening. The framework's output equals quantitative scores that facilitate objective comparison of CR platforms and highlight areas for improvement. Overall, this work lays the foundation for a standardized and explainable evaluation methodology to guide both providers and end-users of CRs.",
+      "primary_category": "cs.CR",
+      "categories": [
+        "cs.CR"
+      ],
+      "pdf": "https://arxiv.org/pdf/2512.10487v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2012.13816v1",
+      "title": "Value of agreement in decision analysis: Concept, measures and application",
+      "authors": [
+        "Tom Pape"
+      ],
+      "published": "2020-12-26T21:26:39Z",
+      "updated": "2020-12-26T21:26:39Z",
+      "summary": "In multi-criteria decision analysis workshops, participants often appraise the options individually before discussing the scoring as a group. The individual appraisals lead to score ranges within which the group then seeks the necessary agreement to identify their preferred option. Preference programming enables some options to be identified as dominated even before the group agrees on a precise scoring for them. Workshop participants usually face time pressure to make a decision. Decision support can be provided by flagging options for which further agreement on their scores seems particularly valuable. By valuable, we mean the opportunity to identify other options as dominated (using preference programming) without having their precise scores agreed beforehand. The present paper quantifies this Value of Agreement and extends the concept to portfolio decision analysis and criterion weights. The new concept is validated through a case study in recruitment.",
+      "primary_category": "econ.GN",
+      "categories": [
+        "econ.GN"
+      ],
+      "pdf": "https://arxiv.org/pdf/2012.13816v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2401.07371v1",
+      "title": "A Data-driven Resilience Framework of Directionality Configuration based on Topological Credentials in Road Networks",
+      "authors": [
+        "H M Imran Kays",
+        "Khondhaker Al Momin",
+        "K. K. \"Muralee\" Muraleetharan",
+        "Arif Mohaimin Sadri"
+      ],
+      "published": "2024-01-14T21:22:22Z",
+      "updated": "2024-01-14T21:22:22Z",
+      "summary": "Roadway reconfiguration is a crucial aspect of transportation planning, aiming to enhance traffic flow, reduce congestion, and improve overall road network performance with existing infrastructure and resources. This paper presents a novel roadway reconfiguration technique by integrating optimization based Brute Force search approach and decision support framework to rank various roadway configurations for better performance. The proposed framework incorporates a multi-criteria decision analysis (MCDA) approach, combining input from generated scenarios during the optimization process. By utilizing data from optimization, the model identifies total betweenness centrality (TBC), system travel time (STT), and total link traffic flow (TLTF) as the most influential decision variables. The developed framework leverages graph theory to model the transportation network topology and apply network science metrics as well as stochastic user equilibrium traffic assignment to assess the impact of each roadway configuration on the overall network performance. To rank the roadway configurations, the framework employs machine learning algorithms, such as ridge regression, to determine the optimal weights for each criterion (i.e., TBC, STT, TLTF). Moreover, the network-based analysis ensures that the selected configurations not only optimize individual roadway segments but also enhance system-level efficiency, which is particularly helpful as the increasing frequency and intensity of natural disasters and other disruptive events underscore the critical need for resilient transportation networks. By integrating multi-criteria decision analysis, machine learning, and network science metrics, the proposed framework would enable transportation planners to make informed and data-driven decisions, leading to more sustainable, efficient, and resilient roadway configurations.",
+      "primary_category": "cs.SI",
+      "categories": [
+        "cs.SI",
+        "cs.LG",
+        "stat.AP"
+      ],
+      "pdf": "https://arxiv.org/pdf/2401.07371v1",
+      "comment": "103rd Transportation Research Board (TRB) Annual Meeting"
+    },
+    {
+      "id": "http://arxiv.org/abs/2101.01067v1",
+      "title": "A Comparative Study of AHP and Fuzzy AHP Method for Inconsistent Data",
+      "authors": [
+        "Md. Ashek-Al-Aziz",
+        "Sagar Mahmud",
+        "Md. Azizul Islam",
+        "Jubayer Al Mahmud",
+        "Khan Md. Hasib"
+      ],
+      "published": "2020-12-23T06:08:23Z",
+      "updated": "2020-12-23T06:08:23Z",
+      "summary": "In various cases of decision analysis we use two popular methods: Analytical Hierarchical Process (AHP) and Fuzzy based AHP or Fuzzy AHP. Both the methods deal with stochastic data and can determine decision result through Multi Criteria Decision Making (MCDM) process. Obviously resulting values of the two methods are not same though same set of data is fed into them. In this research work, we have tried to observe similarities and dissimilarities between two methods outputs. Almost same trend or fluctuations in outputs have been seen for both methods for same set of input data which are not consistent. Both method outputs ups and down fluctuations are same for fifty percent cases.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2101.01067v1",
+      "comment": "22 Pages, 9 Figures"
+    },
+    {
+      "id": "http://arxiv.org/abs/2402.01326v1",
+      "title": "Adaptive multi-criteria-based load balancing technique for resource allocation in fog-cloud environments",
+      "authors": [
+        "Ahmed A. A. Gad-Elrab",
+        "Almohammady S. Alsharkawy",
+        "Mahmoud E. Embabi",
+        "Ahmed Sobhi",
+        "Farouk A. Emara"
+      ],
+      "published": "2024-02-02T11:24:07Z",
+      "updated": "2024-02-02T11:24:07Z",
+      "summary": "Recently, to deliver services directly to the network edge, fog computing, an emerging and developing technology, acts as a layer between the cloud and the IoT worlds. The cloud or fog computing nodes could be selected by IoTs applications to meet their resource needs. Due to the scarce resources of fog devices that are available, as well as the need to meet user demands for low latency and quick reaction times, resource allocation in the fog-cloud environment becomes a difficult problem. In this problem, the load balancing between several fog devices is the most important element in achieving resource efficiency and preventing overload on fog devices. In this paper, a new adaptive resource allocation technique for load balancing in a fog-cloud environment is proposed. The proposed technique ranks each fog device using hybrid multi-criteria decision-making approaches Fuzzy Analytic Hierarchy Process (FAHP) and Fuzzy Technique for Order Performance by Similarity to Ideal Solution (FTOPSIS), then selects the most effective fog device based on the resulting ranking set. The simulation results show that the proposed technique outperforms existing techniques in terms of load balancing, response time, resource utilization, and energy consumption. The proposed technique decreases the number of fog nodes by 11%, load balancing variance by 69% and increases resource utilization to 90% which is comparatively higher than the comparable methods.",
+      "primary_category": "cs.DC",
+      "categories": [
+        "cs.DC"
+      ],
+      "pdf": "https://arxiv.org/pdf/2402.01326v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/1203.3997v1",
+      "title": "CloudGenius: Decision Support for Web Server Cloud Migration",
+      "authors": [
+        "Michael Menzel",
+        "Rajiv Ranjan"
+      ],
+      "published": "2012-03-18T21:19:40Z",
+      "updated": "2012-03-18T21:19:40Z",
+      "summary": "Cloud computing is the latest computing paradigm that delivers hardware and software resources as virtualized services in which users are free from the burden of worrying about the low-level system administration details. Migrating Web applications to Cloud services and integrating Cloud services into existing computing infrastructures is non-trivial. It leads to new challenges that often require innovation of paradigms and practices at all levels: technical, cultural, legal, regulatory, and social. The key problem in mapping Web applications to virtualized Cloud services is selecting the best and compatible mix of software images (e.g., Web server image) and infrastructure services to ensure that Quality of Service (QoS) targets of an application are achieved. The fact that, when selecting Cloud services, engineers must consider heterogeneous sets of criteria and complex dependencies between infrastructure services and software images, which are impossible to resolve manually, is a critical issue. To overcome these challenges, we present a framework (called CloudGenius) which automates the decision-making process based on a model and factors specifically for Web server migration to the Cloud. CloudGenius leverages a well known multi-criteria decision making technique, called Analytic Hierarchy Process, to automate the selection process based on a model, factors, and QoS parameters related to an application. An example application demonstrates the applicability of the theoretical CloudGenius approach. Moreover, we present an implementation of CloudGenius that has been validated through experiments.",
+      "primary_category": "cs.DC",
+      "categories": [
+        "cs.DC",
+        "cs.SE"
+      ],
+      "pdf": "https://arxiv.org/pdf/1203.3997v1",
+      "comment": "10 pages, Proceedings of the 21st International Conference on World Wide Web"
+    },
+    {
+      "id": "http://arxiv.org/abs/2005.05604v1",
+      "title": "Multi-criteria Analysis for Evaluation of Adaptive Radar Resource Management algorithms on a Naval setting with and without clutter",
+      "authors": [
+        "Christophe Labreuche",
+        "C\u00e9dric Buron",
+        "Peter Moo",
+        "Fr\u00e9d\u00e9ric Barbaresco"
+      ],
+      "published": "2020-05-12T08:21:17Z",
+      "updated": "2020-05-12T08:21:17Z",
+      "summary": "Multifunction radars (MFR) are met with complex capability requirements, involving various kinds of targets and saturating scenarios. In order to achieve these goals, radar systems use Active Electronically Scanned Array (AESA) to switch between their functions. This complexity makes it difficult to assess their performance both taking into account their functional requirements and the induces cost. In this paper, we first introduce Figures of Merit for phased array radar operation and performance. We compute these metrics on a set of test scenarios of varying complexity, involving different kinds of targets, and we aggregate them into a global notation of MFR radar performances. To achieve our purpose, we rely on the domain of Multi Criteria Decision Analysis (MCDA), and more precisely 2-additive Choquet integral.",
+      "primary_category": "eess.SP",
+      "categories": [
+        "eess.SP"
+      ],
+      "pdf": "https://arxiv.org/pdf/2005.05604v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2512.13005v1",
+      "title": "An AI-Based Framework for Assessing Sustainability Conflicts in Medical Device Development",
+      "authors": [
+        "Apala Chakrabarti"
+      ],
+      "published": "2025-12-15T05:58:09Z",
+      "updated": "2025-12-15T05:58:09Z",
+      "summary": "Designing sustainable medical devices requires balancing environmental, economic, and social demands, yet trade-offs across these pillars are difficult to identify using manual assessment alone. Current methods depend heavily on expert judgment, lack standardisation, and struggle to integrate diverse lifecycle data, which leads to overlooked conflicts and inconsistent evaluations. This paper introduces an AI-driven framework that automates conflict detection. Machine learning and natural language processing are used to extract trade-offs from design decisions, while Multi-Criteria Decision Analysis (MCDA) quantifies their magnitude through a composite sustainability score. The approach improves consistency, reduces subjective bias, and supports early design decisions. The results demonstrate how AI-assisted analysis provides scalable, data-driven support for sustainability evaluation in medical device development.",
+      "primary_category": "physics.soc-ph",
+      "categories": [
+        "physics.soc-ph",
+        "cs.CY"
+      ],
+      "pdf": "https://arxiv.org/pdf/2512.13005v1",
+      "comment": "to be published in the proceedings of the 4th International Conference on Industry 4.0 and Advanced Manufacturing (I-4AM 2026) by Springer Nature"
+    },
+    {
+      "id": "http://arxiv.org/abs/2411.02013v1",
+      "title": "Classement d'objets Skylines dans les bases de donn{\u00e9}es",
+      "authors": [
+        "Micka\u00ebl Martin-Nevot",
+        "Lotfi Lakhal"
+      ],
+      "published": "2024-11-04T12:05:21Z",
+      "updated": "2024-11-04T12:05:21Z",
+      "summary": "Multi-criteria decision analysis in databases has been actively studied, especially through the Skyline operator. Yet, few approaches offer a relevant comparison of Pareto optimal, or Skyline, points for high cardinality result sets. We propose to improve the dp-idp method, inspired by tf-idf, a recent approach computing a score for each Skyline point, by introducing the concept of dominance hierarchy. As dp-idp does not ensure a distinctive rank, we introduce the TOPSIS based CoSky method, derived from both information research and multi-criteria analysis. CoSky, directly embeddable in DBMS, automatically ponderates normalized attributes using the Gini index, then computes a score using Salton's cosine toward an ideal point. By coupling multilevel Skyline to CoSky, we introduce DeepSky. CoSky and dp-idp implementations are evaluated experimentally.",
+      "primary_category": "cs.DB",
+      "categories": [
+        "cs.DB"
+      ],
+      "pdf": "https://arxiv.org/pdf/2411.02013v1",
+      "comment": "in French language"
+    },
+    {
+      "id": "http://arxiv.org/abs/2501.18603v1",
+      "title": "The Effect of Covid-19 Lockdown on Human Behaviour Using Analytical Hierarchy Process",
+      "authors": [
+        "Rashi Jain",
+        "Mansi Yadav"
+      ],
+      "published": "2025-01-18T13:47:03Z",
+      "updated": "2025-01-18T13:47:03Z",
+      "summary": "The coronavirus pandemic corresponds to a serious global health crisis which not only changed the way people used to live but also how people behaved in their daily lives. Information from social and behavioural sciences can help in modifying human behaviour to comply with the recommendations of health officials, as the pandemic requires large-scale behaviour change and puts significant mental stress on individuals. The aim of this paper is to examine the changes in human behaviour brought about by the COVID-19 pandemic, which has caused a global health crisis and altered the way people live and interact. The collection of data has been done through online mode and the behaviour of the people is observed, and the results were finally analysed using the Analytical Hierarchy Process (AHP) which is a multi-criteria decision-making method to rank the factors that had the greatest impact on the changes in human behaviour. During the study, parameters taken under consideration were the ones which were most likely to affect the human behaviour as an impact of COVID-19 lockdown on health, relationship with family and friends, overall lifestyle, online education and work from home, screen time etc. The paper explains each criterion and how it affected human behaviour the most.",
+      "primary_category": "physics.soc-ph",
+      "categories": [
+        "physics.soc-ph",
+        "cs.CY"
+      ],
+      "pdf": "https://arxiv.org/pdf/2501.18603v1",
+      "comment": "Masters Thesis"
+    },
+    {
+      "id": "http://arxiv.org/abs/2107.14738v1",
+      "title": "A Self-Adaptive IoT-based Approach for Improving the Decision Making of Active Surgical Robots in Hospitals",
+      "authors": [
+        "Alina Saduova",
+        "Eyhab Al-Masri"
+      ],
+      "published": "2021-07-30T16:28:01Z",
+      "updated": "2021-07-30T16:28:01Z",
+      "summary": "In recent years, surgical robots have become instrumental tools for assisting surgeons in performing complex surgical procedures in hospitals. Unlike conventional surgical methods, robotic systems help surgeons, for example, to perform minimally invasive surgical procedures while enhancing the precision and control of operations (e.g. tiny incisions, wound sutures, endoscopic suturing, among others). To this extent, it is essential to consider several factors that may influence the feasibility and decision making of employing robotic systems in surgical procedures. In this paper, we propose an IoT-based self-adaptive approach that uses multi-criteria decision analysis methods (MCDA) for enhancing the decision making of operations involving surgical robots. Throughout this paper, we present experimental validation results in utilizing MCDA as an effective strategy for enhancing the decisions of employing robotic systems in surgical procedures.",
+      "primary_category": "cs.RO",
+      "categories": [
+        "cs.RO"
+      ],
+      "pdf": "https://arxiv.org/pdf/2107.14738v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2402.07404v1",
+      "title": "Enhancing Multi-Criteria Decision Analysis with AI: Integrating Analytic Hierarchy Process and GPT-4 for Automated Decision Support",
+      "authors": [
+        "Igor Svoboda",
+        "Dmytro Lande"
+      ],
+      "published": "2024-02-12T04:47:38Z",
+      "updated": "2024-02-12T04:47:38Z",
+      "summary": "Our study presents a new framework that incorporates the Analytic Hierarchy Process (AHP) and Generative Pre-trained Transformer 4 (GPT-4) large language model (LLM), bringing novel approaches to cybersecurity Multiple-criteria Decision Making (MCDA). By utilizing the capabilities of GPT-4 autonomous agents as virtual experts, we automate the decision-making process, enhancing both efficiency and reliability. This new approach focuses on leveraging LLMs for sophisticated decision analysis, highlighting the synergy between traditional decision-making models and cutting-edge AI technologies. Our innovative methodology demonstrates significant advancements in using AI-driven agents for complex decision-making scenarios, highlighting the importance of AI in strategic cybersecurity applications. The findings reveal the transformative potential of combining AHP and LLMs, establishing a new paradigm for intelligent decision support systems in cybersecurity and beyond.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CR",
+        "cs.MA"
+      ],
+      "pdf": "https://arxiv.org/pdf/2402.07404v1",
+      "comment": "24 pages, 1 figure"
+    },
+    {
+      "id": "http://arxiv.org/abs/1310.3312v1",
+      "title": "Multicriteria Evaluation and Sensitivity Analysis on Information Security",
+      "authors": [
+        "Irfan Syamsuddin"
+      ],
+      "published": "2013-10-11T23:54:52Z",
+      "updated": "2013-10-11T23:54:52Z",
+      "summary": "Information security plays a significant role in recent information society. Increasing number and impact of cyber attacks on information assets have resulted the increasing awareness among managers that attack on information is actually attack on organization itself. Unfortunately, particular model for information security evaluation for management levels is still not well defined. In this study, decision analysis based on Ternary Analytic Hierarchy Process (T-AHP) is proposed as a novel model to aid managers who responsible in making strategic evaluation related to information security issues. In addition, sensitivity analysis is applied to extend our analysis by using several \"what-if\" scenarios in order to measure the consistency of the final evaluation. Finally, we conclude that the final evaluation made by managers has a significant consistency shown by sensitivity analysis results.",
+      "primary_category": "cs.CY",
+      "categories": [
+        "cs.CY",
+        "cs.CR"
+      ],
+      "pdf": "https://arxiv.org/pdf/1310.3312v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2504.21297v2",
+      "title": "Democratizing Differential Privacy: A Participatory AI Framework for Public Decision-Making",
+      "authors": [
+        "Wenjun Yang",
+        "Eyhab Al-Masri"
+      ],
+      "published": "2025-04-30T04:10:50Z",
+      "updated": "2025-05-26T21:11:31Z",
+      "summary": "This paper introduces a conversational interface system that enables participatory design of differentially private AI systems in public sector applications. Addressing the challenge of balancing mathematical privacy guarantees with democratic accountability, we propose three key contributions: (1) an adaptive $\u03b5$-selection protocol leveraging TOPSIS multi-criteria decision analysis to align citizen preferences with differential privacy (DP) parameters, (2) an explainable noise-injection framework featuring real-time Mean Absolute Error (MAE) visualizations and GPT-4-powered impact analysis, and (3) an integrated legal-compliance mechanism that dynamically modulates privacy budgets based on evolving regulatory constraints. Our results advance participatory AI practices by demonstrating how conversational interfaces can enhance public engagement in algorithmic privacy mechanisms, ensuring that privacy-preserving AI in public sector governance remains both mathematically robust and democratically accountable.",
+      "primary_category": "cs.IT",
+      "categories": [
+        "cs.IT",
+        "cs.AI",
+        "cs.CY",
+        "cs.ET"
+      ],
+      "pdf": "https://arxiv.org/pdf/2504.21297v2",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2512.12992v1",
+      "title": "A Framework for Assessing Sustainability Conflicts in the Design of Medical Devices",
+      "authors": [
+        "Apala Chakrabarti"
+      ],
+      "published": "2025-12-15T05:38:04Z",
+      "updated": "2025-12-15T05:38:04Z",
+      "summary": "Medical devices improve healthcare outcomes but often involve sustainability conflicts across environmental, economic, and social pillars. Existing approaches typically prioritize one or two pillars and lack a unified framework to assess cross-domain conflicts. This paper presents a structured framework to identify and quantify sustainability conflicts in medical device design. It integrates life cycle analysis, cause-effect mapping, and multi-criteria decision analysis to evaluate the impact of design choices across all three pillars. A case study of an oxygen concentrator illustrates the framework's application and generates a composite sustainability score based on identified trade-offs. The framework supports informed and data-driven design decisions while meeting regulatory and ethical requirements. This work addresses a key gap in sustainable medical device development by offering a repeatable and quantifiable approach to conflict assessment and resolution.",
+      "primary_category": "physics.soc-ph",
+      "categories": [
+        "physics.soc-ph"
+      ],
+      "pdf": "https://arxiv.org/pdf/2512.12992v1",
+      "comment": "to be published in the proceedings of the 4th International Conference on Industry 4.0 and Advanced Manufacturing (I-4AM 2026) by Springer Nature"
+    },
+    {
+      "id": "http://arxiv.org/abs/1611.05170v1",
+      "title": "The Effects of Relative Importance of User Constraints in Cloud of Things Resource Discovery: A Case Study",
+      "authors": [
+        "Luiz H. Nunes",
+        "Julio C. Estrella",
+        "Alexandre C. B. Delbem",
+        "Charith Perera",
+        "Stephan Reiff-Marganiec"
+      ],
+      "published": "2016-11-16T07:15:03Z",
+      "updated": "2016-11-16T07:15:03Z",
+      "summary": "Over the last few years, the number of smart objects connected to the Internet has grown exponentially in comparison to the number of services and applications. The integration between Cloud Computing and Internet of Things, named as Cloud of Things, plays a key role in managing the connected things, their data and services. One of the main challenges in Cloud of Things is the resource discovery of the smart objects and their reuse in different contexts. Most of the existent work uses some kind of multi-criteria decision analysis algorithm to perform the resource discovery, but do not evaluate the impact that the user constraints has in the final solution. In this paper, we analyse the behaviour of the SAW, TOPSIS and VIKOR multi-objective decision analyses algorithms and the impact of user constraints on them. We evaluated the quality of the proposed solutions using the Pareto-optimality concept.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.DC"
+      ],
+      "pdf": "https://arxiv.org/pdf/1611.05170v1",
+      "comment": "Proceedings of the 9th IEEE/ACM International Conference on Utility and Cloud Computing (UCC 2016) Shaghai, China, December, 2016"
+    },
+    {
+      "id": "http://arxiv.org/abs/1508.00879v1",
+      "title": "Qualitative Decision Methods for Multi-Attribute Decision Making",
+      "authors": [
+        "Ankit Agrawal"
+      ],
+      "published": "2015-08-04T19:27:21Z",
+      "updated": "2015-08-04T19:27:21Z",
+      "summary": "The fundamental problem underlying all multi-criteria decision analysis (MCDA) problems is that of dominance between any two alternatives: \"Given two alternatives A and B, each described by a set criteria, is A preferred to B with respect to a set of decision maker (DM) preferences over the criteria?\". Depending on the application in which MCDA is performed, the alternatives may represent strategies and policies for business, potential locations for setting up new facilities, designs of buildings, etc. The general objective of MCDA is to enable the DM to order all alternatives in order of the stated preferences, and choose the ones that are best, i.e., optimal with respect to the preferences over the criteria. This article presents and summarizes a recently developed MCDA framework that orders the set of alternatives when the relative importance preferences are incomplete, imprecise, or qualitative in nature.",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf": "https://arxiv.org/pdf/1508.00879v1",
+      "comment": "14 pages"
+    },
+    {
+      "id": "http://arxiv.org/abs/2601.13399v1",
+      "title": "QERS: Quantum Encryption Resilience Score for Post-Quantum Cryptography in Computer, IoT, and IIoT Systems",
+      "authors": [
+        "Jonatan Rassekhnia"
+      ],
+      "published": "2026-01-19T21:10:27Z",
+      "updated": "2026-01-19T21:10:27Z",
+      "summary": "Post-quantum cryptography (PQC) is becoming essential for securing Internet of Things (IoT) and Industrial IoT (IIoT) systems against quantum-enabled adversaries. However, existing evaluation approaches primarily focus on isolated performance metrics, offering limited support for holistic security and deployment decisions. This paper introduces QERS (Quantum Encryption Resilience Score), a universal measurement framework that integrates cryptographic performance, system constraints, and multi-criteria decision analysis to assess PQC readiness in computer, IoT, and IIoT environments. QERS combines normalized metrics, weighted aggregation, and machine learning-assisted analysis to produce interpretable resilience scores across heterogeneous devices and communication protocols. Experimental results demonstrate how the framework enables comparative evaluation of post-quantum schemes under realistic resource constraints, supporting informed security design and migration planning. This work is presented as a preprint, with extended statistical validation planned as part of ongoing graduate research.",
+      "primary_category": "cs.CR",
+      "categories": [
+        "cs.CR",
+        "cs.NI"
+      ],
+      "pdf": "https://arxiv.org/pdf/2601.13399v1",
+      "comment": "10 pages, 6 figures. Preprint version; extended validation planned for MSc thesis and journal submission"
+    },
+    {
+      "id": "http://arxiv.org/abs/2601.19759v1",
+      "title": "Unique Preference Aggregation in Design and Decision Making",
+      "authors": [
+        "A. R. M.",
+        "Wolfert"
+      ],
+      "published": "2026-01-27T16:24:37Z",
+      "updated": "2026-01-27T16:24:37Z",
+      "summary": "Preference aggregation is a core operation in multi-objective design optimisation and group decision-making, as it determines the best-fit-for-common-purpose alternative within complex socio-technical contexts. Therefore, their aggregation requires a rigorous measurement-theoretic foundation to ensure mathematical validity, interpretability, and uniqueness. PFM establishes the principal axioms of unique preference aggregation, providing a rigorous basis on which aggregation can be demonstrated. In this paper, it is shown that commonly used aggregation approaches in MCDM - such as weighted arithmetic and geometric means, as well as weighted distance-based optimisation methods - often fail to produce consistent rankings and are therefore unsuitable for pure MCDM. In contrast, the unique preference aggregation presented here clarifies the mathematical limits of valid aggregation and provides a principled, implementable foundation for robust multi-criteria decision analysis (MCDA) and multi-objective design optimisation (MODO) in multi-faceted problems.",
+      "primary_category": "math.OC",
+      "categories": [
+        "math.OC"
+      ],
+      "pdf": "https://arxiv.org/pdf/2601.19759v1",
+      "comment": ""
+    },
+    {
+      "id": "http://arxiv.org/abs/2303.08554v2",
+      "title": "Multi-Criteria Decision Analysis for Aiding Glyph Design",
+      "authors": [
+        "Hong-Po Hsieh",
+        "Amy Zavatsky",
+        "Min Chen"
+      ],
+      "published": "2023-03-15T12:13:33Z",
+      "updated": "2024-12-17T13:37:27Z",
+      "summary": "Glyph-based visualization is one of the main techniques for visualizing complex multivariate data. With small glyphs, data variables are typically encoded with relatively low visual and perceptual precision. Glyph designers have to contemplate the trade-offs in allocating visual channels when there is a large number of data variables. While there are many successful glyph designs in the literature, there is not yet a systematic method for assisting visualization designers to evaluate different design options that feature different types of trade-offs. In this paper, we present an evaluation scheme based on the multi-criteria decision analysis (MCDA) methodology. The scheme provides designers with a structured way to consider their glyph designs from a range of perspectives, while rendering a semi-quantitative template for evaluating different design options. In addition, this work provides guideposts for future empirical research to obtain more quantitative measurements that can be used in MCDA-aided glyph design processes.",
+      "primary_category": "cs.HC",
+      "categories": [
+        "cs.HC"
+      ],
+      "pdf": "https://arxiv.org/pdf/2303.08554v2",
+      "comment": "First version was completed on 2 Dec. 2022"
+    }
+  ]
+}

@@ -1,5 +1,12 @@
 # CHANGELOG — AI Advisory Board CLI
 
+## 0.13.0
+
+### Minor Changes
+
+- 2b364d4: Decision intelligence: a concluded discussion now gets a Board Verdict (`aab discuss verdict`) with a forced recommendation, confidence from the spread of the members' own probabilities, preserved dissent and a grounded red-team pre-mortem. `aab decide` tracks the decisions that follow (from-discussion, record, outcome, review) and scores them (`aab decide calibration`: Brier, reliability buckets, per-member calibration). The dashboard shows the same. Malformed calibration fields from a model are dropped one by one instead of discarding a member's whole answer or the whole verdict; a decision is resolved once; decisions without a forecast are not scored; a lone dissenter can no longer win the surprisingly-popular vote.
+- 2b364d4: Principles: fill anti-pattern, trigger questions and examples everywhere (CLI flags, interactive add/edit, GUI edit form, cards with "Show more" and an "Empty:" badge). Principle Explorer gets a review step, editable suggestions, auto-advance on triggers/examples/priority, "Create with AI" and "Fill gaps" in the GUI, `aab principles enrich`, and `aab principles session …` to run the explorer one command at a time without a terminal. Fixes: the GUI explorer forgot its own question inside a step, and a list with blank lines between items kept only the first item.
+
 ## 0.12.1
 
 ### Patch Changes
